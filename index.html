@@ -6814,30 +6814,26 @@ function initScrollCue() {
       const rawCodes = entry && entry.codes ? entry.codes : [];
       const rankedCodes = (sMap && sMap.get(ch)) ? sMap.get(ch) : rawCodes.map(c => c + '␣');
 
-      // 提取标准带声调拼音（优先 Unicode CLDR 声调库，过滤飞键并保留多音字）
-      const stripTonePy = (s) => (s || '').replace(/[ǖǘǚǜ]/g, 'ü').normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g, '').normalize('NFC').toLowerCase();
+      // 提取标准带声调拼音（全部走内置声调库，含常用多音字全部声调；仅极少数未收录字回退双拼反推）
       const NON_PY_PREFIX = new Set(['cl','zl','ps','qh','qo','vk','xo','of','om','hm']);
-      const tonedMain = (window.JDH_PINYIN_TONED && window.JDH_PINYIN_TONED.get(ch)) || '';
+      const tonedRaw = (window.JDH_PINYIN_TONED && window.JDH_PINYIN_TONED.get(ch)) || '';
       const pys = [];
-      const seenBase = new Set();
-      if (tonedMain) {
-        pys.push(tonedMain);
-        seenBase.add(stripTonePy(tonedMain));
-      }
-      for (const c of rawCodes) {
-        if (c.length >= 2) {
-          const pre = c.slice(0, 2).toLowerCase();
-          if (NON_PY_PREFIX.has(pre)) continue;
-          const full = spToFullPinyin(pre);
-          const base = stripTonePy(full);
-          if (full && base && !seenBase.has(base)) {
-            pys.push(full);
-            seenBase.add(base);
+      if (tonedRaw) {
+        for (const p of tonedRaw.split(',')) {
+          if (p && !pys.includes(p)) pys.push(p);
+        }
+      } else {
+        for (const c of rawCodes) {
+          if (c.length >= 2) {
+            const pre = c.slice(0, 2).toLowerCase();
+            if (NON_PY_PREFIX.has(pre)) continue;
+            const full = spToFullPinyin(pre);
+            if (full && !pys.includes(full)) pys.push(full);
           }
         }
       }
       if (!pys.length && entry && entry.py) pys.push(entry.py);
-      const pyStr = pys.slice(0, 3).join(' / ');
+      const pyStr = pys.slice(0, 4).join(' / ');
 
       const rootsLine = cf
         ? '<div class="cf-line"><span class="cf-line-lbl">拆分：</span>' +

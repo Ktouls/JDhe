@@ -5787,7 +5787,7 @@
 下	xià
 丌	jī
 不	bù
-与	yǔ
+与	yǔ,yù,yú
 丏	miǎn
 丐	gài
 丑	chǒu
@@ -5812,13 +5812,13 @@
 两	liǎng
 严	yán
 並	bìng
-丧	sàng
+丧	sàng,sāng
 丨	gǔn
 丩	jiū
 个	gè
 丫	yā
 丬	qiáng
-中	zhōng
+中	zhōng,zhòng
 丮	jǐ
 丯	jiè
 丰	fēng
@@ -5831,7 +5831,7 @@
 丷	bā
 丸	wán
 丹	dān
-为	wèi
+为	wèi,wéi
 主	zhǔ
 丼	jǐng
 丽	lì
@@ -5853,7 +5853,7 @@
 乍	zhà
 乎	hū
 乏	fá
-乐	lè
+乐	lè,yuè
 乑	yín
 乒	pīng
 乓	pāng
@@ -5861,7 +5861,7 @@
 乕	hǔ
 乖	guāi
 乗	chéng
-乘	chéng
+乘	chéng,shèng
 乙	yǐ
 乚	yǐn
 乛	ya
@@ -5907,9 +5907,9 @@
 亃	lǐn
 亄	yì
 亅	jué
-了	le
+了	le,liǎo
 亇	ma
-予	yǔ
+予	yǔ,yú
 争	zhēng
 亊	shì
 事	shì
@@ -5951,7 +5951,7 @@
 亯	xiǎng
 亰	jīng
 亱	yè
-亲	qīn
+亲	qīn,qìng
 亳	bó
 亴	yòu
 亵	xiè
@@ -5965,7 +5965,7 @@
 亽	jí
 亾	wáng
 亿	yì
-什	shén
+什	shén,shí
 仁	rén
 仂	lè
 仃	dīng
@@ -5985,7 +5985,7 @@
 仑	lún
 仒	bīng
 仓	cāng
-仔	zǐ
+仔	zǐ,zǎi,zī
 仕	shì
 他	tā
 仗	zhàng
@@ -6024,7 +6024,7 @@
 仸	yǎo
 仹	fēng
 仺	cāng
-任	rèn
+任	rèn,rén
 仼	wáng
 份	fèn
 仾	dī
@@ -6055,13 +6055,13 @@
 众	zhòng
 优	yōu
 伙	huǒ
-会	huì
+会	huì,kuài
 伛	yǔ
 伜	cuì
 伝	yún
 伞	sǎn
 伟	wěi
-传	chuán
+传	chuán,zhuàn
 伡	chē
 伢	yá
 伣	xiàn
@@ -6076,8 +6076,8 @@
 伬	ze
 伭	xián
 伮	nǔ
-伯	bó
-估	gū
+伯	bó,bǎi
+估	gū,gù
 伱	nǐ
 伲	nì
 伳	xiè
@@ -6087,9 +6087,9 @@
 伷	zhòu
 伸	shēn
 伹	qū
-伺	cì
+伺	sì,cì
 伻	bēng
-似	shì
+似	sì,shì
 伽	jiā
 伾	pī
 伿	yì
@@ -6120,8 +6120,8 @@
 佘	shé
 余	yú
 佚	yì
-佛	fú
-作	zuò
+佛	fó,fú
+作	zuò,zuō
 佝	gōu
 佞	nìng
 佟	tóng
@@ -6184,7 +6184,7 @@
 侘	chà
 侙	chī
 侚	xùn
-供	gōng
+供	gōng,gòng
 侜	zhōu
 依	yī
 侞	rú
@@ -6220,7 +6220,7 @@
 侼	bó
 侽	nán
 侾	xiāo
-便	biàn
+便	biàn,pián
 俀	tuǐ
 俁	yǔ
 係	xì
@@ -6303,7 +6303,7 @@
 倏	shū
 倐	shū
 們	men
-倒	dào
+倒	dǎo,dào
 倓	tán
 倔	jué
 倕	chuí
@@ -6356,7 +6356,7 @@
 偄	ruǎn
 偅	zhòng
 偆	chǔn
-假	jiǎ
+假	jiǎ,jià
 偈	jì
 偉	wěi
 偊	yǔ
@@ -6655,7 +6655,7 @@
 共	gòng
 兲	tiān
 关	guān
-兴	xìng
+兴	xīng,xìng
 兵	bīng
 其	qí
 具	jù
@@ -6699,7 +6699,7 @@
 冝	yí
 冞	mí
 冟	shì
-冠	guān
+冠	guān,guàn
 冡	méng
 冢	zhǒng
 冣	jù
@@ -6717,7 +6717,7 @@
 冯	féng
 冰	bīng
 冱	hù
-冲	chōng
+冲	chōng,chòng
 决	jué
 冴	hù
 况	kuàng
@@ -6763,7 +6763,7 @@
 凝	níng
 凞	xī
 凟	dú
-几	jǐ
+几	jǐ,jī
 凡	fán
 凢	fán
 凣	fán
@@ -6801,8 +6801,8 @@
 刃	rèn
 刄	rèn
 刅	chuāng
-分	fēn
-切	qiè
+分	fēn,fèn
+切	qiē,qiè
 刈	yì
 刉	jī
 刊	kān
@@ -6813,7 +6813,7 @@
 刏	jī
 刐	dǎn
 刑	xíng
-划	huà
+划	huá,huà
 刓	wán
 刔	jué
 刕	lí
@@ -6822,7 +6822,7 @@
 刘	liú
 则	zé
 刚	gāng
-创	chuàng
+创	chuàng,chuāng
 刜	fú
 初	chū
 刞	qù
@@ -6838,7 +6838,7 @@
 刨	páo
 利	lì
 刪	shān
-别	bié
+别	bié,biè
 刬	chǎn
 刭	jǐng
 刮	guā
@@ -6852,7 +6852,7 @@
 制	zhì
 刷	shuā
 券	quàn
-刹	shā
+刹	chà,shā
 刺	cì
 刻	kè
 刼	jié
@@ -6869,7 +6869,7 @@
 則	zé
 剈	yuān
 剉	cuò
-削	xuē
+削	xuē,xiāo
 剋	kēi
 剌	lá
 前	qián
@@ -6896,7 +6896,7 @@
 剢	dū
 剣	jiàn
 剤	jì
-剥	bō
+剥	bō,bāo
 剦	yān
 剧	jù
 剨	huō
@@ -6973,7 +6973,7 @@
 劯	zhū
 劰	mò
 励	lì
-劲	jìn
+劲	jìn,jìng
 劳	láo
 労	láo
 劵	juàn
@@ -7049,7 +7049,7 @@
 勻	yún
 勼	jiū
 勽	bào
-勾	gōu
+勾	gōu,gòu
 勿	wù
 匀	yún
 匁	wén
@@ -7076,7 +7076,7 @@
 化	huà
 北	běi
 匘	nǎo
-匙	shi
+匙	chí,shi
 匚	fāng
 匛	jiù
 匜	yí
@@ -7136,19 +7136,19 @@
 卒	zú
 卓	zhuō
 協	xié
-单	dān
+单	dān,shàn,chán
 卖	mài
 南	nán
 単	dān
 卙	jí
 博	bó
 卛	shuài
-卜	bo
+卜	bǔ,bo
 卝	kuàng
 卞	biàn
 卟	bǔ
-占	zhàn
-卡	kǎ
+占	zhàn,zhān
+卡	kǎ,qiǎ
 卢	lú
 卣	yǒu
 卤	lǔ
@@ -7170,7 +7170,7 @@
 却	què
 卵	luǎn
 卶	chǐ
-卷	juǎn
+卷	juǎn,juàn
 卸	xiè
 卹	xù
 卺	jǐn
@@ -7190,7 +7190,7 @@
 厈	hǎn
 厉	lì
 厊	yǎ
-压	yā
+压	yā,yà
 厌	yàn
 厍	shè
 厎	dǐ
@@ -7217,7 +7217,7 @@
 厣	yǎn
 厤	lì
 厥	jué
-厦	shà
+厦	shà,xià
 厧	diān
 厨	chú
 厩	jiù
@@ -7245,7 +7245,7 @@
 县	xiàn
 叀	zhuān
 叁	sān
-参	cān
+参	cān,shēn,cēn
 參	cān
 叄	cān
 叅	cān
@@ -7260,7 +7260,7 @@
 収	shōu
 叏	guài
 叐	bá
-发	fā
+发	fā,fà
 叒	ruò
 叓	shì
 叔	shū
@@ -7285,20 +7285,20 @@
 叧	guǎ
 叨	dāo
 叩	kòu
-只	zhǐ
+只	zhǐ,zhī
 叫	jiào
 召	zhào
 叭	bā
 叮	dīng
-可	kě
+可	kě,kè
 台	tái
 叱	chì
 史	shǐ
 右	yòu
 叴	qiú
 叵	pǒ
-叶	yè
-号	hào
+叶	yè,xié
+号	hào,háo
 司	sī
 叹	tàn
 叺	chǐ
@@ -7323,10 +7323,10 @@
 名	míng
 后	hòu
 吏	lì
-吐	tǔ
+吐	tǔ,tù
 向	xiàng
 吒	zhā
-吓	xià
+吓	xià,hè
 吔	yě
 吕	lǚ
 吖	yā
@@ -7395,7 +7395,7 @@
 呕	ǒu
 呖	lì
 呗	bei
-员	yuán
+员	yuán,yún,yùn
 呙	guō
 呚	wen
 呛	qiāng
@@ -7447,7 +7447,7 @@
 咉	yāng
 咊	hé
 咋	zǎ
-和	hé
+和	hé,huò,hè,huó
 咍	hāi
 咎	jiù
 咏	yǒng
@@ -7482,7 +7482,7 @@
 咬	yǎo
 咭	jī
 咮	zhòu
-咯	gē
+咯	gē,lo,kǎ
 咰	shù
 咱	zán
 咲	xiào
@@ -7496,18 +7496,18 @@
 咺	xuǎn
 咻	xiū
 咼	guō
-咽	yàn
+咽	yān,yàn,yè
 咾	lǎo
 咿	yī
 哀	āi
 品	pǐn
 哂	shěn
 哃	tóng
-哄	hōng
+哄	hōng,hǒng,hòng
 哅	xiōng
 哆	duō
 哇	wa
-哈	hā
+哈	hā,hǎ,hà
 哉	zāi
 哊	yòu
 哋	diè
@@ -7541,7 +7541,7 @@
 哧	chī
 哨	shào
 哩	lī
-哪	nǎ
+哪	nǎ,něi,na
 哫	zú
 哬	hé
 哭	kū
@@ -7720,7 +7720,7 @@
 喚	huàn
 喛	huàn
 喜	xǐ
-喝	hē
+喝	hē,hè
 喞	jī
 喟	kuì
 喠	zhǒng
@@ -7746,7 +7746,7 @@
 喴	wēi
 喵	miāo
 営	yíng
-喷	pēn
+喷	pēn,pèn
 喸	bǔ
 喹	kuí
 喺	xí
@@ -7801,7 +7801,7 @@
 嗬	hē
 嗭	zhí
 嗮	sài
-嗯	ń
+嗯	ń,ň,ǹ
 嗰	gě
 嗱	ná
 嗲	diē
@@ -8006,7 +8006,7 @@
 嚹	lá
 嚺	tà
 嚻	xiāo
-嚼	jué
+嚼	jiáo,jué,jiào
 嚽	chuò
 嚾	huān
 嚿	huò
@@ -8046,7 +8046,7 @@
 囡	nān
 团	tuán
 団	tuán
-囤	dùn
+囤	tún,dùn
 囥	kàng
 囦	yuān
 囧	jiǒng
@@ -8082,7 +8082,7 @@
 圅	hán
 圆	yuán
 圇	lún
-圈	quān
+圈	quān,juàn
 圉	yǔ
 圊	qīng
 國	guó
@@ -8122,7 +8122,7 @@
 圭	guī
 圮	pǐ
 圯	yí
-地	de
+地	dì,de
 圱	qiān
 圲	qiān
 圳	zhèn
@@ -8132,7 +8132,7 @@
 圷	xià
 圸	shān
 圹	kuàng
-场	chǎng
+场	chǎng,cháng
 圻	qí
 圼	niè
 圽	mò
@@ -8148,7 +8148,7 @@
 均	jūn
 坈	rǒng
 坉	tún
-坊	fāng
+坊	fāng,fáng
 坋	bèn
 坌	bèn
 坍	tān
@@ -8277,7 +8277,7 @@
 埈	jùn
 埉	jiā
 埊	dì
-埋	mái
+埋	mái,mán
 埌	làng
 埍	juǎn
 城	chéng
@@ -8424,7 +8424,7 @@
 塛	lì
 塜	zhǒng
 塝	bàng
-塞	sāi
+塞	sāi,sè,sài
 塟	zàng
 塠	duī
 塡	tián
@@ -8573,7 +8573,7 @@
 声	shēng
 壱	yī
 売	mài
-壳	ké
+壳	ké,qiào
 壴	zhù
 壵	zhuàng
 壶	hú
@@ -8590,7 +8590,7 @@
 夁	yī
 夂	zhǐ
 夃	gǔ
-处	chù
+处	chǔ,chù
 夅	jiàng
 夆	féng
 备	bèi
@@ -8625,7 +8625,7 @@
 夤	yín
 夥	huǒ
 夦	chěn
-大	dà
+大	dà,dài,tài
 夨	zè
 天	tiān
 太	tài
@@ -8643,7 +8643,7 @@
 夶	bǐ
 夷	yí
 夸	kuā
-夹	jiā
+夹	jiā,jiá
 夺	duó
 夻	huà
 夼	kuǎng
@@ -8657,7 +8657,7 @@
 奄	yǎn
 奅	pào
 奆	juàn
-奇	qí
+奇	qí,jī
 奈	nài
 奉	fèng
 奊	xié
@@ -8670,7 +8670,7 @@
 契	qì
 奒	kāi
 奓	zhā
-奔	bēn
+奔	bēn,bèn
 奕	yì
 奖	jiǎng
 套	tào
@@ -8711,7 +8711,7 @@
 奺	jiǔ
 奻	nuán
 奼	chà
-好	hǎo
+好	hǎo,hào
 奾	xiān
 奿	fàn
 妀	jǐ
@@ -8798,7 +8798,7 @@
 姑	gū
 姒	sì
 姓	xìng
-委	wěi
+委	wěi,wēi
 姕	zī
 姖	jù
 姗	shān
@@ -9227,7 +9227,7 @@
 孾	yīng
 孿	luán
 宀	mián
-宁	níng
+宁	níng,nìng
 宂	rǒng
 它	tā
 宄	guǐ
@@ -9289,7 +9289,7 @@
 宼	kòu
 宽	kuān
 宾	bīn
-宿	sù
+宿	sù,xiǔ,xiù
 寀	cǎi
 寁	zǎn
 寂	jì
@@ -9360,7 +9360,7 @@
 尃	fū
 射	shè
 尅	kè
-将	jiāng
+将	jiāng,jiàng
 將	jiāng
 專	zhuān
 尉	wèi
@@ -9415,7 +9415,7 @@
 尺	chǐ
 尻	kāo
 尼	ní
-尽	jǐn
+尽	jìn,jǐn
 尾	wěi
 尿	niào
 局	jú
@@ -9433,7 +9433,7 @@
 屌	diǎo
 屍	shī
 屎	shǐ
-屏	píng
+屏	píng,bǐng
 屐	jī
 屑	xiè
 屒	zhěn
@@ -9505,7 +9505,7 @@
 岔	chà
 岕	jiè
 岖	qū
-岗	gǎng
+岗	gǎng,gāng
 岘	xiàn
 岙	ào
 岚	lán
@@ -9848,7 +9848,7 @@
 巫	wū
 巬	pu
 巭	pu
-差	chà
+差	chà,chā,chāi,cī
 巯	qiú
 巰	qiú
 己	jǐ
@@ -9980,7 +9980,7 @@
 幯	jié
 幰	xiǎn
 幱	lán
-干	gàn
+干	gān,gàn
 平	píng
 年	nián
 幵	jiān
@@ -9993,7 +9993,7 @@
 幼	yòu
 幽	yōu
 幾	jǐ
-广	guǎng
+广	guǎng,ān
 庀	pǐ
 庁	tīng
 庂	zè
@@ -10014,7 +10014,7 @@
 庑	wǔ
 庒	zhuāng
 库	kù
-应	yīng
+应	yīng,yìng
 底	dǐ
 庖	páo
 店	diàn
@@ -10032,7 +10032,7 @@
 庣	tiāo
 庤	zhì
 庥	xiū
-度	dù
+度	dù,duó
 座	zuò
 庨	xiāo
 庩	tú
@@ -10126,7 +10126,7 @@
 弁	biàn
 异	yì
 弃	qì
-弄	nòng
+弄	nòng,lòng
 弅	fèn
 弆	jǔ
 弇	yǎn
@@ -10179,8 +10179,8 @@
 弶	jiàng
 強	qiáng
 弸	péng
-弹	dàn
-强	qiáng
+弹	dàn,tán
+强	qiáng,qiǎng,jiàng
 弻	bì
 弼	bì
 弽	shè
@@ -10205,7 +10205,7 @@
 彐	jì
 彑	jì
 归	guī
-当	dāng
+当	dāng,dàng
 彔	lù
 录	lù
 彖	tuàn
@@ -10255,7 +10255,7 @@
 徂	cú
 徃	wǎng
 径	jìng
-待	dài
+待	dài,dāi
 徆	xī
 徇	xùn
 很	hěn
@@ -10273,7 +10273,7 @@
 徔	zhi
 徕	lái
 徖	cóng
-得	dé
+得	dé,děi,de
 徘	pái
 徙	xǐ
 徚	dōng
@@ -10465,7 +10465,7 @@
 恔	jiǎo
 恕	shù
 恖	sī
-恗	hū
+恗	kuā,hū
 恘	qiū
 恙	yàng
 恚	huì
@@ -10496,7 +10496,7 @@
 恳	kěn
 恴	dé
 恵	huì
-恶	è
+恶	è,wù,ě
 恷	xiao
 恸	tòng
 恹	yān
@@ -10510,7 +10510,7 @@
 悁	yuān
 悂	pī
 悃	kǔn
-悄	qiāo
+悄	qiāo,qiǎo
 悅	yuè
 悆	yù
 悇	tú
@@ -10955,7 +10955,7 @@
 戾	lì
 房	fáng
 所	suǒ
-扁	biǎn
+扁	biǎn,piān
 扂	diàn
 扃	jiōng
 扄	shǎng
@@ -10968,11 +10968,11 @@
 手	shǒu
 扌	shou
 才	cái
-扎	zhā
+扎	zhā,zhá,zā
 扏	qiú
 扐	lè
 扑	pū
-扒	bā
+扒	bā,pá
 打	dǎ
 扔	rēng
 払	fǎn
@@ -10997,7 +10997,7 @@
 扨	rèn
 扩	kuò
 扪	mén
-扫	sǎo
+扫	sǎo,sào
 扬	yáng
 扭	niǔ
 扮	bàn
@@ -11028,7 +11028,7 @@
 抇	hú
 抈	yuè
 抉	jué
-把	bǎ
+把	bǎ,bà
 抋	qìn
 抌	dǎn
 抍	zhěng
@@ -11042,7 +11042,7 @@
 投	tóu
 抖	dǒu
 抗	kàng
-折	zhé
+折	zhé,shé,zhē
 抙	póu
 抚	fǔ
 抛	pāo
@@ -11075,7 +11075,7 @@
 抶	chì
 抷	pī
 抸	jiā
-抹	mǒ
+抹	mǒ,mā,mò
 抺	mèi
 抻	chēn
 押	yā
@@ -11087,11 +11087,11 @@
 拂	fú
 拃	zhǎ
 拄	zhǔ
-担	dān
+担	dān,dàn
 拆	chāi
 拇	mǔ
 拈	niān
-拉	lā
+拉	lā,lá
 拊	fǔ
 拋	pāo
 拌	bàn
@@ -11105,7 +11105,7 @@
 拔	bá
 拕	tuō
 拖	tuō
-拗	ǎo
+拗	niù,ǎo,ào
 拘	jū
 拙	zhuō
 拚	pàn
@@ -11123,7 +11123,7 @@
 拦	lán
 拧	níng
 拨	bō
-择	zé
+择	zé,zhái
 拪	qiān
 拫	hén
 括	kuò
@@ -11181,12 +11181,12 @@
 挠	náo
 挡	dǎng
 挢	jiǎo
-挣	zhēng
+挣	zhèng,zhēng
 挤	jǐ
 挥	huī
 挦	xián
 挧	yǔ
-挨	āi
+挨	āi,ái
 挩	tuō
 挪	nuó
 挫	cuò
@@ -11256,7 +11256,7 @@
 捫	mén
 捬	fǔ
 捭	bǎi
-据	jù
+据	jù,jū
 捯	dáo
 捰	wǒ
 捱	ái
@@ -11354,7 +11354,7 @@
 揍	zòu
 揎	xuān
 描	miáo
-提	tí
+提	tí,dī
 揑	niē
 插	chā
 揓	shì
@@ -11548,7 +11548,7 @@
 撏	xián
 撐	chēng
 撑	chēng
-撒	sā
+撒	sā,sǎ
 撓	náo
 撔	hòng
 撕	sī
@@ -11576,7 +11576,7 @@
 撫	fǔ
 撬	qiào
 播	bō
-撮	cuō
+撮	cuō,zuǒ
 撯	zhuó
 撰	zhuàn
 撱	wěi
@@ -11676,7 +11676,7 @@
 攏	lǒng
 攐	qiān
 攑	qiān
-攒	zǎn
+攒	zǎn,cuán
 攓	qiān
 攔	lán
 攕	xiān
@@ -11747,7 +11747,7 @@
 敖	áo
 敗	bài
 敘	xù
-教	jiào
+教	jiāo,jiào
 敚	duó
 敛	liǎn
 敜	niè
@@ -11757,7 +11757,7 @@
 敠	duō
 敡	yì
 敢	gǎn
-散	sàn
+散	sàn,sǎn
 敤	kě
 敥	yàn
 敦	dūn
@@ -11770,7 +11770,7 @@
 敭	yáng
 敮	xiá
 敯	mǐn
-数	shù
+数	shù,shǔ,shuò
 敱	ái
 敲	qiāo
 敳	ái
@@ -11809,7 +11809,7 @@
 斔	yǔ
 斕	lán
 斖	wěi
-斗	dòu
+斗	dòu,dǒu
 斘	shēng
 料	liào
 斚	jiǎ
@@ -11861,7 +11861,7 @@
 旈	liú
 旉	fū
 旊	fǎng
-旋	xuán
+旋	xuán,xuàn
 旌	jīng
 旍	jīng
 旎	nǐ
@@ -11981,7 +11981,7 @@
 晀	tiǎo
 晁	cháo
 時	shí
-晃	huǎng
+晃	huàng,huǎng
 晄	huǎng
 晅	xuǎn
 晆	kuí
@@ -11999,7 +11999,7 @@
 晒	shài
 晓	xiǎo
 晔	yè
-晕	yūn
+晕	yūn,yùn
 晖	huī
 晗	hán
 晘	hàn
@@ -12094,7 +12094,7 @@
 暱	nì
 暲	zhāng
 暳	huì
-暴	bào
+暴	bào,pù
 暵	hàn
 暶	xuán
 暷	chuán
@@ -12135,7 +12135,7 @@
 曚	méng
 曛	xūn
 曜	yào
-曝	pù
+曝	pù,bào
 曞	lì
 曟	chén
 曠	kuàng
@@ -12156,9 +12156,9 @@
 曯	zhú
 曰	yuē
 曱	yuē
-曲	qū
+曲	qū,qǔ
 曳	yè
-更	gèng
+更	gèng,gēng
 曵	yè
 曶	hū
 曷	hé
@@ -12168,7 +12168,7 @@
 曻	shēng
 曼	màn
 曽	cēng
-曾	céng
+曾	céng,zēng
 替	tì
 最	zuì
 朁	cǎn
@@ -12183,7 +12183,7 @@
 朊	ruǎn
 朋	péng
 朌	fén
-服	fú
+服	fú,fù
 朎	líng
 朏	fěi
 朐	qú
@@ -12199,7 +12199,7 @@
 朚	huāng
 望	wàng
 朜	tūn
-朝	cháo
+朝	cháo,zhāo
 朞	jī
 期	qī
 朠	yīng
@@ -12222,7 +12222,7 @@
 朱	zhū
 朲	rén
 朳	bā
-朴	pǔ
+朴	pǔ,piáo,pò
 朵	duǒ
 朶	duǒ
 朷	dāo
@@ -12240,7 +12240,7 @@
 权	quán
 杄	qiān
 杅	yú
-杆	gān
+杆	gān,gǎn
 杇	wū
 杈	chā
 杉	shān
@@ -12377,7 +12377,7 @@
 柌	cí
 柍	yǎng
 柎	fū
-柏	bǎi
+柏	bǎi,bó,bò
 某	mǒu
 柑	gān
 柒	qī
@@ -12448,7 +12448,7 @@
 栓	shuān
 栔	qì
 栕	zhēn
-栖	qī
+栖	qī,xī
 栗	lì
 栘	yí
 栙	xiáng
@@ -12459,7 +12459,7 @@
 栞	kān
 栟	bēn
 栠	rěn
-校	xiào
+校	xiào,jiào
 栢	bǎi
 栣	rěn
 栤	bìng
@@ -12482,7 +12482,7 @@
 栵	liè
 栶	yīn
 样	yàng
-核	hé
+核	hé,hú
 根	gēn
 栺	yì
 栻	shì
@@ -12970,7 +12970,7 @@
 樞	shū
 樟	zhāng
 樠	mán
-模	mó
+模	mó,mú
 樢	niǎo
 樣	yàng
 樤	tiáo
@@ -12979,7 +12979,7 @@
 樧	shā
 樨	xī
 権	quán
-横	héng
+横	héng,hèng
 樫	jiān
 樬	cōng
 樭	jī
@@ -13292,7 +13292,7 @@
 歠	chuò
 歡	huān
 止	zhǐ
-正	zhèng
+正	zhèng,zhēng
 此	cǐ
 步	bù
 武	wǔ
@@ -13610,7 +13610,7 @@
 沞	zā
 沟	gōu
 沠	liú
-没	méi
+没	méi,mò
 沢	zé
 沣	fēng
 沤	ōu
@@ -13651,7 +13651,7 @@
 泇	jiā
 泈	zhōng
 泉	quán
-泊	pō
+泊	bó,pō
 泋	huì
 泌	mì
 泍	bēn
@@ -13678,7 +13678,7 @@
 波	bō
 泣	qì
 泤	sì
-泥	ní
+泥	ní,nì
 泦	jú
 泧	sà
 注	zhù
@@ -13783,7 +13783,7 @@
 测	cè
 浌	fá
 浍	huì
-济	jì
+济	jì,jǐ
 浏	liú
 浐	chǎn
 浑	hún
@@ -13873,7 +13873,7 @@
 涥	hēng
 润	rùn
 涧	jiàn
-涨	zhǎng
+涨	zhǎng,zhàng
 涩	sè
 涪	fú
 涫	guàn
@@ -13952,7 +13952,7 @@
 淴	hū
 淵	yuān
 淶	lái
-混	hùn
+混	hùn,hún
 淸	qīng
 淹	yān
 淺	qiǎn
@@ -14219,7 +14219,7 @@
 滿	mǎn
 漀	qǐng
 漁	yú
-漂	piào
+漂	piào,piāo,piǎo
 漃	jì
 漄	yá
 漅	cháo
@@ -14349,7 +14349,7 @@
 澁	sè
 澂	chéng
 澃	jiǒng
-澄	chéng
+澄	chéng,dèng
 澅	huà
 澆	jiāo
 澇	lào
@@ -14647,7 +14647,7 @@
 炫	xuàn
 炬	jù
 炭	tàn
-炮	pào
+炮	pào,páo,bāo
 炯	jiǒng
 炰	páo
 炱	tái
@@ -14657,7 +14657,7 @@
 炵	tōng
 炶	shǎn
 炷	zhù
-炸	zhà
+炸	zhà,zhá
 点	diǎn
 為	wèi
 炻	shí
@@ -14887,7 +14887,7 @@
 熜	cōng
 熝	lù
 熞	jiān
-熟	shú
+熟	shú,shóu
 熠	yì
 熡	lóu
 熢	péng
@@ -14941,7 +14941,7 @@
 燒	shāo
 燓	fén
 燔	fán
-燕	yàn
+燕	yàn,yān
 燖	xún
 燗	làn
 燘	měi
@@ -15026,7 +15026,7 @@
 爧	líng
 爨	cuàn
 爩	yù
-爪	zhǎo
+爪	zhuǎ,zhǎo
 爫	zhǎo
 爬	pá
 爭	zhēng
@@ -15055,7 +15055,7 @@
 牄	qiāng
 牅	yōng
 牆	qiáng
-片	piàn
+片	piàn,piān
 版	bǎn
 牉	pàn
 牊	cháo
@@ -15375,11 +15375,11 @@
 玄	xuán
 玅	miào
 玆	zī
-率	lǜ
+率	lǜ,shuài
 玈	lú
 玉	yù
 玊	sù
-王	wáng
+王	wáng,wàng
 玌	qiú
 玍	gǎ
 玎	dīng
@@ -15726,7 +15726,7 @@
 瓣	bàn
 瓤	ráng
 瓥	lì
-瓦	wǎ
+瓦	wǎ,wà
 瓨	xiáng
 瓩	qiān
 瓪	bǎn
@@ -15839,7 +15839,7 @@
 留	liú
 畚	běn
 畛	zhěn
-畜	chù
+畜	chù,xù
 畝	mǔ
 畞	mǔ
 畟	cè
@@ -15853,7 +15853,7 @@
 畧	lüè
 畨	pān
 畩	yī
-番	fān
+番	fān,pān
 畫	huà
 畬	shē
 畭	yú
@@ -15906,7 +15906,7 @@
 疜	xià
 疝	shàn
 疞	xū
-疟	nüè
+疟	nüè,yào
 疠	lì
 疡	yáng
 疢	chèn
@@ -16135,7 +16135,7 @@
 皁	zào
 皂	zào
 皃	mào
-的	de
+的	de,dí,dì
 皅	pā
 皆	jiē
 皇	huáng
@@ -16222,7 +16222,7 @@
 盘	pán
 盙	fǔ
 盚	qiú
-盛	shèng
+盛	shèng,chéng
 盜	dào
 盝	lù
 盞	zhǎn
@@ -16251,7 +16251,7 @@
 盵	qì
 盶	yuǎn
 盷	tián
-相	xiāng
+相	xiāng,xiàng
 盹	dǔn
 盺	xīn
 盻	xì
@@ -16260,7 +16260,7 @@
 盾	dùn
 盿	mín
 眀	míng
-省	shěng
+省	shěng,xǐng
 眂	shì
 眃	yún
 眄	miǎn
@@ -16270,7 +16270,7 @@
 眈	dān
 眉	méi
 眊	mào
-看	kàn
+看	kàn,kān
 県	xiàn
 眍	kōu
 眎	shì
@@ -16323,7 +16323,7 @@
 眽	mò
 眾	zhòng
 眿	mò
-着	zhe
+着	zhe,zháo,zhuó,zhāo
 睁	zhēng
 睂	méi
 睃	suō
@@ -16712,7 +16712,7 @@
 磂	liú
 磃	sī
 磄	táng
-磅	bàng
+磅	bàng,páng
 磆	huá
 磇	pī
 磈	wěi
@@ -16747,7 +16747,7 @@
 磥	lěi
 磦	biāo
 磧	qì
-磨	mó
+磨	mó,mò
 磩	qì
 磪	cuī
 磫	zōng
@@ -16900,11 +16900,11 @@
 祾	líng
 祿	lù
 禀	bǐng
-禁	jìn
+禁	jìn,jīn
 禂	dǎo
 禃	zhí
 禄	lù
-禅	chán
+禅	chán,shàn
 禆	bì
 禇	zhě
 禈	huī
@@ -16976,7 +16976,7 @@
 秊	nián
 秋	qiū
 秌	qiū
-种	zhǒng
+种	zhǒng,zhòng
 秎	fèn
 秏	hào
 秐	yún
@@ -16987,7 +16987,7 @@
 秕	bǐ
 秖	zhī
 秗	yù
-秘	mì
+秘	mì,bì
 秙	kù
 秚	bàn
 秛	pī
@@ -17011,7 +17011,7 @@
 秭	zǐ
 秮	huó
 积	jī
-称	chēng
+称	chēng,chèn
 秱	tóng
 秲	zhì
 秳	huó
@@ -17149,7 +17149,7 @@
 穷	qióng
 穸	xī
 穹	qióng
-空	kōng
+空	kōng,kòng
 穻	yū
 穼	shēn
 穽	jǐng
@@ -17367,7 +17367,7 @@
 筑	zhù
 筒	tǒng
 筓	jī
-答	dá
+答	dá,dā
 筕	háng
 策	cè
 筗	zhòng
@@ -17691,7 +17691,7 @@
 粕	pò
 粖	mò
 粗	cū
-粘	zhān
+粘	zhān,nián
 粙	zhòu
 粚	chī
 粛	sù
@@ -17790,7 +17790,7 @@
 糸	mì
 糹	sī
 糺	jiū
-系	xì
+系	xì,jì
 糼	gōng
 糽	zhěng
 糾	jiū
@@ -17842,7 +17842,7 @@
 紬	chóu
 紭	hóng
 紮	zā
-累	lèi
+累	lèi,lěi,léi
 細	xì
 紱	fú
 紲	xiè
@@ -18217,7 +18217,7 @@
 纣	zhòu
 纤	xiān
 纥	gē
-约	yuē
+约	yuē,yāo
 级	jí
 纨	wán
 纩	kuàng
@@ -18262,16 +18262,16 @@
 绐	dài
 绑	bǎng
 绒	róng
-结	jié
+结	jié,jiē
 绔	kù
 绕	rào
 绖	dié
 绗	háng
 绘	huì
-给	gěi
+给	gěi,jǐ
 绚	xuàn
 绛	jiàng
-络	luò
+络	luò,lào
 绝	jué
 绞	jiǎo
 统	tǒng
@@ -18291,7 +18291,7 @@
 续	xù
 绮	qǐ
 绯	fēi
-绰	chuò
+绰	chuò,chāo
 绱	shàng
 绲	gǔn
 绳	shéng
@@ -18303,10 +18303,10 @@
 绹	táo
 绺	liǔ
 绻	quǎn
-综	zōng
+综	zōng,zèng
 绽	zhàn
 绾	wǎn
-绿	lǜ
+绿	lǜ,lù
 缀	zhuì
 缁	zī
 缂	kè
@@ -18336,7 +18336,7 @@
 缚	fù
 缛	rù
 缜	zhěn
-缝	fèng
+缝	féng,fèng
 缞	cuī
 缟	gǎo
 缠	chán
@@ -18405,7 +18405,7 @@
 罟	gǔ
 罠	mín
 罡	gāng
-罢	bà
+罢	bà,ba
 罣	guà
 罤	tí
 罥	juàn
@@ -18523,7 +18523,7 @@
 翕	xī
 翖	xī
 翗	ké
-翘	qiào
+翘	qiào,qiáo
 翙	huì
 翚	huī
 翛	xiāo
@@ -18767,7 +18767,7 @@
 胉	bó
 胊	qú
 胋	tián
-背	bèi
+背	bèi,bēi
 胍	guā
 胎	tāi
 胏	zǐ
@@ -18777,7 +18777,7 @@
 胓	píng
 胔	zì
 胕	fǔ
-胖	pàng
+胖	pàng,pán
 胗	zhēn
 胘	xián
 胙	zuò
@@ -18828,13 +18828,13 @@
 脆	cuì
 脇	xié
 脈	mài
-脉	mài
+脉	mài,mò
 脊	jí
 脋	xié
 脌	nin
 脍	kuài
 脎	sà
-脏	zàng
+脏	zāng,zàng
 脐	qí
 脑	nǎo
 脒	mǐ
@@ -18845,7 +18845,7 @@
 脗	wěn
 脘	wǎn
 脙	xiū
-脚	jiǎo
+脚	jiǎo,jué
 脛	jìng
 脜	yǒu
 脝	hēng
@@ -18947,7 +18947,7 @@
 腽	wà
 腾	téng
 腿	tuǐ
-膀	bǎng
+膀	bǎng,páng,pāng
 膁	qiǎn
 膂	lǚ
 膃	wà
@@ -19013,7 +19013,7 @@
 膿	nóng
 臀	tún
 臁	lián
-臂	bì
+臂	bì,bei
 臃	yōng
 臄	jué
 臅	chù
@@ -19056,7 +19056,7 @@
 自	zì
 臫	jiǎo
 臬	niè
-臭	chòu
+臭	chòu,xiù
 臮	jì
 臯	gāo
 臰	chòu
@@ -19088,7 +19088,7 @@
 舊	jiù
 舋	xìn
 舌	shé
-舍	shě
+舍	shě,shè
 舎	shè
 舏	jiǔ
 舐	shì
@@ -19119,7 +19119,7 @@
 舩	chuán
 航	háng
 舫	fǎng
-般	bān
+般	bān,pán,bō
 舭	bǐ
 舮	lú
 舯	zhōng
@@ -19189,7 +19189,7 @@
 良	liáng
 艰	jiān
 艱	jiān
-色	sè
+色	sè,shǎi
 艳	yàn
 艴	fú
 艵	pīng
@@ -19201,7 +19201,7 @@
 艻	lè
 艼	tīng
 艽	jiāo
-艾	ài
+艾	ài,yì
 艿	nǎi
 芀	tiáo
 芁	jiāo
@@ -19648,7 +19648,7 @@
 萺	mào
 萻	ān
 萼	è
-落	luò
+落	luò,là,lào
 萾	yíng
 萿	kuò
 葀	kuò
@@ -19740,7 +19740,7 @@
 蒖	zhēn
 蒗	làng
 蒘	rú
-蒙	méng
+蒙	méng,mēng,měng
 蒚	lì
 蒛	quē
 蒜	suàn
@@ -19862,7 +19862,7 @@
 蔐	dí
 蔑	miè
 蔒	xūn
-蔓	màn
+蔓	màn,wàn
 蔔	bó
 蔕	dì
 蔖	cuó
@@ -19975,7 +19975,7 @@
 薁	yù
 薂	xí
 薃	hào
-薄	báo
+薄	báo,bó,bò
 薅	hāo
 薆	ài
 薇	wēi
@@ -20050,7 +20050,7 @@
 藌	mì
 藍	lán
 藎	jìn
-藏	cáng
+藏	cáng,zàng
 藐	miǎo
 藑	qióng
 藒	qiè
@@ -20675,7 +20675,7 @@
 蠽	jié
 蠾	zhú
 蠿	zhuō
-血	xuè
+血	xuè,xiě
 衁	huāng
 衂	nǜ
 衃	pēi
@@ -20687,7 +20687,7 @@
 衉	kā
 衊	miè
 衋	xì
-行	xíng
+行	xíng,háng
 衍	yǎn
 衎	kàn
 衏	yuàn
@@ -20996,7 +20996,7 @@
 襾	yà
 西	xī
 覀	xī
-要	yào
+要	yào,yāo
 覂	fěng
 覃	tán
 覄	fù
@@ -21061,14 +21061,14 @@
 覿	dí
 觀	guān
 见	jiàn
-观	guān
+观	guān,guàn
 觃	yàn
 规	guī
 觅	mì
 视	shì
 觇	chān
 览	lǎn
-觉	jué
+觉	jué,jiào
 觊	jì
 觋	xí
 觌	dí
@@ -21077,7 +21077,7 @@
 觏	gòu
 觐	jìn
 觑	qù
-角	jiǎo
+角	jiǎo,jué
 觓	qiú
 觔	jīn
 觕	cū
@@ -21094,7 +21094,7 @@
 觠	quán
 觡	gé
 觢	shì
-解	jiě
+解	jiě,jiè,xiè
 觤	guǐ
 觥	gōng
 触	chù
@@ -21577,7 +21577,7 @@
 诃	hē
 评	píng
 诅	zǔ
-识	shí
+识	shí,zhì
 诇	xiòng
 诈	zhà
 诉	sù
@@ -21616,21 +21616,21 @@
 诪	zhōu
 诫	jiè
 诬	wū
-语	yǔ
+语	yǔ,yù
 诮	qiào
 误	wù
 诰	gào
 诱	yòu
 诲	huì
 诳	kuáng
-说	shuō
+说	shuō,shuì
 诵	sòng
 诶	éi
 请	qǐng
 诸	zhū
 诹	zōu
 诺	nuò
-读	dú
+读	dú,dòu
 诼	zhuó
 诽	fěi
 课	kè
@@ -21638,7 +21638,7 @@
 谀	yú
 谁	shéi
 谂	shěn
-调	diào
+调	tiáo,diào
 谄	chǎn
 谅	liàng
 谆	zhūn
@@ -21700,7 +21700,7 @@
 谾	hōng
 谿	xī
 豀	xī
-豁	huō
+豁	huō,huò
 豂	liáo
 豃	hǎn
 豄	dú
@@ -22050,7 +22050,7 @@
 趜	jú
 趝	jiàn
 趞	què
-趟	tàng
+趟	tàng,tāng
 趠	chuò
 趡	cuǐ
 趢	lù
@@ -22505,13 +22505,13 @@
 轣	lì
 轤	lú
 轥	lìn
-车	chē
+车	chē,jū
 轧	yà
 轨	guǐ
 轩	xuān
 轪	dài
 轫	rèn
-转	zhuǎn
+转	zhuǎn,zhuàn
 轭	è
 轮	lún
 软	ruǎn
@@ -22528,7 +22528,7 @@
 轺	yáo
 轻	qīng
 轼	shì
-载	zài
+载	zài,zǎi
 轾	zhì
 轿	jiào
 辀	zhōu
@@ -22562,7 +22562,7 @@
 辜	gū
 辝	cí
 辞	cí
-辟	pì
+辟	pì,bì
 辠	zuì
 辡	biàn
 辢	là
@@ -22602,7 +22602,7 @@
 迄	qì
 迅	xùn
 迆	yí
-过	guò
+过	guò,guo
 迈	mài
 迉	qī
 迊	zā
@@ -22619,7 +22619,7 @@
 迕	wù
 迖	dá
 迗	é
-还	hái
+还	hái,huán
 这	zhè
 迚	dá
 进	jìn
@@ -22746,7 +22746,7 @@
 達	dá
 違	wéi
 遖	nán
-遗	yí
+遗	yí,wèi
 遘	gòu
 遙	yáo
 遚	chòu
@@ -22912,7 +22912,7 @@
 郺	yōng
 郻	qiāo
 郼	yī
-都	dōu
+都	dōu,dū
 郾	yǎn
 郿	méi
 鄀	ruò
@@ -23120,9 +23120,9 @@
 释	shì
 釋	shì
 里	lǐ
-重	zhòng
+重	zhòng,chóng
 野	yě
-量	liàng
+量	liàng,liáng
 釐	xī
 金	jīn
 釒	jīn
@@ -23820,7 +23820,7 @@
 钆	gá
 钇	yǐ
 针	zhēn
-钉	dīng
+钉	dīng,dìng
 钊	zhāo
 钋	pō
 钌	liǎo
@@ -23870,7 +23870,7 @@
 钸	bū
 钹	bó
 钺	yuè
-钻	zuān
+钻	zuān,zuàn
 钼	mù
 钽	tǎn
 钾	jiǎ
@@ -23933,7 +23933,7 @@
 铷	rú
 铸	zhù
 铹	láo
-铺	pù
+铺	pū,pù
 铻	wú
 铼	lái
 铽	tè
@@ -24066,7 +24066,7 @@
 镼	qū
 镽	liǎo
 镾	mí
-长	zhǎng
+长	cháng,zhǎng
 門	mén
 閁	mà
 閂	shuān
@@ -24183,7 +24183,7 @@
 闱	wéi
 闲	xián
 闳	hóng
-间	jiān
+间	jiān,jiàn
 闵	mǐn
 闶	kāng
 闷	mèn
@@ -24258,7 +24258,7 @@
 阼	zuò
 阽	diàn
 阾	lǐng
-阿	ā
+阿	ā,ē
 陀	tuó
 陁	tuó
 陂	bēi
@@ -24272,7 +24272,7 @@
 陊	duò
 陋	lòu
 陌	mò
-降	jiàng
+降	jiàng,xiáng
 陎	shū
 陏	duò
 限	xiàn
@@ -24385,9 +24385,9 @@
 隻	zhī
 隼	sǔn
 隽	juàn
-难	nán
+难	nán,nàn
 隿	yì
-雀	què
+雀	què,qiāo,qiǎo
 雁	yàn
 雂	qín
 雃	qiān
@@ -24501,7 +24501,7 @@
 霯	tèng
 霰	xiàn
 霱	yù
-露	lù
+露	lù,lòu
 霳	lóng
 霴	dài
 霵	jí
@@ -24871,7 +24871,7 @@
 颡	sǎng
 颢	hào
 颣	lèi
-颤	chàn
+颤	chàn,zhàn
 颥	rú
 颦	pín
 颧	quán
@@ -25073,7 +25073,7 @@
 饫	yù
 饬	chì
 饭	fàn
-饮	yǐn
+饮	yǐn,yìn
 饯	jiàn
 饰	shì
 饱	bǎo
@@ -25387,7 +25387,7 @@
 骥	jì
 骦	shuāng
 骧	xiāng
-骨	gǔ
+骨	gǔ,gū
 骩	wěi
 骪	wěi
 骫	wěi
@@ -25887,7 +25887,7 @@
 鲙	kuài
 鲚	jì
 鲛	jiāo
-鲜	xiān
+鲜	xiān,xiǎn
 鲝	zhǎ
 鲞	xiǎng
 鲟	xún
@@ -26579,7 +26579,7 @@
 齍	zī
 齎	jī
 齏	jī
-齐	qí
+齐	qí,jì
 齑	jī
 齒	chǐ
 齓	chèn
@@ -26658,7 +26658,7 @@
 龜	guī
 龝	qiū
 龞	biē
-龟	guī
+龟	guī,jūn,qiū
 龠	yuè
 龡	chuī
 龢	hé
