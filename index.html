@@ -5055,8 +5055,8 @@ body.is-snap-route .snap-dots {
       <div class="hud">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
           <div class="chip-group" id="splitModeChips">
-            <button class="chip active" data-splitmode="shape2" type="button">仅练形码（2 键）</button>
-            <button class="chip" data-splitmode="full4" type="button">完整音形（4 键）</button>
+            <button class="chip active" data-splitmode="full4" type="button">完整音形（4 键）</button>
+            <button class="chip" data-splitmode="shape2" type="button">仅练形码（2 键）</button>
           </div>
           <div class="chip-group" id="splitScopeChips">
             <button class="chip active" data-scope="top1000" type="button">常用 1000 字</button>
@@ -6065,7 +6065,7 @@ const ROADMAP_STEPS = [
     time: '约 1 天',
     desc: '读一遍六条核心口诀，直接在拆字实战里敲几组常用字，马上就能把字根用活。',
     tips: [
-      '先练「仅后两码形码」，熟练后再切换「完整 4 码」建立完整节奏',
+      '默认先练「完整音形（4 键）」建立双拼+形码的完整节奏；已熟练的老手可切「仅练形码（2 键）」专攻拆字',
       '此阶段不追求速度，重点是看到汉字能立刻反应出首末字根',
       '遇到生僻字拿不准时，随时去 chaifen.app 或 Rime 按 Ctrl+I 反查'
     ],
@@ -6119,7 +6119,7 @@ const DEFAULT_STATE = {
   roadmapDone: [false, false, false, false, false],
   zg: JSON.parse(JSON.stringify(DEFAULT_ZG)),
   sp: { mode: 'all', showHint: true, right: 0, wrong: 0, combo: 0, mastered: [] },
-  split: { mode: 'shape2', right: 0, wrong: 0, combo: 0, mastered: [] },
+  split: { mode: 'full4', right: 0, wrong: 0, combo: 0, mastered: [] },
   short: { cat: 'all', right: 0, wrong: 0, combo: 0, mastered: [] }
 };
 
@@ -8082,6 +8082,8 @@ function nextSplitQuestion() {
   splitCur = hydrateSplitItem(pool[Math.floor(Math.random() * pool.length)]);
   splitTyped = ''; splitLocked = false; splitMissed = false;
   const is4 = STATE.split.mode === 'full4';
+  const modeWrap = $('splitModeChips');
+  if (modeWrap) modeWrap.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x.dataset.splitmode === STATE.split.mode));
   const scopeName = isBuiltin ? '内置精校' : (splitScope === 'top1000' ? '常用 1000 字' : '全词库 ' + CUSTOM_DICT.length + ' 字');
   $('splitLabel').textContent = scopeName + ' · ' + (is4 ? '输入完整音形 4 码（双拼 + 形码）' : '输入简单鹤首末形码（后 2 码）');
   $('splitChar').textContent = splitCur.ch;
