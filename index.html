@@ -904,6 +904,11 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
   margin-top: 2px;
   transition: 0.16s;
 }
+.step-prog { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+.step-prog-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-faint); }
+.step-prog-row b { color: var(--ink-soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+.step-prog-bar { height: 5px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.step-prog-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.35s ease; }
 .step-card.done .step-check { background: var(--ok); border-color: var(--ok); color: #fff; }
 .step-card.skipped .step-check { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
 .step-body h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -6110,7 +6115,7 @@ const DEFAULT_STATE = {
   showZones: false,
   roadmapDone: [false, false, false, false, false],
   zg: JSON.parse(JSON.stringify(DEFAULT_ZG)),
-  sp: { mode: 'all', showHint: true, right: 0, wrong: 0, combo: 0 },
+  sp: { mode: 'all', showHint: true, right: 0, wrong: 0, combo: 0, mastered: [] },
   split: { mode: 'shape2', right: 0, wrong: 0, combo: 0, mastered: [] },
   short: { cat: 'all', right: 0, wrong: 0, combo: 0, mastered: [] }
 };
@@ -6128,7 +6133,10 @@ function loadState() {
       if (saved.zg && Array.isArray(saved.zg.levels) && saved.zg.levels.length === TOTAL_ZG) {
         base.zg = Object.assign(JSON.parse(JSON.stringify(DEFAULT_ZG)), saved.zg);
       }
-      if (saved.sp) base.sp = Object.assign(base.sp, saved.sp);
+      if (saved.sp) {
+        base.sp = Object.assign(base.sp, saved.sp);
+        if (!Array.isArray(base.sp.mastered)) base.sp.mastered = [];
+      }
       if (saved.split) {
         base.split = Object.assign(base.split, saved.split);
         if (!Array.isArray(base.split.mastered)) base.split.mastered = [];
@@ -6715,11 +6723,11 @@ function initScrollCue() {
     if (b === 'e') return ini + 'e';
     if (b === 'i') return ini + 'i';
     if (b === 'u') return ini + 'u';
-    if (b === 'o') return ('bpmf'.includes(a) ? ini + 'o' : ini + 'uo');
+    if (b === 'o') return ('bpmfwy'.includes(a) ? ini + 'o' : ini + 'uo');
     if (b === 'q') return ini + 'iu';
     if (b === 'w') return ini + 'ei';
     if (b === 'r') return ini + 'uan';
-    if (b === 't') return ('nljqxy'.includes(a) ? ini + 'ue' : ini + 'ue');
+    if (b === 't') return ('nl'.includes(a) ? ini + 'üe' : ini + 'ue');
     if (b === 'y') return ini + 'un';
     if (b === 'p') return ini + 'ie';
     if (b === 's') return ('jqx'.includes(a) ? ini + 'iong' : ini + 'ong');
@@ -6731,7 +6739,7 @@ function initScrollCue() {
     if (b === 'k') return ('gkhviu'.includes(a) ? ini + 'uai' : ini + 'ing');
     if (b === 'l') return ('gkhviu'.includes(a) ? ini + 'uang' : ini + 'iang');
     if (b === 'z') return ini + 'ou';
-    if (b === 'x') return ('gkhviu'.includes(a) ? ini + 'ua' : ini + 'ia');
+    if (b === 'x') return ('gkhviur'.includes(a) ? ini + 'ua' : ini + 'ia');
     if (b === 'c') return ini + 'ao';
     if (b === 'v') return ('nl'.includes(a) ? ini + 'ü' : ini + 'ui');
     if (b === 'b') return ini + 'in';
@@ -6806,12 +6814,26 @@ function initScrollCue() {
       const rawCodes = entry && entry.codes ? entry.codes : [];
       const rankedCodes = (sMap && sMap.get(ch)) ? sMap.get(ch) : rawCodes.map(c => c + '␣');
 
-      // 提取去重全拼读音（支持多音字）
+      // 提取标准带声调拼音（优先 Unicode CLDR 声调库，过滤飞键并保留多音字）
+      const stripTonePy = (s) => (s || '').replace(/[ǖǘǚǜ]/g, 'ü').normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g, '').normalize('NFC').toLowerCase();
+      const NON_PY_PREFIX = new Set(['cl','zl','ps','qh','qo','vk','xo','of','om','hm']);
+      const tonedMain = (window.JDH_PINYIN_TONED && window.JDH_PINYIN_TONED.get(ch)) || '';
       const pys = [];
+      const seenBase = new Set();
+      if (tonedMain) {
+        pys.push(tonedMain);
+        seenBase.add(stripTonePy(tonedMain));
+      }
       for (const c of rawCodes) {
         if (c.length >= 2) {
-          const full = spToFullPinyin(c.slice(0, 2));
-          if (full && !pys.includes(full)) pys.push(full);
+          const pre = c.slice(0, 2).toLowerCase();
+          if (NON_PY_PREFIX.has(pre)) continue;
+          const full = spToFullPinyin(pre);
+          const base = stripTonePy(full);
+          if (full && base && !seenBase.has(base)) {
+            pys.push(full);
+            seenBase.add(base);
+          }
         }
       }
       if (!pys.length && entry && entry.py) pys.push(entry.py);
@@ -6906,6 +6928,7 @@ function initScrollCue() {
   };
   const saveHealthStore = (st) => {
     try { localStorage.setItem(HL_STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+    if (typeof syncOverviewCounters === 'function') syncOverviewCounters();
   };
 
   let hlStore = loadHealthStore();
@@ -7411,10 +7434,91 @@ function switchSubTab(tabBarId, containerId, targetId) {
   }
 }
 
+function getHealthMetrics() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('jdh_health_v1') || '{}');
+    return {
+      totalCount: Number(raw.totalCount) || 0,
+      recordCount: Array.isArray(raw.records) ? raw.records.length : 0
+    };
+  } catch (e) {
+    return { totalCount: 0, recordCount: 0 };
+  }
+}
+
+function getStepProgress(idx) {
+  const zgM = STATE.zg.levels.filter(l => l > 1).length;
+  const spR = STATE.sp.right || 0;
+  const spW = STATE.sp.wrong || 0;
+  const spAcc = (spR + spW) ? Math.round(spR / (spR + spW) * 100) : 0;
+  const spPoolLen = SP_BANK.length;
+  const spM = Array.isArray(STATE.sp.mastered) ? SP_BANK.filter(x => STATE.sp.mastered.includes(x.ch)).length : 0;
+  const splitLen = SPLIT_BANK.length;
+  const splitM = countMasteredInPool(SPLIT_BANK);
+  const shortLen = Math.max(1, SHORT_BANK.length);
+  const shortM = SHORT_BANK.filter(x => STATE.short.mastered.includes(x.code)).length;
+  const hl = getHealthMetrics();
+
+  if (idx === 0) {
+    const ok = spM >= spPoolLen && spR >= 80 && spAcc >= 90;
+    const rawPct = Math.round(((Math.min(spM, spPoolLen) / spPoolLen) * 0.5 + (Math.min(spR, 80) / 80) * 0.5) * 100);
+    const pct = ok ? 100 : Math.min(95, rawPct);
+    return {
+      auto: ok, pct,
+      tag: ok ? '已达标' : (pct + '%'),
+      detail: '双拼题库 ' + spM + '/' + spPoolLen + ' · 累计答对 ' + Math.min(spR, 80) + '/80' + ((spR + spW) ? (' · 正确率 ' + spAcc + '%（需 ≥90%）') : '')
+    };
+  }
+  if (idx === 1) {
+    const ok = zgM >= TOTAL_ZG;
+    const pct = Math.min(100, Math.round(zgM / TOTAL_ZG * 100));
+    return {
+      auto: ok, pct,
+      tag: ok ? '已达标' : (pct + '%'),
+      detail: '97 字根已掌握 ' + zgM + ' / ' + TOTAL_ZG + ' 个'
+    };
+  }
+  if (idx === 2) {
+    const ok = splitM >= splitLen;
+    const pct = Math.min(100, Math.round(splitM / splitLen * 100));
+    return {
+      auto: ok, pct,
+      tag: ok ? '已达标' : (pct + '%'),
+      detail: '精校拆字题库已掌握 ' + splitM + ' / ' + splitLen + ' 字'
+    };
+  }
+  if (idx === 3) {
+    const ok = hl.recordCount >= 3 || hl.totalCount >= 200;
+    const pct = ok ? 100 : Math.min(99, Math.round(Math.max(hl.recordCount / 3, hl.totalCount / 200) * 100));
+    return {
+      auto: ok, pct,
+      tag: ok ? '已实机达标' : (pct > 0 ? (pct + '%') : '装好后可打卡'),
+      detail: '实机跟打 ' + Math.min(hl.recordCount, 3) + '/3 轮 或 循环输入 ' + Math.min(hl.totalCount, 200) + '/200 字（也可手动打卡）'
+    };
+  }
+  if (idx === 4) {
+    const hlReady = hl.recordCount >= 5 || hl.totalCount >= 500;
+    const shortReady = shortM >= shortLen;
+    const ok = shortReady && hlReady;
+    const hlRatio = Math.min(1, Math.max(hl.recordCount / 5, hl.totalCount / 500));
+    const pct = ok ? 100 : Math.min(99, Math.round(((Math.min(shortM, shortLen) / shortLen) * 0.5 + hlRatio * 0.5) * 100));
+    return {
+      auto: ok, pct,
+      tag: ok ? '已达标' : (pct + '%'),
+      detail: '核心简码 ' + shortM + '/' + shortLen + ' · 实机跟打 ' + Math.min(hl.recordCount, 5) + '/5 轮（或循环 ' + Math.min(hl.totalCount, 500) + '/500 字）'
+    };
+  }
+  return { auto: false, pct: 0, tag: '', detail: '' };
+}
+
+function isStepDone(idx) {
+  return !!(STATE.roadmapDone[idx] || getStepProgress(idx).auto);
+}
+
 function syncOverviewCounters() {
   const m = STATE.zg.levels.filter(l => l > 1).length;
   const activeIndices = STATE.skipSp ? [1, 2, 3, 4] : [0, 1, 2, 3, 4];
-  const doneSteps = activeIndices.filter(i => STATE.roadmapDone[i]).length;
+  const doneSteps = activeIndices.filter(i => isStepDone(i)).length;
   const totalSteps = activeIndices.length;
   const pct = Math.round(doneSteps / totalSteps * 100);
 
@@ -7568,7 +7672,8 @@ function renderRoadmap() {
   let stepNum = 0;
   ROADMAP_STEPS.forEach((st, idx) => {
     const isSkipped = !!(st.isSp && STATE.skipSp);
-    const done = !!STATE.roadmapDone[idx];
+    const prog = getStepProgress(idx);
+    const done = !!(STATE.roadmapDone[idx] || prog.auto);
     if (!isSkipped) stepNum++;
 
     const card = document.createElement('div');
@@ -7588,9 +7693,10 @@ function renderRoadmap() {
       card.innerHTML =
         '<button class="step-check" type="button" aria-label="切换步骤完成状态">' + (done ? '✓' : '') + '</button>' +
         '<div class="step-body">' +
-          '<h3>Step 0' + stepNum + ' · ' + st.title + ' <span class="tag">' + st.time + '</span></h3>' +
+          '<h3>Step 0' + stepNum + ' · ' + st.title + ' <span class="tag">' + st.time + '</span>' + (prog.tag ? ' <span class="tag' + (done ? ' tag-blue' : '') + '">' + (prog.auto ? prog.tag : (done ? '已打卡' : prog.tag)) + '</span>' : '') + '</h3>' +
           '<p>' + st.desc + '</p>' +
           '<ul class="step-tips">' + st.tips.map(t => '<li>' + t + '</li>').join('') + '</ul>' +
+          (prog.detail ? '<div class="step-prog"><div class="step-prog-row"><span>' + prog.detail + '</span><b>' + (done ? 100 : prog.pct) + '%</b></div><div class="step-prog-bar"><i style="width:' + (done ? 100 : prog.pct) + '%"></i></div></div>' : '') +
         '</div>' +
         '<div class="step-cta">' +
           '<button class="btn btn-primary btn-sm" data-step-jump="' + st.ctaJump + '" type="button">' + st.ctaLabel + '</button>' +
@@ -7598,6 +7704,10 @@ function renderRoadmap() {
           (st.isSp ? '<button class="btn btn-soft btn-sm" id="inlineSkipSpBtn" type="button">已会双拼，跳过</button>' : '') +
         '</div>';
       card.querySelector('.step-check').addEventListener('click', () => {
+        if (prog.auto && !STATE.roadmapDone[idx]) {
+          toast('该步骤已根据实际练习记录自动达标');
+          return;
+        }
         STATE.roadmapDone[idx] = !STATE.roadmapDone[idx];
         saveState(); renderRoadmap(); syncOverviewCounters();
         toast(STATE.roadmapDone[idx] ? '已打卡完成：' + st.title : '已取消打卡');
@@ -7732,7 +7842,9 @@ function resetSlotsForRetry(prefix, len) {
 let spCur = null, spTyped = '', spLocked = false, spMissed = false;
 function nextSpQuestion() {
   const pool = STATE.sp.mode === 'all' ? SP_BANK : SP_BANK.filter(x => x.cat === STATE.sp.mode);
-  spCur = pool[Math.floor(Math.random() * pool.length)];
+  const spUnmastered = Array.isArray(STATE.sp.mastered) ? pool.filter(x => !STATE.sp.mastered.includes(x.ch)) : [];
+  const srcPool = spUnmastered.length ? spUnmastered : pool;
+  spCur = srcPool[Math.floor(Math.random() * srcPool.length)];
   spTyped = ''; spLocked = false; spMissed = false;
   $('spChar').textContent = spCur.ch; $('spPinyin').textContent = spCur.py;
   $('spSlot0').textContent = ''; $('spSlot0').className = 'slot active';
@@ -7766,7 +7878,9 @@ function handleSpKey(k) {
     $('spSlot0').className = 'slot ok'; $('spSlot1').className = 'slot ok';
     $('spCard').classList.add('rightflash', 'pop');
     STATE.sp.right++; STATE.sp.combo++;
-    beep('ok'); saveState(); renderSpHud();
+    if (!Array.isArray(STATE.sp.mastered)) STATE.sp.mastered = [];
+    if (spCur && !STATE.sp.mastered.includes(spCur.ch)) STATE.sp.mastered.push(spCur.ch);
+    beep('ok'); saveState(); renderSpHud(); syncOverviewCounters();
     setTimeout(() => { $('spCard').classList.remove('rightflash', 'pop'); nextSpQuestion(); }, 360);
   } else {
     $('spSlot0').className = 'slot bad'; $('spSlot1').className = 'slot bad';
@@ -8376,6 +8490,15 @@ async function loadSearchIndex() {
       };
       if (parts[0]) window.JDH_SINGLE_RANKED = parseMapSec(parts[0]);
       if (parts[1]) window.JDH_WORD_RANKED = parseMapSec(parts[1]);
+      if (parts[2]) {
+        const pyMap = new Map();
+        for (const line of parts[2].split('\n')) {
+          if (!line) continue;
+          const tab = line.indexOf('\t');
+          if (tab > 0) pyMap.set(line.slice(0, tab), line.slice(tab + 1).trim());
+        }
+        window.JDH_PINYIN_TONED = pyMap;
+      }
       return true;
     } catch (e) {
       return false;
@@ -8536,7 +8659,7 @@ function handleShortKey(k) {
     $('shortCard').classList.add('rightflash', 'pop');
     STATE.short.right++; STATE.short.combo++;
     if (!STATE.short.mastered.includes(primary)) STATE.short.mastered.push(primary);
-    beep('ok'); saveState(); renderShortHud();
+    beep('ok'); saveState(); renderShortHud(); syncOverviewCounters();
     setTimeout(() => { $('shortCard').classList.remove('rightflash', 'pop'); nextShortQuestion(); }, 380);
   } else {
     for (let i = 0; i < primary.length; i++) $('shortSlot' + i).className = 'slot bad';

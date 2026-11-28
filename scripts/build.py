@@ -91,7 +91,10 @@ s5 = "\n".join(
 # 首屏只保留 s1/s2/s3（核心单字 + 二简 + 三简）；s4/s5 是查字用的
 # 全部编码/选重位次，单独输出 assets/dict-search.gz，首次查字时再加载。
 core_payload = "\n===\n".join([s1, s2, s3])
-search_payload = "\n===\n".join([s4, s5])
+# Section 6: 标准带声调拼音表（Unicode CLDR / ICU Han-Latin 逐字生成）
+py_toned_path = SRC / "pinyin_toned.tsv"
+s6 = py_toned_path.read_text(encoding="utf-8").strip() if py_toned_path.exists() else ""
+search_payload = "\n===\n".join([s4, s5, s6])
 
 def gzip_bytes(text):
     gz = bytearray(gzip.compress(text.encode("utf-8"), 9, mtime=0))
