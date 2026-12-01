@@ -99,12 +99,15 @@ def build_cards():
         if dedup in seen:
             continue
         seen.add(dedup)
-        name = it["name"]
-        for a in ("（", "("):
-            if a in name:
-                name = name.split(a)[0]
-        parts = [p for p in name.replace("(", " ").replace("（", " ").split() if p]
-        by_key.setdefault(it["key"], []).append(parts)
+        name, note = it["name"], ""
+        for a, b in (("（", "）"), ("(", ")")):
+            if a in name and b in name:
+                pre, rest = name.split(a, 1)
+                note, post = rest.split(b, 1)
+                name = (pre + " " + post).strip()
+                break
+        parts = [p for p in name.split() if p]
+        by_key.setdefault(it["key"], []).append((parts, note))
     return by_key
 
 
@@ -138,7 +141,7 @@ def main():
     parts.append(text_paths("简单鹤 26 键字根图", 52, 102, 32, INK))
 
     # 右上角胶囊规格标签
-    pill_txt = "26 键 · 97 字根"
+    pill_txt = "V9 · 26 键 · 97 字根"
     pill_w = text_width(pill_txt, 13) + 32
     pill_x = W - 52 - pill_w
     parts.append(
@@ -188,8 +191,13 @@ def main():
             line_h = 18.2 if len(groups) >= 6 else 19.5
             start_y = y + (46 if len(groups) >= 6 else 49)
             fsize = 13.8 if len(groups) >= 6 else 14.5
-            for li, card in enumerate(groups):
-                parts.append(text_paths(" ".join(card), x + 12, start_y + li * line_h, fsize, INK))
+            for li, (card, note) in enumerate(groups):
+                line_text = " ".join(card)
+                ly = start_y + li * line_h
+                parts.append(text_paths(line_text, x + 12, ly, fsize, INK))
+                if note:
+                    nx = x + 12 + text_width(line_text, fsize) + 3
+                    parts.append(text_paths(note, nx, ly - 0.5, fsize * 0.72, INK_FAINT))
 
     # 3. 底部补充辨析卡片（朱红左竖线，与官网 .motto-card / 卡片风格一致）
     note_x, note_y, note_w, note_h = 52, 678, W - 104, 232

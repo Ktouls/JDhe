@@ -1008,6 +1008,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .zg-keycap .zk-stroke { position: absolute; right: 7px; bottom: 7px; font-size: 13px; font-weight: 700; color: var(--accent); border: 1px solid rgba(194, 59, 50, 0.42); background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; line-height: 1.25; pointer-events: none; }
 .zg-keycap .zk-roots { font-family: 'JdhChai', "KaiTi", "Noto Serif CJK SC", serif; font-size: 17px; line-height: 1.44; color: var(--ink); word-break: break-all; }
 .zg-keycap .zk-roots span { display: inline-block; margin-right: 3px; }
+.zg-keycap .zk-roots .zk-note { font-family: var(--font-sans); font-size: 10px; color: var(--ink-faint); margin-left: -2px; margin-right: 4px; vertical-align: 1px; }
 .zg-kb.zones .z-lp { background: rgba(217, 48, 37, 0.06); }
 .zg-kb.zones .z-lr { background: rgba(227, 116, 0, 0.065); }
 .zg-kb.zones .z-lm { background: rgba(24, 128, 56, 0.065); }
@@ -1317,6 +1318,7 @@ body[data-route="practice"] .container {
 .zcell .bar i { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
 .zcell .zitems { font-family: 'JdhChai', "KaiTi", "Noto Serif CJK SC", serif; font-size: 22px; line-height: 1.5; color: var(--ink); word-break: break-all; margin-bottom: 12px; }
 .zcell .zitems span { display: inline-block; margin-right: 6px; }
+.zcell .zitems .znote { font-family: var(--font-sans); font-size: 12px; color: var(--ink-faint); margin-left: -4px; margin-right: 8px; vertical-align: 1px; }
 
 /* ==================== 9. VIEW 5: Download & Ecosystem (Airy, Decluttered) ==================== */
 .dl-primary-grid {
@@ -1807,6 +1809,12 @@ body[data-route="practice"] .container {
 }
 .zg-kb.is-scaled .zk-roots span {
   margin-right: 1px;
+}
+.zg-kb.is-scaled .zk-roots .zk-note {
+  font-size: 8.5px;
+  margin-left: -1px;
+  margin-right: 2px;
+  letter-spacing: 0;
 }
 
 /* Reduced Motion */
@@ -7553,7 +7561,7 @@ function renderVisualZigenChart() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'zg-keycap ' + (FINGER_ZONE[ch] || '') + (ch === activeChartKey ? ' active' : '') + (allDone ? ' all-done' : '');
-      const rootsHtml = list.map(i => CARDS[i].parts.map(p => '<span>' + p + '</span>').join('')).join('');
+      const rootsHtml = list.map(i => { const c = CARDS[i]; return c.parts.map(p => '<span>' + p + '</span>').join('') + (c.note ? '<span class="zk-note">' + c.note + '</span>' : ''); }).join('');
       const strokeTag = STROKE_BADGE[ch] ? '<span class="zk-stroke">' + STROKE_BADGE[ch] + '</span>' : '<span class="zk-cnt">' + done + '/' + list.length + '</span>';
       btn.innerHTML =
         '<div class="zk-head"><span class="zk-let">' + ch.toUpperCase() + '</span>' + strokeTag + '</div>' +
@@ -8034,7 +8042,7 @@ function renderZigenTable() {
     shown++;
     const done = list.filter(i => STATE.zg.levels[i] > 1).length;
     const cell = document.createElement('div'); cell.className = 'zcell';
-    const itemsHtml = list.map(i => CARDS[i].parts.map(p => '<span>' + p + '</span>').join('')).join('');
+    const itemsHtml = list.map(i => { const c = CARDS[i]; return c.parts.map(p => '<span>' + p + '</span>').join('') + (c.note ? '<span class="znote">' + c.note + '</span>' : ''); }).join('');
     cell.innerHTML =
       '<div><div class="kh"><span class="kk">' + k.toUpperCase() + '</span><span class="kp">' + done + '/' + list.length + '</span></div>' +
       '<div class="bar"><i style="width:' + Math.round(done / list.length * 100) + '%"></i></div>' +
