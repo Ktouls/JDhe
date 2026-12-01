@@ -51,7 +51,19 @@ def resolve(ch):
     return None, None, None
 
 
-def advance(ch, size):
+# 与 zg-data-jdh.js 的 mapZg 完全一致的窄偏旁光学字宽与左缩进
+OPTICAL_WIDTH = {
+    "纟": 0.5, "钅": 0.5, "扌": 0.5, "⻊": 0.5, "氵": 0.5, "亻": 0.5, "阝": 0.5, "": 0.5,
+    "礻": 0.8, "衤": 0.8,
+    "讠": 0.7, "牜": 0.7, "": 0.7,
+    "犭": 0.7, "忄": 0.7,
+}
+OPTICAL_INDENT = {"犭": 0.25, "忄": 0.25}
+
+
+def advance(ch, size, optical=False):
+    if optical and ch in OPTICAL_WIDTH:
+        return size * OPTICAL_WIDTH[ch]
     gs, upem, name = resolve(ch)
     if gs is None:
         return size * 0.5
@@ -70,22 +82,23 @@ def glyph_path(ch, x, baseline, size):
     return f'<path d="{d}"/>' if d else ""
 
 
-def text_width(text, size):
-    return sum(advance(c, size) for c in text)
+def text_width(text, size, optical=False):
+    return sum(advance(c, size, optical=optical) for c in text)
 
 
-def text_paths(text, x, baseline, size, color, anchor="start"):
-    total = text_width(text, size)
+def text_paths(text, x, baseline, size, color, anchor="start", optical=False):
+    total = text_width(text, size, optical=optical)
     if anchor == "end":
         x -= total
     elif anchor == "middle":
         x -= total / 2
     out, cursor = [], x
     for ch in text:
-        d = glyph_path(ch, cursor, baseline, size)
+        dx = size * OPTICAL_INDENT.get(ch, 0.0) if optical else 0.0
+        d = glyph_path(ch, cursor + dx, baseline, size)
         if d:
             out.append(d)
-        cursor += advance(ch, size)
+        cursor += advance(ch, size, optical=optical)
     body = "".join(out)
     return f'<g fill="{color}">{body}</g>' if body else ""
 
@@ -107,7 +120,7 @@ CHART_LAYOUT = {
     "s": [("鬼", ""), ("气彐⼹", ""), ("目自白臼", ""), ("十𠂇干千于", "")],
     "d": [("麻", ""), ("习钅", "")],
     "f": [("方", ""), ("虫\ue0c1", ""), ("八冫丷", ""), ("夕歹死", "")],
-    "g": [("五", ""), ("⺈", ""), ("土士", ""), ("足⻊", "")],
+    "g": [("五", ""), ("⺈", ""), ("足⻊", ""), ("土士", "")],
     "h": [("礻衤彳", ""), ("釆爫⺍⺌", "")],
     "j": [("扌", ""), ("丁可", ""), ("册\ue055", ""), ("文夂攵", "")],
     "k": [("儿", ""), ("衣", ""), ("寸氵", "")],
@@ -214,7 +227,7 @@ def main():
                     parts.append(text_paths(note, rx, ly - 1.0, note_size, INK_FAINT, anchor="end"))
                     parts.append(text_paths(txt, rx - nw - 2.5, ly, fsize, INK, anchor="end"))
                 else:
-                    parts.append(text_paths(txt, rx, ly, fsize, INK, anchor="end"))
+                    parts.append(text_paths(txt, rx, ly, fsize, INK, anchor="end", optical=True))
 
     # 3. 底部补充辨析卡片（朱红左竖线，与官网 .motto-card / 卡片风格一致）
     note_x, note_y, note_w, note_h = 52, 636, W - 104, 234

@@ -17,7 +17,7 @@
   font-family: 'JdhChai';
   src: url(data:font/woff;base64,__JDH_ROOTS_FONT_BASE64__) format('woff');
   font-display: swap;
-  unicode-range: U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+31C0-31EF, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF, U+20000-2FA1F;
 }
 
 /* ==================== 1. Design Tokens (Porcelain × Ink × Vermilion) ==================== */
@@ -1005,6 +1005,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .zg-keycap .zk-stroke { position: absolute; right: 7px; top: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); border: 1px solid rgba(194, 59, 50, 0.5); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; line-height: 1.25; pointer-events: none; }
 .zg-keycap .zk-roots { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; width: 100%; font-family: 'JdhChai', "KaiTi", "Noto Serif CJK SC", serif; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
 .zg-keycap .zk-line { display: block; white-space: nowrap; text-align: right; }
+.zg-keycap .zk-ch { display: inline-block; overflow: visible; text-align: left; }
 .zg-keycap .zk-note { font-family: var(--font-sans); font-size: 10px; color: var(--ink-faint); margin-left: 1.5px; vertical-align: 0.5px; }
 .zg-keycap .zk-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: transparent; pointer-events: none; }
 .zg-keycap .zk-prog > i { display: block; height: 100%; background: var(--ok); opacity: 0.65; }
@@ -5868,6 +5869,13 @@ const LETTERS = Object.keys(BYKEY).sort();
 const GAPS = [3, 9, 21, 36, 60, 100];
 
 const STROKE_BADGE = { d: '横', p: '竖', u: '撇', h: '点', r: '折' };
+const ZG_OPTICAL_STYLE = {
+  '纟': 'width:.5em', '钅': 'width:.5em', '扌': 'width:.5em', '⻊': 'width:.5em',
+  '氵': 'width:.5em', '亻': 'width:.5em', '阝': 'width:.5em', '\ue079': 'width:.5em',
+  '礻': 'width:.8em', '衤': 'width:.8em',
+  '讠': 'width:.7em', '牜': 'width:.7em', '\ue012': 'width:.7em',
+  '犭': 'width:.7em;text-indent:.25em', '忄': 'width:.7em;text-indent:.25em'
+};
 const CHART_LAYOUT = {
   q: [['鱼'], ['户尸'], ['走辶廴']],
   w: [['木'], ['付田']],
@@ -5883,7 +5891,7 @@ const CHART_LAYOUT = {
   s: [['鬼'], ['气彐⼹'], ['目自白臼'], ['十𠂇干千于']],
   d: [['麻'], ['习钅']],
   f: [['方'], ['虫\ue0c1'], ['八冫丷'], ['夕歹死']],
-  g: [['五'], ['⺈'], ['土士'], ['足⻊']],
+  g: [['五'], ['⺈'], ['足⻊'], ['土士']],
   h: [['礻衤彳'], ['釆爫⺍⺌']],
   j: [['扌'], ['丁可'], ['册\ue055'], ['文夂攵']],
   k: [['儿'], ['衣'], ['寸氵']],
@@ -7600,7 +7608,13 @@ function renderVisualZigenChart() {
       btn.type = 'button';
       btn.className = 'zg-keycap ' + (FINGER_ZONE[ch] || '') + (ch === activeChartKey ? ' active' : '') + (allDone ? ' all-done' : '');
       const lines = CHART_LAYOUT[ch] || [];
-      const rootsHtml = lines.map(ln => '<span class="zk-line">' + ln[0] + (ln[1] ? '<span class="zk-note">' + ln[1] + '</span>' : '') + '</span>').join('');
+      const rootsHtml = lines.map(ln => {
+        const charsHtml = Array.from(ln[0]).map(c => {
+          const st = ZG_OPTICAL_STYLE[c];
+          return st ? '<span class="zk-ch" style="' + st + '">' + c + '</span>' : c;
+        }).join('');
+        return '<span class="zk-line">' + charsHtml + (ln[1] ? '<span class="zk-note">' + ln[1] + '</span>' : '') + '</span>';
+      }).join('');
       const strokeTag = STROKE_BADGE[ch] ? '<span class="zk-stroke">' + STROKE_BADGE[ch] + '</span>' : '';
       const pct = list.length ? Math.round(done / list.length * 100) : 0;
       const progBar = pct > 0 ? '<span class="zk-prog"><i style="width:' + pct + '%"></i></span>' : '';
