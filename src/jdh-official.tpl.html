@@ -5896,6 +5896,23 @@ const CHART_LAYOUT = {
   n: [['囗', '框'], ['心忄'], ['竹⺮灬']],
   m: [['贝'], ['疒']]
 };
+// 按键帽从上到下、从左到右顺序排列每键的字根分组（不改动 CARDS 下标，保持用户练习进度兼容）
+(function sortByKeyOrder() {
+  for (const ch of Object.keys(BYKEY)) {
+    const joined = (CHART_LAYOUT[ch] || []).map(ln => ln[0]).join('\n');
+    const posOf = idx => {
+      const c = CARDS[idx];
+      let best = Infinity;
+      for (const p of c.parts) {
+        const pos = joined.indexOf(p);
+        if (pos !== -1 && pos < best) best = pos;
+      }
+      // 五笔画键帽徽标位于右上角首行，笔画分组排在最前
+      return best === Infinity ? -1 : best;
+    };
+    BYKEY[ch].sort((a, b) => posOf(a) - posOf(b));
+  }
+})();
 const FINGER_ZONE = {
   q:'z-lp', a:'z-lp', z:'z-lp',
   w:'z-lr', s:'z-lr', x:'z-lr',
