@@ -1007,8 +1007,6 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 .zg-keycap .zk-line { display: block; white-space: nowrap; text-align: right; }
 .zg-keycap .zk-ch { display: inline-block; overflow: visible; text-align: left; }
 .zg-keycap .zk-note { font-family: var(--font-sans); font-size: 10px; color: var(--ink-faint); margin-left: 1.5px; vertical-align: 0.5px; }
-.zg-keycap .zk-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: transparent; pointer-events: none; }
-.zg-keycap .zk-prog > i { display: block; height: 100%; background: var(--ok); opacity: 0.65; }
 .zg-kb.zones .z-lp { background: rgba(217, 48, 37, 0.06); }
 .zg-kb.zones .z-lr { background: rgba(227, 116, 0, 0.065); }
 .zg-kb.zones .z-lm { background: rgba(24, 128, 56, 0.065); }
@@ -7616,13 +7614,10 @@ function renderVisualZigenChart() {
         return '<span class="zk-line">' + charsHtml + (ln[1] ? '<span class="zk-note">' + ln[1] + '</span>' : '') + '</span>';
       }).join('');
       const strokeTag = STROKE_BADGE[ch] ? '<span class="zk-stroke">' + STROKE_BADGE[ch] + '</span>' : '';
-      const pct = list.length ? Math.round(done / list.length * 100) : 0;
-      const progBar = pct > 0 ? '<span class="zk-prog"><i style="width:' + pct + '%"></i></span>' : '';
       btn.innerHTML =
         '<span class="zk-let">' + ch.toUpperCase() + '</span>' +
         strokeTag +
-        '<div class="zk-roots">' + rootsHtml + '</div>' +
-        progBar;
+        '<div class="zk-roots">' + rootsHtml + '</div>';
       btn.addEventListener('click', () => { activeChartKey = ch; renderVisualZigenChart(); syncScaledKeyboards(); });
       rowEl.appendChild(btn);
     }
