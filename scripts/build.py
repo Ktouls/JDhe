@@ -15,7 +15,9 @@ for line in (SRC / "jde.dict.yaml").read_text(encoding="utf-8").splitlines():
     m = re.fullmatch(r"(.)\t\[([^]]+)\]([a-z]{2})(?:\t.*)?", line)
     if m:
         ch, roots, code = m.groups()
-        chaifen[ch] = [roots[0], code[0], roots[-1], code[1]]
+        r0 = "口" if roots[0] == "\u31ff" else roots[0]
+        r1 = "口" if roots[-1] == "\u31ff" else roots[-1]
+        chaifen[ch] = [r0, code[0], r1, code[1]]
 chaifen_json = json.dumps(chaifen, ensure_ascii=False, separators=(",", ":"))
 
 cjk_single = re.compile(r"^[\u4e00-\u9fff]$")
