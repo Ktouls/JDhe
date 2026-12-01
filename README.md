@@ -23,7 +23,7 @@
 | 片段 | 来源 | 覆盖 | 生成脚本 |
 | --- | --- | --- | --- |
 | `jdh_font.woff.b64` | rime-JDhe `fonts/ChaiPUA.ttf` | 拆分专用私有区字形（`U+E000-F8FF`） | `scripts/build_fonts.py` |
-| `jdh_roots_font.woff.b64` | Noto Serif CJK SC（OFL） | 字根笔形、首末字根、默认题库前 1000 常用字 | `scripts/build_fonts.py` |
+| `jdh_roots_font.woff.b64` | 文津宋体 WenJinMincho（OFL） | 字根笔形、首末字根、默认题库前 1000 常用字 | `scripts/build_fonts.py` |
 
 扩充字根或题库后，若出现新的缺字，重跑 `scripts/build_fonts.py` 再 `scripts/build.py`。
 
