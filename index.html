@@ -984,31 +984,30 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
   flex: 0 0 calc((100% - 9 * var(--kgap)) / 10);
   width: calc((100% - 9 * var(--kgap)) / 10);
   min-width: 0;
-  min-height: 112px;
+  height: 104px;
   border-radius: 13px;
   border: 1px solid var(--line-strong);
   background: var(--bg);
-  padding: 10px 9px;
+  padding: 7px 7px 7px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 6px;
-  text-align: left;
+  justify-content: flex-end;
+  align-items: flex-end;
+  text-align: right;
   transition: transform 0.14s, border-color 0.16s, box-shadow 0.16s;
   overflow: hidden;
 }
 .zg-keycap:hover { transform: translateY(-1px); border-color: var(--blue); }
 .zg-keycap.active { border-color: var(--blue); box-shadow: 0 0 0 2.5px var(--blue-soft); }
 .zg-keycap.all-done { border-color: var(--ok); }
-.zg-keycap .zk-head { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 2px; }
-.zg-keycap .zk-let { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1; }
-.zg-keycap .zk-cnt { font-size: 9.5px; font-weight: 700; color: var(--ink-faint); padding: 1px 5px; border-radius: 99px; background: var(--surface); }
-.zg-keycap.all-done .zk-cnt { background: var(--ok-soft); color: var(--ok); }
-.zg-keycap .zk-stroke { position: absolute; right: 7px; bottom: 7px; font-size: 13px; font-weight: 700; color: var(--accent); border: 1px solid rgba(194, 59, 50, 0.42); background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; line-height: 1.25; pointer-events: none; }
-.zg-keycap .zk-roots { font-family: 'JdhChai', "KaiTi", "Noto Serif CJK SC", serif; font-size: 17px; line-height: 1.44; color: var(--ink); word-break: break-all; }
-.zg-keycap .zk-roots span { display: inline-block; margin-right: 3px; }
-.zg-keycap .zk-roots .zk-note { font-family: var(--font-sans); font-size: 10px; color: var(--ink-faint); margin-left: -2px; margin-right: 4px; vertical-align: 1px; }
+.zg-keycap .zk-let { position: absolute; left: 8px; top: 7px; font-family: var(--font-mono); font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1; pointer-events: none; }
+.zg-keycap .zk-stroke { position: absolute; right: 7px; top: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); border: 1px solid rgba(194, 59, 50, 0.5); background: var(--accent-soft); padding: 1px 5px; border-radius: 6px; line-height: 1.25; pointer-events: none; }
+.zg-keycap .zk-roots { display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; width: 100%; font-family: 'JdhChai', "KaiTi", "Noto Serif CJK SC", serif; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+.zg-keycap .zk-line { display: block; white-space: nowrap; text-align: right; }
+.zg-keycap .zk-note { font-family: var(--font-sans); font-size: 10px; color: var(--ink-faint); margin-left: 1.5px; vertical-align: 0.5px; }
+.zg-keycap .zk-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: transparent; pointer-events: none; }
+.zg-keycap .zk-prog > i { display: block; height: 100%; background: var(--ok); opacity: 0.65; }
 .zg-kb.zones .z-lp { background: rgba(217, 48, 37, 0.06); }
 .zg-kb.zones .z-lr { background: rgba(227, 116, 0, 0.065); }
 .zg-kb.zones .z-lm { background: rgba(24, 128, 56, 0.065); }
@@ -1507,7 +1506,7 @@ body[data-route="practice"] .container {
   .grid-3, .prac-row, .dl-primary-grid, .onboard-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zg-kb { --kgap: 6px; gap: 7px; }
   .zg-keycap { min-height: 96px; padding: 8px 6px; }
-  .zg-keycap .zk-roots { font-size: 15px; }
+  .zg-keycap .zk-roots { font-size: 13.5px; }
 }
 
 /* Tablet Portrait <= 820px (switches to top dock strip — eliminates 768px overflow!) */
@@ -1783,37 +1782,31 @@ body[data-route="practice"] .container {
   gap: 4px;
 }
 .zg-kb.is-scaled .zg-keycap {
-  min-height: 76px;
-  padding: 5px 4px;
+  height: 82px;
+  padding: 5px 5px 5px;
   border-radius: 9px;
-  gap: 2px;
 }
 .zg-kb.is-scaled .zk-let {
-  font-size: 15px;
-}
-.zg-kb.is-scaled .zk-cnt {
-  display: none;
+  left: 5px;
+  top: 5px;
+  font-size: 13.5px;
 }
 .zg-kb.is-scaled .zk-stroke {
-  right: 5px;
-  bottom: 5px;
-  font-size: 15px;
-  padding: 2px 6px;
-  border-radius: 6px;
+  right: 4px;
+  top: 4px;
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 5px;
   line-height: 1.2;
 }
 .zg-kb.is-scaled .zk-roots {
-  font-size: 15.5px;
-  line-height: 1.18;
-  letter-spacing: -0.4px;
+  font-size: 11.8px;
+  line-height: 1.34;
+  letter-spacing: -0.3px;
 }
-.zg-kb.is-scaled .zk-roots span {
-  margin-right: 1px;
-}
-.zg-kb.is-scaled .zk-roots .zk-note {
-  font-size: 8.5px;
-  margin-left: -1px;
-  margin-right: 2px;
+.zg-kb.is-scaled .zk-note {
+  font-size: 8px;
+  margin-left: 1px;
   letter-spacing: 0;
 }
 
@@ -5875,6 +5868,34 @@ const LETTERS = Object.keys(BYKEY).sort();
 const GAPS = [3, 9, 21, 36, 60, 100];
 
 const STROKE_BADGE = { d: '横', p: '竖', u: '撇', h: '点', r: '折' };
+const CHART_LAYOUT = {
+  q: [['鱼'], ['户尸'], ['走辶廴']],
+  w: [['木'], ['付田']],
+  e: [['而'], ['电厉'], ['人\ue078入丝纟'], ['夫失朱未末']],
+  r: [['止'], ['广厂']],
+  t: [['石'], ['火'], ['车舟'], ['巴巳己已㔾']],
+  y: [['雨\ue0d0'], ['女乂'], ['巾']],
+  u: [['二三'], ['力为']],
+  i: [['几'], ['勿句'], ['刀刂'], ['亠宀冖']],
+  o: [['口', 'kǒu'], ['水氺'], ['门\ue02a冂']],
+  p: [['工'], ['山西覀'], ['厶龴']],
+  a: [['子皿罒'], ['匕七\ue416\ue079'], ['弋戈戋\ue03f'], ['王玉丰龶']],
+  s: [['鬼'], ['气彐\ue432'], ['目自白臼'], ['十\ue068干千于']],
+  d: [['麻'], ['习钅']],
+  f: [['方'], ['虫\ue0c1'], ['八冫丷'], ['夕歹死']],
+  g: [['五'], ['\ue020'], ['土士'], ['足\ue0c6']],
+  h: [['礻衤彳'], ['釆爫\ue42d\ue03e']],
+  j: [['扌'], ['丁可'], ['册\ue055'], ['文夂攵']],
+  k: [['儿'], ['衣'], ['寸氵']],
+  l: [['又'], ['米'], ['丬\ue012'], ['月\ue0d2']],
+  z: [['马'], ['艹\ue050']],
+  x: [['大'], ['亻']],
+  c: [['鸟'], ['骨'], ['讠言音']],
+  v: [['日曰\ue00c'], ['廿甘\ue414']],
+  b: [['立'], ['犬犭'], ['牛\ue029牜'], ['卩\ue0b2阝']],
+  n: [['囗', '框'], ['心忄'], ['竹\ue09e灬']],
+  m: [['贝'], ['疒']]
+};
 const FINGER_ZONE = {
   q:'z-lp', a:'z-lp', z:'z-lp',
   w:'z-lr', s:'z-lr', x:'z-lr',
@@ -7561,11 +7582,16 @@ function renderVisualZigenChart() {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'zg-keycap ' + (FINGER_ZONE[ch] || '') + (ch === activeChartKey ? ' active' : '') + (allDone ? ' all-done' : '');
-      const rootsHtml = list.map(i => { const c = CARDS[i]; return c.parts.map(p => '<span>' + p + '</span>').join('') + (c.note ? '<span class="zk-note">' + c.note + '</span>' : ''); }).join('');
-      const strokeTag = STROKE_BADGE[ch] ? '<span class="zk-stroke">' + STROKE_BADGE[ch] + '</span>' : '<span class="zk-cnt">' + done + '/' + list.length + '</span>';
+      const lines = CHART_LAYOUT[ch] || [];
+      const rootsHtml = lines.map(ln => '<span class="zk-line">' + ln[0] + (ln[1] ? '<span class="zk-note">' + ln[1] + '</span>' : '') + '</span>').join('');
+      const strokeTag = STROKE_BADGE[ch] ? '<span class="zk-stroke">' + STROKE_BADGE[ch] + '</span>' : '';
+      const pct = list.length ? Math.round(done / list.length * 100) : 0;
+      const progBar = pct > 0 ? '<span class="zk-prog"><i style="width:' + pct + '%"></i></span>' : '';
       btn.innerHTML =
-        '<div class="zk-head"><span class="zk-let">' + ch.toUpperCase() + '</span>' + strokeTag + '</div>' +
-        '<div class="zk-roots">' + rootsHtml + '</div>';
+        '<span class="zk-let">' + ch.toUpperCase() + '</span>' +
+        strokeTag +
+        '<div class="zk-roots">' + rootsHtml + '</div>' +
+        progBar;
       btn.addEventListener('click', () => { activeChartKey = ch; renderVisualZigenChart(); syncScaledKeyboards(); });
       rowEl.appendChild(btn);
     }

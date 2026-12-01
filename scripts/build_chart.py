@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""生成可独立打开的高清字根图 SVG（与新版宣纸墨韵 × 极简工坊官网风格完全统一）。
+"""生成可独立打开的高清字根图 SVG（宣纸墨韵配色 + 官方 V9 键帽排版）。
 
 所有文字均转为矢量路径，不依赖系统字体，在相册 / 浏览器 / 设计软件中均清晰无方框。
 输出：src/zigen-chart.svg
 """
 import base64
 import io
-import json
 import pathlib
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -29,8 +28,8 @@ BLUE = "#25548a"
 ACCENT = "#c23b32"
 BADGE_BG = "#f9eceb"
 
-W, H = 1440, 960
-KW, KH, GAP = 122, 148, 10
+W, H = 1440, 920
+KW, KH, GAP = 122, 134, 10
 
 
 def load(name):
@@ -91,27 +90,37 @@ def text_paths(text, x, baseline, size, color, anchor="start"):
     return f'<g fill="{color}">{body}</g>' if body else ""
 
 
-def build_cards():
-    raw = json.loads((SRC / "raw_zigen.json").read_text())
-    seen, by_key = set(), {}
-    for it in raw:
-        dedup = it["name"] + "|" + it["key"]
-        if dedup in seen:
-            continue
-        seen.add(dedup)
-        name, note = it["name"], ""
-        for a, b in (("（", "）"), ("(", ")")):
-            if a in name and b in name:
-                pre, rest = name.split(a, 1)
-                note, post = rest.split(b, 1)
-                name = (pre + " " + post).strip()
-                break
-        parts = [p for p in name.split() if p]
-        by_key.setdefault(it["key"], []).append((parts, note))
-    return by_key
+# 与官方 V9 字根图（Ver.261201_1310）完全一致的每键行排布：
+# 每项为 (主字根串, 右侧灰字标注)
+CHART_LAYOUT = {
+    "q": [("鱼", ""), ("户尸", ""), ("走辶廴", "")],
+    "w": [("木", ""), ("付田", "")],
+    "e": [("而", ""), ("电厉", ""), ("人\ue078入丝纟", ""), ("夫失朱未末", "")],
+    "r": [("止", ""), ("广厂", "")],
+    "t": [("石", ""), ("火", ""), ("车舟", ""), ("巴巳己已㔾", "")],
+    "y": [("雨\ue0d0", ""), ("女乂", ""), ("巾", "")],
+    "u": [("二三", ""), ("力为", "")],
+    "i": [("几", ""), ("勿句", ""), ("刀刂", ""), ("亠宀冖", "")],
+    "o": [("口", "kǒu"), ("水氺", ""), ("门\ue02a冂", "")],
+    "p": [("工", ""), ("山西覀", ""), ("厶龴", "")],
+    "a": [("子皿罒", ""), ("匕七\ue416\ue079", ""), ("弋戈戋\ue03f", ""), ("王玉丰龶", "")],
+    "s": [("鬼", ""), ("气彐\ue432", ""), ("目自白臼", ""), ("十\ue068干千于", "")],
+    "d": [("麻", ""), ("习钅", "")],
+    "f": [("方", ""), ("虫\ue0c1", ""), ("八冫丷", ""), ("夕歹死", "")],
+    "g": [("五", ""), ("\ue020", ""), ("土士", ""), ("足\ue0c6", "")],
+    "h": [("礻衤彳", ""), ("釆爫\ue42d\ue03e", "")],
+    "j": [("扌", ""), ("丁可", ""), ("册\ue055", ""), ("文夂攵", "")],
+    "k": [("儿", ""), ("衣", ""), ("寸氵", "")],
+    "l": [("又", ""), ("米", ""), ("丬\ue012", ""), ("月\ue0d2", "")],
+    "z": [("马", ""), ("艹\ue050", "")],
+    "x": [("大", ""), ("亻", "")],
+    "c": [("鸟", ""), ("骨", ""), ("讠言音", "")],
+    "v": [("日曰\ue00c", ""), ("廿甘\ue414", "")],
+    "b": [("立", ""), ("犬犭", ""), ("牛\ue029牜", ""), ("卩\ue0b2阝", "")],
+    "n": [("囗", "框"), ("心忄", ""), ("竹\ue09e灬", "")],
+    "m": [("贝", ""), ("疒", "")],
+}
 
-
-CARDS = build_cards()
 STROKE_BADGE = {"d": "横", "p": "竖", "u": "撇", "h": "点", "r": "折"}
 ROW_KEYS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 NOTES = [
@@ -136,30 +145,33 @@ def main():
     ]
 
     # 1. 顶部编辑感页头（与官网首屏徽标 & 标题风格统一）
-    parts.append(f'<circle cx="58" cy="54" r="3.5" fill="{ACCENT}"/>')
-    parts.append(text_paths("简单鹤 · 音形输入方案", 70, 59, 13.5, INK_FAINT))
-    parts.append(text_paths("简单鹤 26 键字根图", 52, 102, 32, INK))
+    parts.append(f'<circle cx="58" cy="52" r="3.5" fill="{ACCENT}"/>')
+    parts.append(text_paths("简单鹤 · 音形输入方案", 70, 57, 13.5, INK_FAINT))
+    parts.append(text_paths("简单鹤 26 键字根图", 52, 100, 32, INK))
 
     # 右上角胶囊规格标签
     pill_txt = "V9 · 26 键 · 97 字根"
     pill_w = text_width(pill_txt, 13) + 32
     pill_x = W - 52 - pill_w
     parts.append(
-        f'<rect x="{pill_x:.1f}" y="72" width="{pill_w:.1f}" height="32" rx="16" '
+        f'<rect x="{pill_x:.1f}" y="70" width="{pill_w:.1f}" height="32" rx="16" '
         f'fill="{SURFACE}" stroke="{LINE}" stroke-width="1"/>'
     )
-    parts.append(text_paths(pill_txt, pill_x + pill_w / 2, 93, 13, INK_SOFT, anchor="middle"))
+    parts.append(text_paths(pill_txt, pill_x + pill_w / 2, 91, 13, INK_SOFT, anchor="middle"))
 
     # 2. 白色宣纸主卡片容器（包裹 26 键键盘，与官网 .card 一致）
-    card_x, card_y, card_w, card_h = 52, 128, W - 104, 526
+    card_x, card_y, card_w, card_h = 52, 126, W - 104, 486
     parts.append(
         f'<rect x="{card_x}" y="{card_y}" width="{card_w}" height="{card_h}" rx="22" '
         f'fill="{SURFACE}" stroke="{LINE}" stroke-width="1" filter="url(#cardShadow)"/>'
     )
 
-    # 三行 QWERTY 居中排布（与官网 .zg-kb-row 居中一致）
+    # 三行 QWERTY 居中排布（官方 V9 右下对齐排版）
     row_y0 = card_y + 30
     row_step = KH + 12
+    fsize = 18.5
+    note_size = 12.0
+    line_h = 27.5
     for ri, keys in enumerate(ROW_KEYS):
         n = len(keys)
         row_w = n * KW + (n - 1) * GAP
@@ -172,35 +184,40 @@ def main():
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{KW}" height="{KH}" rx="13" '
                 f'fill="{BG}" stroke="{KEY_STROKE}" stroke-width="1"/>'
             )
-            parts.append(text_paths(ch.upper(), x + 12, y + 25, 16, INK))
+            # 左上角粗体键位字母（双层轻微偏移增强字重）
+            parts.append(text_paths(ch.upper(), x + 11, y + 27, 19, INK))
+            parts.append(text_paths(ch.upper(), x + 11.6, y + 27, 19, INK))
+
+            # 右上角五笔画红色徽标（折/撇/竖/横/点）
             if ch in STROKE_BADGE:
                 label = STROKE_BADGE[ch]
-                bsize = 15
+                bsize = 15.5
                 tw = text_width(label, bsize)
-                bw, bh = tw + 14, 26
+                bw, bh = tw + 12, 26
                 bx = x + KW - 10 - bw
-                by = y + KH - 10 - bh
+                by = y + 9
                 parts.append(
                     f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh}" rx="7" '
-                    f'fill="{BADGE_BG}" stroke="{ACCENT}" stroke-opacity="0.45" stroke-width="1.2"/>'
+                    f'fill="{BADGE_BG}" stroke="{ACCENT}" stroke-opacity="0.55" stroke-width="1.3"/>'
                 )
                 parts.append(text_paths(label, bx + bw / 2, by + 18.5, bsize, ACCENT, anchor="middle"))
 
-            # 完整渲染该键全部字根分组（最多 6 组，不再截断 E / S 键第 6 组！）
-            groups = CARDS.get(ch, [])
-            line_h = 18.2 if len(groups) >= 6 else 19.5
-            start_y = y + (46 if len(groups) >= 6 else 49)
-            fsize = 13.8 if len(groups) >= 6 else 14.5
-            for li, (card, note) in enumerate(groups):
-                line_text = " ".join(card)
-                ly = start_y + li * line_h
-                parts.append(text_paths(line_text, x + 12, ly, fsize, INK))
+            # 右下对齐渲染各行字根（最多 4 行）
+            lines = CHART_LAYOUT.get(ch, [])
+            num_lines = len(lines)
+            rx = x + KW - 11
+            base_bottom = y + KH - 15
+            for li, (txt, note) in enumerate(lines):
+                ly = base_bottom - (num_lines - 1 - li) * line_h
                 if note:
-                    nx = x + 12 + text_width(line_text, fsize) + 3
-                    parts.append(text_paths(note, nx, ly - 0.5, fsize * 0.72, INK_FAINT))
+                    nw = text_width(note, note_size)
+                    parts.append(text_paths(note, rx, ly - 1.0, note_size, INK_FAINT, anchor="end"))
+                    parts.append(text_paths(txt, rx - nw - 2.5, ly, fsize, INK, anchor="end"))
+                else:
+                    parts.append(text_paths(txt, rx, ly, fsize, INK, anchor="end"))
 
     # 3. 底部补充辨析卡片（朱红左竖线，与官网 .motto-card / 卡片风格一致）
-    note_x, note_y, note_w, note_h = 52, 678, W - 104, 232
+    note_x, note_y, note_w, note_h = 52, 636, W - 104, 234
     parts.append(
         f'<rect x="{note_x}" y="{note_y}" width="{note_w}" height="{note_h}" rx="18" '
         f'fill="{SURFACE}" stroke="{LINE}" stroke-width="1" filter="url(#cardShadow)"/>'
