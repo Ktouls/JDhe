@@ -2705,7 +2705,7 @@ body.is-snap-route .snap-dots {
   .cf-glyph .cg-ch { font-size: 30px; }
 }
 
-/* ==================== 练习工坊 · 养生练习（跟打练习 + 循环练习 + 末字拆分提示） ==================== */
+/* ==================== 练习工坊 · 养生练习（跟打练习 + 循环练习 + 词提着色 + 复合闯关） ==================== */
 .hl-wrap {
   display: flex;
   flex-direction: column;
@@ -2763,10 +2763,124 @@ body.is-snap-route .snap-dots {
   color: var(--ink-faint);
   margin-right: 2px;
 }
+.hl-tool-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hl-chip-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.chip.active .hl-chip-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+}
+
+/* 折叠抽屉：自由载文 / 跟打设置与复合闯关 */
+.hl-drawer {
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  flex-direction: column;
+  gap: 10px;
+}
+.hl-drawer.open {
+  display: flex;
+}
+.hl-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hl-drawer-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.hl-drawer-sub {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+.hl-custom-ta {
+  width: 100%;
+  min-height: 88px;
+  max-height: 220px;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  outline: none;
+}
+.hl-custom-ta:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.hl-form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.hl-form-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hl-form-item label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+.hl-num-input, .hl-sel-input {
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 0 8px;
+  outline: none;
+}
+.hl-num-input {
+  width: 62px;
+  text-align: center;
+}
+.hl-num-input:focus, .hl-sel-input:focus {
+  border-color: var(--accent);
+}
+.hl-drawer-sep {
+  height: 1px;
+  background: var(--line);
+  margin: 2px 0;
+}
+
+/* 6 格主指标栏 + 轻量副指标条 */
 .hl-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
 }
@@ -2774,22 +2888,58 @@ body.is-snap-route .snap-dots {
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 9px 10px;
   text-align: center;
 }
 .hl-stat b {
   display: block;
   font-family: var(--font-mono);
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.1;
+  font-size: clamp(16px, 1.8vw, 20px);
+  line-height: 1.15;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .hl-stat span {
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
   font-size: 11px;
   color: var(--ink-faint);
+}
+.hl-sub-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.hl-sub-items {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.hl-sub-items b {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.hl-criteria-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.hl-criteria-pill.show {
+  display: inline-flex;
 }
 
 /* 主打字卡片 */
@@ -2798,34 +2948,133 @@ body.is-snap-route .snap-dots {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
-  padding: clamp(16px, 2.4vw, 28px);
+  padding: clamp(16px, 2.4vw, 26px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
+.hl-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.hl-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.hl-status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.hl-status-tag.typing {
+  background: rgba(30, 130, 92, 0.12);
+  color: var(--ok);
+  border-color: rgba(30, 130, 92, 0.25);
+}
+.hl-status-tag.paused {
+  background: rgba(180, 120, 20, 0.14);
+  color: #b47814;
+  border-color: rgba(180, 120, 20, 0.3);
+}
+.hl-status-tag.finished {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(194, 59, 50, 0.28);
+}
+.hl-stage-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.hl-mini-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-soft);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.hl-mini-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.hl-mini-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .hl-text-box {
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   padding: clamp(16px, 2.2vw, 24px);
   font-family: var(--font-serif);
-  font-size: clamp(22px, 2.6vw, 28px);
-  line-height: 1.85;
+  font-size: clamp(22px, 2.5vw, 27px);
+  line-height: 1.9;
   letter-spacing: 0.08em;
   color: var(--ink-faint);
   user-select: none;
   word-break: break-all;
+  max-height: 240px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  position: relative;
 }
 .hl-ch {
   display: inline-block;
   padding: 0 2px;
-  border-radius: 6px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
+  position: relative;
 }
 .hl-ch:hover { background: var(--surface-2); }
-.hl-ch.ok { color: var(--ok); }
-.hl-ch.bad { color: var(--bad); background: var(--bad-soft); }
+/* 词提着色（仅对未打部分生效，保持宣纸雅致配色） */
+.hl-ch.w-p2 {
+  color: var(--ink);
+  border-bottom: 2px solid rgba(194, 59, 50, 0.55);
+}
+.hl-ch.w-p3 {
+  color: var(--ink);
+  border-bottom: 2px solid rgba(43, 108, 176, 0.52);
+}
+.hl-ch.w-p4 {
+  color: var(--ink);
+  border-bottom: 2px solid rgba(180, 120, 20, 0.52);
+}
+.hl-ch.w-s2 {
+  border-bottom: 1.5px dotted rgba(194, 59, 50, 0.45);
+}
+.hl-ch.w-seg-end {
+  margin-right: 3px;
+}
+.hl-ch.ok {
+  color: var(--ok);
+  border-bottom-color: transparent;
+}
+.hl-ch.bad {
+  color: var(--bad);
+  background: var(--bad-soft);
+  border-bottom-color: var(--bad);
+}
 .hl-ch.cur {
   color: var(--ink);
   background: var(--accent-soft);
@@ -2833,7 +3082,28 @@ body.is-snap-route .snap-dots {
   font-weight: 600;
 }
 
-/* 当前字 / 最后一字拆分防忘提示条（锁定单/多编码等高，0px 跳动） */
+.hl-legend {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: -6px;
+}
+.hl-legend.show {
+  display: flex;
+}
+.hl-legend-dot {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+
+/* 当前字 / 词组 / 最后一字拆分防忘提示条（锁定单/多编码等高，0px 跳动） */
 .hl-hint-bar {
   display: flex;
   align-items: center;
@@ -2894,6 +3164,23 @@ body.is-snap-route .snap-dots {
 }
 .hl-hint-detail::-webkit-scrollbar { display: none; }
 .hl-hint-detail > * { flex-shrink: 0; }
+.hl-hint-phrase {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.hl-hint-phrase code {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 12px;
+}
 .hl-hint-tip {
   font-size: 11.5px;
   color: var(--ink-faint);
@@ -2958,7 +3245,39 @@ body.is-snap-route .snap-dots {
   margin-right: 2px;
   user-select: none;
 }
+
+/* 本段完成成绩横幅 */
+.hl-finish-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(30, 130, 92, 0.08);
+  border: 1px solid rgba(30, 130, 92, 0.28);
+}
+.hl-finish-banner.show {
+  display: flex;
+}
+.hl-finish-text {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  flex: 1 1 260px;
+  word-break: break-all;
+}
+.hl-finish-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 @media (max-width: 760px) {
+  .hl-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hl-hint-bar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -3005,7 +3324,7 @@ body.is-snap-route .snap-dots {
 .hl-input-row {
   display: flex;
   align-items: stretch;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .hl-input {
@@ -3026,6 +3345,23 @@ body.is-snap-route .snap-dots {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .hl-input::placeholder { color: var(--ink-faint); font-size: 14px; }
+.hl-kbd-tip {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hl-kbd-tip kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink-soft);
+}
 
 .hl-history {
   background: var(--surface);
@@ -3046,17 +3382,28 @@ body.is-snap-route .snap-dots {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
-  min-width: 480px;
+  min-width: 680px;
 }
 .hl-hist-table th, .hl-hist-table td {
-  padding: 8px 10px;
+  padding: 8px 8px;
   border-bottom: 1px solid var(--line);
   text-align: right;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .hl-hist-table th:first-child, .hl-hist-table td:first-child { text-align: left; }
 .hl-hist-table thead th { color: var(--ink-faint); font-weight: 600; font-size: 11.5px; }
 .hl-hist-table tbody tr:last-child td { border-bottom: 0; }
+/* 速度阶梯 & 键准分级着色（借鉴木易跟打器） */
+.hl-spd-0 { color: var(--ink-soft); }
+.hl-spd-1 { color: #2b6cb0; }
+.hl-spd-2 { color: #1e825c; }
+.hl-spd-3 { color: #b47814; }
+.hl-spd-4 { color: #c23b32; }
+.hl-spd-5, .hl-spd-6 { color: #8b2fc9; font-weight: 700; }
+.hl-acc-perfect { color: var(--ok); font-weight: 700; }
+.hl-acc-warn { color: #c47616; font-weight: 600; }
+.hl-err-bad { color: var(--bad); font-weight: 700; }
 
 @media (max-width: 540px) {
   #practiceTabs .subtab { font-size: 11px; padding: 7px 1px; }
@@ -3065,6 +3412,7 @@ body.is-snap-route .snap-dots {
   .hl-text-box { padding: 14px 12px; font-size: 20px; line-height: 1.75; }
   .hl-hint-bar { padding: 8px 10px; }
   .hl-input { font-size: 16px; padding: 10px 12px; }
+  .hl-kbd-tip { display: none; }
 }
 
 .slide-footer a {
@@ -5123,7 +5471,7 @@ body.is-snap-route .snap-dots {
     </div>
 
     <!-- Practice D: 小鹤双拼热身 -->
-    <!-- Practice H: 养生练习（跟打练习 + 循环练习 + 当前字/最后一字拆分提示） -->
+    <!-- Practice H: 养生练习（专业跟打训练 + 词提着色 + 复合闯关 + 自由载文 + 循环练习） -->
     <div class="subpanel" id="p-health">
       <div class="hl-wrap">
         <div class="hl-top">
@@ -5145,6 +5493,12 @@ body.is-snap-route .snap-dots {
                 <button class="hl-sec-step" id="hlStallInc" type="button" aria-label="增加停顿秒数">+</button>
               </span>
             </div>
+
+            <div class="hl-tool-btns" id="hlToolBtns">
+              <button class="chip active" id="hlColorBtn" type="button" title="按简单鹤词库高亮可连打词组与二简字">词提着色</button>
+              <button class="chip" id="hlCustomToggleBtn" type="button">自由载文</button>
+              <button class="chip" id="hlSettingsToggleBtn" type="button">设置与闯关</button>
+            </div>
           </div>
 
           <div class="hl-row">
@@ -5155,6 +5509,8 @@ body.is-snap-route .snap-dots {
               <button class="chip" type="button" data-hl-pool="bot500">后 500</button>
               <button class="chip" type="button" data-hl-pool="top3000">前 3000</button>
               <button class="chip" type="button" data-hl-pool="prose">流畅短句</button>
+              <button class="chip" type="button" data-hl-pool="wrong" id="hlWrongPoolBtn">错字本<span class="hl-chip-badge" id="hlWrongCount">0</span></button>
+              <button class="chip" type="button" data-hl-pool="custom" id="hlCustomPoolBtn" style="display:none">已载文</button>
             </div>
 
             <div class="hl-pools" id="hlLenChips">
@@ -5163,28 +5519,134 @@ body.is-snap-route .snap-dots {
               <button class="chip active" type="button" data-hl-len="20">20</button>
               <button class="chip" type="button" data-hl-len="30">30</button>
               <button class="chip" type="button" data-hl-len="50">50</button>
+              <button class="chip" type="button" data-hl-len="100">100</button>
+            </div>
+          </div>
+
+          <!-- 折叠抽屉 A：自由载文（粘贴文章/群发文，自动分段跟打） -->
+          <div class="hl-drawer" id="hlCustomDrawer">
+            <div class="hl-drawer-head">
+              <span class="hl-drawer-title">自由载文 · 粘贴任意文章或词句分段跟打</span>
+              <span class="hl-drawer-sub" id="hlCustomMeta">未载入文本</span>
+            </div>
+            <textarea class="hl-custom-ta" id="hlCustomInput" placeholder="粘贴小说、散文、聊天记录或群赛文到这里，支持按每段字数或按换行自动切段…"></textarea>
+            <div class="hl-form-row">
+              <span class="hl-form-item">
+                <span>分段方式</span>
+                <select class="hl-sel-input" id="hlCustomSplitMode">
+                  <option value="size">按每段字数</option>
+                  <option value="line">按换行分段</option>
+                </select>
+              </span>
+              <span class="hl-form-item">
+                <span>起始段</span>
+                <input class="hl-num-input" id="hlCustomStartSeg" type="number" min="1" value="1">
+              </span>
+              <span class="hl-form-item"><label><input type="checkbox" id="hlCustomStripSpace" checked> 过滤空格</label></span>
+              <span class="hl-form-item"><label><input type="checkbox" id="hlCustomZhPunct"> 英→中标点</label></span>
+              <span class="hl-form-item" style="margin-left:auto;gap:8px">
+                <button class="btn btn-outline btn-sm" id="hlCustomShuffleBtn" type="button">全局乱序</button>
+                <button class="btn btn-primary btn-sm" id="hlCustomLoadBtn" type="button">载入发文</button>
+              </span>
+            </div>
+          </div>
+
+          <!-- 折叠抽屉 B：跟打策略与复合指标闯关 -->
+          <div class="hl-drawer" id="hlSettingsDrawer">
+            <div class="hl-drawer-head">
+              <span class="hl-drawer-title">跟打策略</span>
+              <span class="hl-drawer-sub">借鉴专业跟打器测速规则，全部本地保存</span>
+            </div>
+            <div class="hl-form-row">
+              <span class="hl-form-item">
+                <span>结算规则</span>
+                <select class="hl-sel-input" id="hlFinishStrategy">
+                  <option value="NO_ERROR">全对结束（推荐）</option>
+                  <option value="LAST_RIGHT">末字对结束（错一罚五）</option>
+                  <option value="LENGTH">满字数结束（错一罚五）</option>
+                </select>
+              </span>
+              <span class="hl-form-item"><label><input type="checkbox" id="hlAutoNextChk"> 打完自动进下一段</label></span>
+              <span class="hl-form-item"><label><input type="checkbox" id="hlProseNoPunctChk"> 流畅短句去标点</label></span>
+              <span class="hl-form-item"><label><input type="checkbox" id="hlRetryEmptyChk" checked> 清空输入框自动重打</label></span>
+              <span class="hl-form-item"><button class="hl-mini-btn" id="hlClearWrongBtn" type="button">清空错字本</button></span>
+            </div>
+            <div class="hl-drawer-sep"></div>
+            <div class="hl-drawer-head">
+              <span class="hl-drawer-title">复合指标闯关</span>
+              <span class="hl-drawer-sub">达标指定次数后自动推进下一段，未达标自动强化</span>
+            </div>
+            <div class="hl-form-row">
+              <span class="hl-form-item"><label><input type="checkbox" id="hlCriteriaOpen"> <strong>开启闯关</strong></label></span>
+              <span class="hl-form-item">速度 ≥ <input class="hl-num-input" id="hlCritSpeed" type="number" min="0" max="500" step="10" value="60"></span>
+              <span class="hl-form-item">击键 ≥ <input class="hl-num-input" id="hlCritKps" type="number" min="0" max="30" step="0.5" value="3.0"></span>
+              <span class="hl-form-item">键准 ≥ <input class="hl-num-input" id="hlCritAcc" type="number" min="0" max="100" step="1" value="92">%</span>
+              <span class="hl-form-item">达标 <input class="hl-num-input" id="hlCritTimes" type="number" min="1" max="20" step="1" value="1"> 次</span>
+              <span class="hl-form-item">
+                未达标
+                <select class="hl-sel-input" id="hlCritAction">
+                  <option value="random">本段乱序</option>
+                  <option value="retry">原样重打</option>
+                  <option value="noop">不处理</option>
+                </select>
+              </span>
             </div>
           </div>
 
           <div class="hl-stats" id="hlStats">
             <div class="hl-stat"><b id="hlStat1">0.0</b><span id="hlStat1Lbl">速度（字/分）</span></div>
             <div class="hl-stat"><b id="hlStat2">0.00</b><span id="hlStat2Lbl">击键（次/秒）</span></div>
-            <div class="hl-stat"><b id="hlStat3">—</b><span id="hlStat3Lbl">正确率</span></div>
-            <div class="hl-stat"><b id="hlStat4">0 / 20</b><span id="hlStat4Lbl">本段进度</span></div>
+            <div class="hl-stat"><b id="hlStat3">0.00</b><span id="hlStat3Lbl">码长（键/字）</span></div>
+            <div class="hl-stat"><b id="hlStat4">—</b><span id="hlStat4Lbl">键准</span></div>
+            <div class="hl-stat"><b id="hlStat5">0 / 0</b><span id="hlStat5Lbl">回改 / 退格</span></div>
+            <div class="hl-stat"><b id="hlStat6">0 / 20</b><span id="hlStat6Lbl">本段进度</span></div>
+          </div>
+
+          <div class="hl-sub-telemetry" id="hlSubTelemetry">
+            <div class="hl-sub-items">
+              <span>用时 <b id="hlSubTime">0.0s</b></span>
+              <span>错字 <b id="hlSubErr">0</b></span>
+              <span>打词 <b id="hlSubPhrase">0%</b></span>
+              <span>选重 <b id="hlSubSel">0</b></span>
+              <span>均衡 <b id="hlSubBal">左0 / 右0</b></span>
+              <span id="hlSubIdealWrap" style="display:none">参考码长 <b id="hlSubIdeal">—</b></span>
+            </div>
+            <span class="hl-criteria-pill" id="hlCriteriaPill"></span>
           </div>
         </div>
 
         <div class="hl-stage">
+          <!-- 跟打模式段信息头条 -->
+          <div class="hl-stage-bar" id="hlStageBar">
+            <div class="hl-stage-meta">
+              <span class="hl-status-tag" id="hlStatusTag">等待开始</span>
+              <span id="hlSegMeta">第 1 段 · 前 500（不重复牌堆）</span>
+            </div>
+            <div class="hl-stage-ops">
+              <button class="hl-mini-btn" id="hlPrevBtn" type="button" title="返回上一段">← 上一段</button>
+              <button class="hl-mini-btn" id="hlShuffleSegBtn" type="button" title="打乱本段字序重练">本段乱序</button>
+              <button class="hl-mini-btn" id="hlReshuffleAllBtn" type="button" title="重新洗牌整组字集">重洗牌堆</button>
+            </div>
+          </div>
+
           <!-- 跟打模式：整段文本区 -->
           <div class="hl-text-box" id="hlTextBox" aria-label="目标跟打文本（点击任意字可查拆分）"></div>
 
+          <!-- 词提着色图例（仅在开启着色时显示） -->
+          <div class="hl-legend" id="hlLegend">
+            <span><i class="hl-legend-dot" style="background:rgba(194,59,50,0.65)"></i>二简词</span>
+            <span><i class="hl-legend-dot" style="background:rgba(43,108,176,0.62)"></i>三简/常用词</span>
+            <span><i class="hl-legend-dot" style="background:rgba(180,120,20,0.62)"></i>多字词</span>
+            <span><i class="hl-legend-dot" style="border-bottom:1.5px dotted rgba(194,59,50,0.65);height:0"></i>简码单字</span>
+          </div>
+
           <!-- 循环模式：禅意大字滚筒流（前瞻 4 字 + 中央焦点字，无计时压迫） -->
           <div class="hl-cycle-stage" id="hlCycleStage" aria-label="循环练习大字滚筒">
-            <div class="hl-cycle-kicker">无限循环刷字 · 眼睛提前看右侧预告字，慢慢保持节奏</div>
+            <div class="hl-cycle-kicker">无限循环刷字 · 洗牌不连重，眼睛提前看右侧预告字，慢慢保持节奏</div>
             <div class="hl-reel" id="hlReel"></div>
           </div>
 
-          <!-- 当前待打字 / 段尾最后一字实时拆分提示条 -->
+          <!-- 当前待打词/字 / 段尾最后一字实时拆分提示条 -->
           <div class="hl-hint-bar" id="hlHintBar">
             <div class="hl-hint-left">
               <span class="hl-hint-badge" id="hlHintBadge">当前待打</span>
@@ -5193,10 +5655,27 @@ body.is-snap-route .snap-dots {
             <span class="hl-hint-tip">点击上方任意字也可随时查拆</span>
           </div>
 
+          <!-- 本段完成成绩单横幅 -->
+          <div class="hl-finish-banner" id="hlFinishBanner">
+            <div class="hl-finish-text" id="hlFinishText"></div>
+            <div class="hl-finish-actions">
+              <button class="btn btn-outline btn-sm" id="hlCopyScoreBtn" type="button">复制成绩</button>
+              <button class="btn btn-primary btn-sm" id="hlFinishNextBtn" type="button">下一段 (Enter)</button>
+            </div>
+          </div>
+
           <div class="hl-input-row">
             <input class="hl-input" id="hlInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="切换你的简单鹤输入法，直接在这里跟打上屏…">
-            <button class="btn btn-outline btn-sm" id="hlRetryBtn" type="button">重打本段</button>
-            <button class="btn btn-primary btn-sm" id="hlNextBtn" type="button">换一段 →</button>
+            <button class="btn btn-outline btn-sm" id="hlPauseBtn" type="button">暂停</button>
+            <button class="btn btn-outline btn-sm" id="hlRetryBtn" type="button">重打</button>
+            <button class="btn btn-primary btn-sm" id="hlNextBtn" type="button">下一段 →</button>
+          </div>
+          <div class="hl-kbd-tip" id="hlKbdTip">
+            <span>快捷键：</span>
+            <span><kbd>F3</kbd> 重打本段</span>
+            <span><kbd>F4</kbd> 下一段</span>
+            <span><kbd>Esc</kbd> 暂停/继续</span>
+            <span><kbd>Enter</kbd> 结束后切下一段</span>
           </div>
         </div>
 
@@ -5208,10 +5687,10 @@ body.is-snap-route .snap-dots {
           <div class="tbl-scroll" style="box-shadow:none">
             <table class="hl-hist-table">
               <thead>
-                <tr><th>段号</th><th>速度</th><th>击键</th><th>正确率</th><th>字数</th><th>用时</th><th>练习字集</th></tr>
+                <tr><th>段号</th><th>速度</th><th>击键</th><th>码长</th><th>键准</th><th>回改</th><th>错字</th><th>打词</th><th>字数</th><th>用时</th><th>练习来源</th><th>操作</th></tr>
               </thead>
               <tbody id="hlHistBody">
-                <tr><td colspan="7" style="text-align:center;color:var(--ink-faint);padding:16px">完成一段跟打练习后，成绩会自动记录在这里</td></tr>
+                <tr><td colspan="12" style="text-align:center;color:var(--ink-faint);padding:16px">完成一段跟打练习后，成绩会自动记录在这里</td></tr>
               </tbody>
             </table>
           </div>
@@ -6948,9 +7427,61 @@ function initScrollCue() {
     });
   });
 
-  // ==================== 养生练习引擎（跟打练习 + 循环练习 + 最后一字防忘提示） ====================
+  // ==================== 养生练习引擎（专业跟打训练 + 词提着色 + 复合闯关 + 自由载文 + 循环练习） ====================
   const HL_STORAGE_KEY = 'jdh_health_v1';
   const HL_PROSE = [
+    // 日常叙事与生活随笔
+    '清晨推开窗，微凉的风夹着泥土与青草的气息扑面而来，街角早餐铺已经升起白雾。',
+    '晚饭后沿着河岸慢慢走，路灯倒映在水面上碎成一片金黄，风一吹便轻轻晃动起来。',
+    '雨停以后空气格外透亮，屋檐上偶尔滴落几颗水珠，敲在石阶上发出清脆的回响。',
+    '周末把书桌收拾干净，泡一杯热茶放在手边，翻开搁置许久的书，一下午过得飞快。',
+    '地铁早高峰总是熙熙攘攘，有人戴着耳机低头看书，也有人靠在门边闭目养神。',
+    '老城区的巷子弯弯曲曲，青砖墙根长满青苔，午后常能听见院子里传来的收音机声。',
+    '傍晚的云层被夕阳染成橘红与淡紫，天色一点点暗下来，远处的万家灯火陆续亮起。',
+    '旅行最迷人的地方往往不在热门景点，而在迷路时偶遇的一家小店或一段安静的街景。',
+    '冬日里晒着太阳发一会儿呆，什么都不必急着处理，整个人会慢慢松弛下来。',
+    '好朋友之间即使很久不联系，重新坐下来聊几句，依然能自然接上从前的话题。',
+    '菜市场清晨最热闹，摊主熟练地称重找零，新鲜的蔬果带着水汽整齐码在竹筐里。',
+    '深夜写完最后一段文字，合上电脑伸个懒腰，窗外城市已经安静，只剩零星车灯滑过。',
+    // 四时节气与自然风景
+    '春分过后白昼渐长，柳枝抽出嫩绿的新芽，公园草坪上到处都是放风筝的孩子。',
+    '夏夜的雷阵雨来得又急又猛，豆大的雨点打在玻璃上噼啪作响，转眼又带来一阵清凉。',
+    '深秋时节银杏叶落满林荫道，踩上去沙沙作响，抬头望去是一片澄澈高远的蓝天。',
+    '山里的雾气散得很慢，阳光穿过松林洒下几道光柱，石阶旁的小溪潺潺流向山谷。',
+    '站在海边看潮水一次次涌上沙滩又退去，浪花卷着细沙，耳边只剩下低沉规律的涛声。',
+    '雪后的清晨格外寂静，枝头挂着厚厚的白霜，远山与屋顶连成一片素净的银白。',
+    '江南的梅雨季总是潮湿温润，空气里飘着淡淡的栀子花香，伞面连成流动的彩带。',
+    '登到山顶时正好赶上日出，云海在脚下翻涌，第一缕金光瞬间照亮了整片山脊。',
+    // 读书思考与工作方法
+    '把复杂问题拆解成几个小步骤逐一推进，比盯着全局反复焦虑要有效得多。',
+    '真正扎实的能力往往不是靠一时冲刺换来的，而是每天稳稳当当积累出来的复利。',
+    '阅读一本好书就像与作者隔空长谈，有些句子当时觉得寻常，过几年再读才懂其中深意。',
+    '写东西最怕绕弯子，把想说的话用最清楚直白的句子讲出来，反而更有力量。',
+    '做笔记的关键不在于抄录得多工整，而在于用自己的话重新梳理一遍逻辑脉络。',
+    '遇到拿不准的决定时不妨先写下利弊清单，许多模糊的担忧落到纸面上就会清晰许多。',
+    '专注力是稀缺资源，与其同时开十个窗口来回切换，不如关掉提醒专心做好眼前这一件。',
+    '复盘不是为了苛责过去的失误，而是把踩过的坑变成下一次少走弯路的经验。',
+    '保持好奇心能让人一直年轻，哪怕在熟悉的领域里，也总有值得重新琢磨的细节。',
+    '好的工具应当安静顺手，在需要时立刻响应，在不需要时绝不打扰你的思路。',
+    // 科技、沟通与现代生活
+    '信息越是泛滥的时代，筛选优质内容和独立判断的能力就越显得难能可贵。',
+    '清晰的沟通往往从倾听开始，先确认彼此说的是同一件事，能省去大半无谓的误会。',
+    '开源社区的魅力在于大家彼此分享经验，一个小巧实用的改动可能帮到成千上万的人。',
+    '键盘敲击的节奏一旦顺滑起来，想法就能毫无阻碍地流淌到屏幕上，写作变成一种享受。',
+    '备份重要资料永远不嫌麻烦，等到硬盘突然罢工的那一天，才会庆幸当初多留了一份副本。',
+    '规律作息听起来老生常谈，可只要连续早睡一周，白天的精神状态就会截然不同。',
+    '学一项新技能前期总有一段别扭的适应期，熬过最初几天的生疏，手感就会突然打开。',
+    '少一点完美主义的拖延，先把粗糙的第一版做出来，后续打磨远比空想容易得多。',
+    // 经典文句与成语语境
+    '合抱之木生于毫末，九层之台起于累土，千里之行始于足下，凡事贵在持之以恒。',
+    '不积跬步无以至千里，不积小流无以成江海，日拱一卒功不唐捐。',
+    '知之者不如好之者，好之者不如乐之者，找到兴趣所在，练习自然不再枯燥。',
+    '山重水复疑无路，柳暗花明又一村，遇到瓶颈时换个角度往往豁然开朗。',
+    '纸上得来终觉浅，绝知此事要躬行，看懂规则之后一定要亲手敲上几百字才算掌握。',
+    '敏而好学不耻下问，温故而知新，每次回顾旧知识都能发现之前忽略的关联。',
+    '静以修身俭以养德，非淡泊无以明志，非宁静无以致远。',
+    '博学之审问之慎思之明辨之笃行之，治学与练艺的道理其实是相通的。',
+    // 简单鹤音形实战与心法
     '前两码用小鹤双拼定音，后两码用九十七个字根定形，四码只筛选不自动上屏。',
     '笔顺优先，首末取大，相交也拆，插隔也取，字根字重复，禾取撇八。',
     '平时照常当双拼打，遇到重码多的字再补两码形码，不用担心撞码误上屏。',
@@ -6958,45 +7489,138 @@ function initScrollCue() {
     '遇到拿不准怎么拆的生僻字，先按笔顺看开头和结尾的大字根，不行就查一下拆分表。',
     '常用单字三码可以出简，四码首选留给常用词组，日常聊天写东西都很顺手。',
     '打字讲究稳和准，刚开始练不用急着追速度，先把常用字的首末字根反应过来。',
-    '飞键记住两个就够，其余简词忘了可以直接打全码，平时用多了自然就能记住。'
+    '飞键记住两个就够，其余简词忘了可以直接打全码，平时用多了自然就能记住。',
+    '高频单字练熟之后，节奏感会明显提升，手指落在键帽上几乎不需要经过刻意思考。',
+    '跟打时眼睛稍微往前看两三个字，提前在脑海里准备好下一组编码，连贯度会好很多。',
+    '遇到卡壳的生僻字别急着乱按退格，停一秒看一眼首末字根提示，记住这次拆分就值了。',
+    '把错字本里的顽固字隔天拿出来刷两轮，比盲目重打几千个早已滚瓜烂熟的字更提效。'
   ];
 
+  // 标准键位左右手映射（借鉴木易 keyboard.ts，兼容中文 IME 用 e.code 精准统计）
+  const HL_LEFT_CODES = new Set([
+    'Backquote','Digit1','Digit2','Digit3','Digit4','Digit5',
+    'KeyQ','KeyW','KeyE','KeyR','KeyT',
+    'KeyA','KeyS','KeyD','KeyF','KeyG',
+    'KeyZ','KeyX','KeyC','KeyV','KeyB'
+  ]);
+  const HL_RIGHT_CODES = new Set([
+    'Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal',
+    'KeyY','KeyU','KeyI','KeyO','KeyP','BracketLeft','BracketRight','Backslash',
+    'KeyH','KeyJ','KeyK','KeyL','Semicolon','Quote',
+    'KeyN','KeyM','Comma','Period','Slash'
+  ]);
+  const HL_IGNORE_START_CODES = new Set([
+    'ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight',
+    'MetaLeft','MetaRight','CapsLock','Tab','Escape','Backspace','Enter',
+    'F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12',
+    'ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'
+  ]);
+  const HL_PUNCT_SET = new Set('，。、！？；：“”‘’（）《》【】—…,.!?;:"\'()<>[]- '.split(''));
+  const HL_EN_TO_ZH_PUNCT = [
+    [/,/g, '，'], [/\./g, '。'], [/\?/g, '？'], [/!/g, '！'],
+    [/;/g, '；'], [/:/g, '：'], [/\(/g, '（'], [/\)/g, '）']
+  ];
+
+  const hlShuffle = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  };
+
   const loadHealthStore = () => {
+    const defaults = {
+      todayDate: new Date().toISOString().slice(0, 10),
+      todayCount: 0,
+      totalCount: 0,
+      records: [],
+      stallSec: 3,
+      wrongChars: [],
+      colorHint: true,
+      finishStrategy: 'NO_ERROR',
+      autoNext: false,
+      proseNoPunct: false,
+      retryEmpty: true,
+      criteria: { open: false, speed: 60, kps: 3.0, acc: 92, times: 1, action: 'random' },
+      custom: { text: '', splitMode: 'size', segNo: 1, stripSpace: true, zhPunct: false }
+    };
     try {
       const raw = JSON.parse(localStorage.getItem(HL_STORAGE_KEY) || '{}');
       const today = new Date().toISOString().slice(0, 10);
       const savedSec = Number(raw.stallSec);
       return {
-        todayDate: raw.todayDate === today ? today : today,
-        todayCount: raw.todayDate === today ? (raw.todayCount || 0) : 0,
-        totalCount: raw.totalCount || 0,
-        records: Array.isArray(raw.records) ? raw.records.slice(0, 20) : [],
-        stallSec: (Number.isFinite(savedSec) && savedSec >= 1 && savedSec <= 30) ? Math.round(savedSec) : 3
+        todayDate: today,
+        todayCount: raw.todayDate === today ? (Number(raw.todayCount) || 0) : 0,
+        totalCount: Number(raw.totalCount) || 0,
+        records: Array.isArray(raw.records) ? raw.records.slice(0, 30) : [],
+        stallSec: (Number.isFinite(savedSec) && savedSec >= 1 && savedSec <= 30) ? Math.round(savedSec) : 3,
+        wrongChars: Array.isArray(raw.wrongChars) ? raw.wrongChars.slice(0, 200) : [],
+        colorHint: typeof raw.colorHint === 'boolean' ? raw.colorHint : true,
+        finishStrategy: ['NO_ERROR', 'LAST_RIGHT', 'LENGTH'].includes(raw.finishStrategy) ? raw.finishStrategy : 'NO_ERROR',
+        autoNext: Boolean(raw.autoNext),
+        proseNoPunct: Boolean(raw.proseNoPunct),
+        retryEmpty: typeof raw.retryEmpty === 'boolean' ? raw.retryEmpty : true,
+        criteria: Object.assign({}, defaults.criteria, raw.criteria || {}),
+        custom: Object.assign({}, defaults.custom, raw.custom || {})
       };
     } catch (e) {
-      return { todayDate: new Date().toISOString().slice(0, 10), todayCount: 0, totalCount: 0, records: [], stallSec: 3 };
+      return defaults;
     }
   };
+
   const saveHealthStore = (st) => {
     try { localStorage.setItem(HL_STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
     if (typeof syncOverviewCounters === 'function') syncOverviewCounters();
   };
 
   let hlStore = loadHealthStore();
-  let hlMode = 'type';      // 'type' | 'cycle'
+  let hlMode = 'type';       // 'type' | 'cycle'
   let hlHintMode = 'always'; // 'always' | 'stall' | 'off'
   let hlStallSec = hlStore.stallSec || 3;
   let hlPools = new Set(['top500']);
   let hlLen = 20;
+
+  // 牌堆与分段状态（不放回抽样，彻底避免单段重复字）
+  let hlDeckKey = '';
+  let hlDeckSegments = [];   // string[]
+  let hlDeckIdx = 0;         // 0-based current segment index
+  let hlProseDeck = [];      // shuffled HL_PROSE indices
+  let hlProseCursor = 0;
   let hlTarget = '';
-  let hlStartTs = 0;
+  let hlTargetSegments = null; // 词提着色分词结果 [{start, end, text, type, code, len}]
+  let hlIdealKeys = 0;
+
+  // 测速与打字状态机（借鉴木易 racing.ts）
+  let hlStatus = 'idle';     // 'idle' | 'typing' | 'paused' | 'finished'
+  let hlStartTs = 0;         // performance.now() of current typing slice
+  let hlElapsedMs = 0;       // accumulated active typing ms
+  let hlPauseStartTs = 0;
+  let hlPauseMs = 0;
+  let hlPauseCount = 0;
+  let hlTickTimer = null;
+
   let hlKeystrokes = 0;
   let hlBackspaces = 0;
+  let hlReplace = 0;         // 回改字数
+  let hlCleared = 0;         // 未上屏清空编码数
+  let hlPhraseChars = 0;     // 打词字数
+  let hlSelective = 0;       // 选重次数
+  let hlLeftKeys = 0;
+  let hlRightKeys = 0;
+  let hlRetryCount = 0;
+  let hlPrevInputLen = 0;
+  let hlCompUpdates = 0;
+  let hlLastCommitted = '';
   let hlComposing = false;
+
+  let hlAchievedStreak = 0;  // 复合指标当前段连续达标次数
   let hlCycleStreak = 0;
   let hlStallTimer = null;
   let hlInspectedChar = null;
-  let hlSegNo = hlStore.records.length;
+  let hlSegNo = hlStore.records.length ? Math.max(...hlStore.records.map(r => Number(r.seg) || 0)) : 0;
+  let hlLastScoreText = '';
 
   const hlTextBox = $('hlTextBox');
   const hlInput = $('hlInput');
@@ -7006,6 +7630,136 @@ function initScrollCue() {
   const hlHistBody = $('hlHistBody');
   const hlHistoryBox = $('hlHistoryBox');
   const hlLenChips = $('hlLenChips');
+  const hlFinishBanner = $('hlFinishBanner');
+  const hlFinishText = $('hlFinishText');
+  const hlStatusTag = $('hlStatusTag');
+  const hlSegMeta = $('hlSegMeta');
+  const hlLegend = $('hlLegend');
+
+  // 同步错字本计数与自定义载文芯片
+  const syncWrongBadge = () => {
+    const el = $('hlWrongCount');
+    if (el) el.textContent = String(hlStore.wrongChars.length);
+  };
+  const addWrongChar = (ch) => {
+    if (!ch || !/[\u3400-\u9fff]/.test(ch)) return;
+    const idx = hlStore.wrongChars.indexOf(ch);
+    if (idx !== -1) hlStore.wrongChars.splice(idx, 1);
+    hlStore.wrongChars.unshift(ch);
+    if (hlStore.wrongChars.length > 200) hlStore.wrongChars.length = 200;
+    syncWrongBadge();
+    saveHealthStore(hlStore);
+  };
+
+  // 构建轻量词组查找表（立即可用 CUSTOM_SHORT_2/3，并自动升级到完整 JDH_WORD_RANKED）
+  let hlPhraseMapCache = null;
+  let hlPhraseMapVersion = -1;
+  const getHlPhraseMap = () => {
+    const ver = (window.JDH_WORD_RANKED ? window.JDH_WORD_RANKED.size : 0) * 100000
+      + (typeof CUSTOM_SHORT_2 !== 'undefined' ? CUSTOM_SHORT_2.length : 0) * 100
+      + (typeof CUSTOM_SHORT_3 !== 'undefined' ? CUSTOM_SHORT_3.length : 0);
+    if (hlPhraseMapCache && hlPhraseMapVersion === ver) return hlPhraseMapCache;
+    const m = new Map();
+    if (typeof CUSTOM_SHORT_2 !== 'undefined') {
+      for (const it of CUSTOM_SHORT_2) {
+        if (it && it.word && it.code && !m.has(it.word)) m.set(it.word, { code: it.code, tier: 'p2', cost: it.code.length + 1 });
+      }
+    }
+    if (typeof CUSTOM_SHORT_3 !== 'undefined') {
+      for (const it of CUSTOM_SHORT_3) {
+        if (it && it.word && it.code && !m.has(it.word)) m.set(it.word, { code: it.code, tier: 'p3', cost: it.code.length + 1 });
+      }
+    }
+    if (window.JDH_WORD_RANKED) {
+      for (const [w, arr] of window.JDH_WORD_RANKED.entries()) {
+        if (!arr || !arr.length || w.length < 2 || w.length > 6) continue;
+        const first = arr[0];
+        const rawCode = first.replace(/[␣;'\d]+$/, '');
+        const isFirst = first.endsWith('␣');
+        const cost = rawCode.length + (isFirst ? 1 : 2);
+        const existing = m.get(w);
+        if (!existing || cost < existing.cost) {
+          const tier = rawCode.length <= 2 ? 'p2' : (w.length >= 3 ? 'p4' : 'p3');
+          m.set(w, { code: first, tier, cost });
+        }
+      }
+    }
+    hlPhraseMapCache = m;
+    hlPhraseMapVersion = ver;
+    return m;
+  };
+
+  // 单字最佳编码（用于理论码长与简码单字提示）
+  const getBestSingleCode = (ch) => {
+    if (window.JDH_SINGLE_RANKED && window.JDH_SINGLE_RANKED.has(ch)) {
+      const arr = window.JDH_SINGLE_RANKED.get(ch);
+      if (arr && arr.length) {
+        let best = arr[0];
+        let bestLen = best.replace(/[␣;'\d]+$/, '').length;
+        for (const c of arr) {
+          const l = c.replace(/[␣;'\d]+$/, '').length;
+          if (l < bestLen) { best = c; bestLen = l; }
+        }
+        return { code: best, len: bestLen };
+      }
+    }
+    const dMap = getDictMap();
+    const entry = dMap.get(ch);
+    if (entry && entry.codes && entry.codes.length) {
+      return { code: entry.codes[0], len: entry.codes[0].length };
+    }
+    const cf = CHAIFEN[ch];
+    if (cf) return { code: cf[1] + cf[3], len: 4 };
+    return { code: '', len: 1 };
+  };
+
+  // 动态规划计算最短码长词组切分路径（借鉴木易 Graph.ts 思路，轻量无依赖）
+  const computeWordSegmentation = (text) => {
+    const chars = [...text];
+    const n = chars.length;
+    if (!n) return { segs: [], idealKeys: 0 };
+    const pMap = getHlPhraseMap();
+    const dp = new Array(n + 1).fill(Infinity);
+    const choice = new Array(n + 1).fill(null);
+    dp[0] = 0;
+
+    for (let i = 0; i < n; i++) {
+      if (dp[i] === Infinity) continue;
+      const ch = chars[i];
+      const sc = getBestSingleCode(ch);
+      const singleCost = HL_PUNCT_SET.has(ch) ? 1 : Math.min(sc.len + 1, 5);
+      if (dp[i] + singleCost < dp[i + 1]) {
+        dp[i + 1] = dp[i] + singleCost;
+        choice[i + 1] = {
+          start: i, end: i + 1, text: ch,
+          type: (!HL_PUNCT_SET.has(ch) && sc.len <= 2) ? 's2' : 's4',
+          code: sc.code, cost: singleCost
+        };
+      }
+      // 仅在包含词句/文章（或非纯单字集）且词表存在时匹配 2–6 字词组
+      const maxL = Math.min(6, n - i);
+      let sub = ch;
+      for (let len = 2; len <= maxL; len++) {
+        sub += chars[i + len - 1];
+        const hit = pMap.get(sub);
+        if (hit && dp[i] + hit.cost < dp[i + len]) {
+          dp[i + len] = dp[i] + hit.cost;
+          choice[i + len] = {
+            start: i, end: i + len, text: sub,
+            type: hit.tier, code: hit.code, cost: hit.cost
+          };
+        }
+      }
+    }
+    const segs = [];
+    let cur = n;
+    while (cur > 0 && choice[cur]) {
+      segs.push(choice[cur]);
+      cur = choice[cur].start;
+    }
+    segs.reverse();
+    return { segs, idealKeys: dp[n] };
+  };
 
   const getHealthCharPool = () => {
     const dictChars = (CUSTOM_DICT && CUSTOM_DICT.length)
@@ -7016,34 +7770,179 @@ function initScrollCue() {
     if (hlPools.has('mid500')) out.push(...dictChars.slice(500, 1000));
     if (hlPools.has('bot500')) out.push(...dictChars.slice(1000, 1500));
     if (hlPools.has('top3000')) out.push(...dictChars.slice(0, 3000));
+    if (hlPools.has('wrong') && hlStore.wrongChars.length) out.push(...hlStore.wrongChars);
     if (!out.length) out.push(...dictChars.slice(0, 500));
     return [...new Set(out)];
   };
 
-  const buildHealthText = () => {
-    if (hlMode === 'type' && hlPools.size === 1 && hlPools.has('prose')) {
-      const s = HL_PROSE[Math.floor(Math.random() * HL_PROSE.length)];
-      return s.replace(/[，。、！？；：“”（）\s]/g, '').slice(0, hlLen);
-    }
-    if (hlPools.has('prose') && Math.random() < 0.35 && hlMode === 'type') {
-      const joined = HL_PROSE.slice().sort(() => Math.random() - 0.5).join('').replace(/[，。、！？；：“”（）\s]/g, '');
-      return joined.slice(0, hlLen);
-    }
-    const pool = getHealthCharPool();
-    const count = hlMode === 'cycle' ? 14 : hlLen;
-    let res = '';
-    for (let i = 0; i < count; i++) {
-      res += pool[Math.floor(Math.random() * pool.length)];
-    }
-    return res;
+  const getPoolLabel = () => {
+    const map = { top500: '前500', mid500: '中500', bot500: '后500', top3000: '前3000', prose: '流畅短句', wrong: '错字本', custom: '自由载文' };
+    return [...hlPools].map(k => map[k] || k).join('+');
   };
 
-  const renderCharHint = (ch, badgeText, isLast, forceShow) => {
+  // 按字数或换行切片生成无重复牌堆
+  const rebuildDeck = (forceShuffle = true) => {
+    const isCustom = hlPools.size === 1 && hlPools.has('custom') && hlStore.custom.text.trim().length > 0;
+    const isProseOnly = hlPools.size === 1 && hlPools.has('prose');
+    hlDeckKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p');
+
+    if (isCustom) {
+      let raw = hlStore.custom.text.trim();
+      if (hlStore.custom.stripSpace) raw = raw.replace(/[ \t\u3000]+/g, '');
+      if (hlStore.custom.zhPunct) {
+        for (const [re, rep] of HL_EN_TO_ZH_PUNCT) raw = raw.replace(re, rep);
+      }
+      if (hlStore.custom.splitMode === 'line') {
+        hlDeckSegments = raw.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
+      } else {
+        const clean = raw.replace(/\r?\n+/g, '');
+        const chars = [...clean];
+        hlDeckSegments = [];
+        for (let i = 0; i < chars.length; i += hlLen) {
+          hlDeckSegments.push(chars.slice(i, i + hlLen).join(''));
+        }
+      }
+      if (!hlDeckSegments.length) hlDeckSegments = ['请先在自由载文面板粘贴文本'];
+      hlDeckIdx = Math.min(Math.max(0, (Number(hlStore.custom.segNo) || 1) - 1), hlDeckSegments.length - 1);
+      return;
+    }
+
+    if (isProseOnly) {
+      const shuffled = forceShuffle ? hlShuffle(HL_PROSE) : HL_PROSE.slice();
+      const cleanedList = shuffled.map(s => hlStore.proseNoPunct ? s.replace(/[，。、！？；：“”‘’（）\s]/g, '') : s);
+      hlDeckSegments = [];
+      let buf = '';
+      for (const sent of cleanedList) {
+        const curLen = [...buf].length;
+        const sentLen = [...sent].length;
+        if (hlLen <= 35) {
+          // 短段：尽量按单句或半句（逗号/句号边界）切分，避免硬截断半个词
+          const clauses = sent.split(/(?<=[，。！？；])/);
+          for (const cl of clauses) {
+            if (!cl) continue;
+            if ([...(buf + cl)].length > hlLen + 6 && [...buf].length >= Math.max(8, hlLen - 6)) {
+              hlDeckSegments.push(buf);
+              buf = cl;
+            } else {
+              buf += cl;
+              if ([...buf].length >= hlLen) {
+                hlDeckSegments.push(buf);
+                buf = '';
+              }
+            }
+          }
+        } else {
+          if (curLen + sentLen > hlLen + 15 && curLen >= hlLen * 0.65) {
+            hlDeckSegments.push(buf);
+            buf = sent;
+          } else {
+            buf += sent;
+            if ([...buf].length >= hlLen) {
+              hlDeckSegments.push(buf);
+              buf = '';
+            }
+          }
+        }
+      }
+      if (buf) hlDeckSegments.push(buf);
+      hlDeckIdx = 0;
+      return;
+    }
+
+    // 单字集（或混合多选）：全局 Fisher-Yates 洗牌后按 hlLen 切片，确保单段 0 重复字
+    const pool = getHealthCharPool();
+    const shuffled = forceShuffle ? hlShuffle(pool) : pool.slice();
+    hlDeckSegments = [];
+    for (let i = 0; i < shuffled.length; i += hlLen) {
+      const slice = shuffled.slice(i, i + hlLen);
+      if (slice.length < hlLen && shuffled.length >= hlLen) {
+        // 尾段不足时从不重复的其他字补足，保证每段字数整齐且段内 0 重复
+        const used = new Set(slice);
+        for (const c of shuffled) {
+          if (!used.has(c)) { slice.push(c); used.add(c); }
+          if (slice.length >= hlLen) break;
+        }
+      }
+      hlDeckSegments.push(slice.join(''));
+    }
+    if (!hlDeckSegments.length) hlDeckSegments = ['的一是在不了有和人这中大为上个国我以要他'];
+    hlDeckIdx = 0;
+  };
+
+  const getActiveElapsedSec = () => {
+    const ms = hlStatus === 'typing' ? (hlElapsedMs + (performance.now() - hlStartTs)) : hlElapsedMs;
+    return ms / 1000;
+  };
+
+  const computeStats = (typedArr, targetArr, finalErrorCount = null) => {
+    const sec = getActiveElapsedSec();
+    let okCount = 0;
+    let errCount = 0;
+    for (let i = 0; i < typedArr.length && i < targetArr.length; i++) {
+      if (typedArr[i] === targetArr[i]) okCount++;
+      else errCount++;
+    }
+    if (finalErrorCount !== null) errCount = finalErrorCount;
+    const effectiveChars = hlStore.finishStrategy === 'NO_ERROR'
+      ? okCount
+      : Math.max(typedArr.length - errCount * 5, 0);
+    const wpm = sec >= 0.05 ? (effectiveChars / sec * 60) : 0;
+    const kps = sec >= 0.05 ? (hlKeystrokes / sec) : 0;
+    const codeLen = typedArr.length > 0 ? (hlKeystrokes / typedArr.length) : 0;
+    // 键准（借鉴木易公式：(总键数 - 退格 - 清空 - 回改*码长) / 总键数）
+    let acc = 100;
+    if (hlKeystrokes > 0) {
+      const effKeys = Math.max(0, hlKeystrokes - hlBackspaces - hlCleared - hlReplace * (codeLen || 3));
+      acc = Math.min(100, Math.max(0, effKeys / hlKeystrokes * 100));
+    } else if (typedArr.length > 0) {
+      acc = (okCount / typedArr.length) * 100;
+    }
+    const phraseRate = targetArr.length > 0 ? Math.min(100, (hlPhraseChars / targetArr.length) * 100) : 0;
+    return { sec, okCount, errCount, wpm, kps, codeLen, acc, phraseRate };
+  };
+
+  const buildScoreLine = (rec) => {
+    const parts = [
+      '第' + rec.seg + '段',
+      '速度' + rec.wpm,
+      '击键' + rec.kps,
+      '码长' + rec.codeLen,
+      '字数' + rec.len,
+      '错字' + rec.err,
+      '回改' + rec.replace,
+      '退格' + rec.bs,
+      '键准' + rec.acc + '%',
+      '打词' + rec.phrase + '%',
+      '用时' + rec.sec + 's'
+    ];
+    if (rec.pauseCount > 0) parts.push('暂停' + rec.pauseCount + '次');
+    parts.push('[' + rec.pool + ' · 简单鹤]');
+    return parts.join(' ');
+  };
+
+  const copyTextToClipboard = (str, okMsg) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(() => {
+        if (typeof showToast === 'function') showToast(okMsg || '已复制到剪贴板');
+      }).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); if (typeof showToast === 'function') showToast(okMsg || '已复制到剪贴板'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  };
+
+  const renderCharHint = (ch, badgeText, isLast, forceShow, phraseSeg) => {
     if (!hlHintBar || !hlHintBadge || !hlHintDetail) return;
     hlHintBar.classList.toggle('is-last', Boolean(isLast));
     hlHintBadge.textContent = badgeText;
     if (!ch) {
-      hlHintDetail.innerHTML = '<span style="font-size:13px;color:var(--ok);font-weight:600">本段已完成！按「换一段」或直接继续下一组</span>';
+      hlHintDetail.innerHTML = '<span style="font-size:13px;color:var(--ok);font-weight:600">本段已完成！按 Enter 进入下一段，或按 F3 重打本段</span>';
       hlHintBar.classList.remove('is-muted');
       return;
     }
@@ -7051,13 +7950,16 @@ function initScrollCue() {
     const cf = CHAIFEN[ch];
     const entry = dMap.get(ch);
     const codes = entry && entry.codes ? entry.codes : [];
+    const phrasePart = (phraseSeg && phraseSeg.text.length >= 2 && phraseSeg.code)
+      ? '<span class="hl-hint-phrase">词：<b>' + escapeHtml(phraseSeg.text) + '</b><code>' + escapeHtml(phraseSeg.code.toUpperCase()) + '</code></span>'
+      : '';
     const rootPart = cf
       ? '<span class="hl-hint-roots">' + escapeHtml(cf[0]) + '<b>' + escapeHtml(cf[1].toUpperCase()) + '</b> + ' + escapeHtml(cf[2]) + '<b>' + escapeHtml(cf[3].toUpperCase()) + '</b></span>'
       : '';
     const codePart = codes.length
       ? codes.slice(0, 3).map(c => '<span class="cf-code-pill" style="padding:2px 8px;font-size:12px"><span class="c-sp">' + escapeHtml(c.slice(0, 2)) + '</span><span class="c-sh">' + escapeHtml(c.slice(2)) + '</span></span>').join('')
       : (cf ? '<span class="cf-code-pill" style="padding:2px 8px;font-size:12px"><span class="c-sh">' + escapeHtml(cf[1] + cf[3]) + '</span></span>' : '');
-    const detailHtml = '<span class="hl-hint-char">' + escapeHtml(ch) + '</span>' + rootPart + codePart;
+    const detailHtml = phrasePart + '<span class="hl-hint-char">' + escapeHtml(ch) + '</span>' + rootPart + codePart;
     if (forceShow || hlHintMode === 'always') {
       hlHintDetail.innerHTML = detailHtml;
       hlHintBar.classList.remove('is-muted');
@@ -7067,11 +7969,12 @@ function initScrollCue() {
     }
   };
 
-  const scheduleStallHint = (ch, badgeText, isLast) => {
+  const scheduleStallHint = (ch) => {
     if (hlStallTimer) clearTimeout(hlStallTimer);
     if (hlHintMode === 'stall' && ch) {
       hlStallTimer = setTimeout(() => {
         if (hlHintBar) hlHintBar.classList.remove('is-muted');
+        if (hlStatus === 'typing') addWrongChar(ch);
       }, Math.max(1, hlStallSec) * 1000);
     }
   };
@@ -7079,21 +7982,54 @@ function initScrollCue() {
   const renderHealthHistory = () => {
     if (!hlHistBody) return;
     if (!hlStore.records.length) {
-      hlHistBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--ink-faint);padding:16px">完成一段跟打练习后，成绩会自动记录在这里</td></tr>';
+      hlHistBody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--ink-faint);padding:16px">完成一段跟打练习后，成绩会自动记录在这里</td></tr>';
       return;
     }
-    hlHistBody.innerHTML = hlStore.records.map(r =>
-      '<tr><td>#' + r.seg + '</td><td><strong>' + r.wpm + '</strong> 字/分</td><td>' + r.kps + '</td><td>' + r.acc + '%</td><td>' + r.len + '</td><td>' + r.sec + 's</td><td>' + escapeHtml(r.pool) + '</td></tr>'
-    ).join('');
+    hlHistBody.innerHTML = hlStore.records.map((r, idx) => {
+      const spdVal = parseFloat(r.wpm) || 0;
+      const spdLv = Math.min(6, Math.floor(spdVal / 30));
+      const accVal = parseFloat(r.acc) || 0;
+      const accCls = accVal >= 99.9 ? 'hl-acc-perfect' : (accVal < 90 ? 'hl-acc-warn' : '');
+      const errCls = (Number(r.err) || 0) > 0 ? 'hl-err-bad' : '';
+      return '<tr>'
+        + '<td>#' + escapeHtml(String(r.seg)) + '</td>'
+        + '<td class="hl-spd-' + spdLv + '"><strong>' + escapeHtml(String(r.wpm)) + '</strong></td>'
+        + '<td>' + escapeHtml(String(r.kps)) + '</td>'
+        + '<td>' + escapeHtml(String(r.codeLen || '—')) + '</td>'
+        + '<td class="' + accCls + '">' + escapeHtml(String(r.acc)) + '%</td>'
+        + '<td>' + escapeHtml(String(r.replace ?? 0)) + '</td>'
+        + '<td class="' + errCls + '">' + escapeHtml(String(r.err ?? 0)) + '</td>'
+        + '<td>' + escapeHtml(String(r.phrase ?? 0)) + '%</td>'
+        + '<td>' + escapeHtml(String(r.len)) + '</td>'
+        + '<td>' + escapeHtml(String(r.sec)) + 's</td>'
+        + '<td>' + escapeHtml(String(r.pool || '')) + '</td>'
+        + '<td><button class="hl-mini-btn" type="button" data-hl-copy-rec="' + idx + '">复制</button></td>'
+        + '</tr>';
+    }).join('');
+    hlHistBody.querySelectorAll('[data-hl-copy-rec]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rec = hlStore.records[Number(btn.dataset.hlCopyRec)];
+        if (rec) copyTextToClipboard(rec.line || buildScoreLine(rec), '成绩单已复制');
+      });
+    });
   };
 
+  // ==================== 循环模式（洗牌牌堆不连重） ====================
   let hlCyclePast = [];
   let hlCycleQueue = [];
+  let hlCycleDeck = [];
 
   const fillCycleQueue = () => {
     const pool = getHealthCharPool();
     while (hlCycleQueue.length < 16) {
-      hlCycleQueue.push(pool[Math.floor(Math.random() * pool.length)]);
+      if (!hlCycleDeck.length) hlCycleDeck = hlShuffle(pool);
+      let nextCh = hlCycleDeck.pop();
+      const tail = hlCycleQueue.length ? hlCycleQueue[hlCycleQueue.length - 1] : '';
+      if (nextCh === tail && hlCycleDeck.length) {
+        hlCycleDeck.unshift(nextCh);
+        nextCh = hlCycleDeck.pop();
+      }
+      hlCycleQueue.push(nextCh);
     }
   };
 
@@ -7106,10 +8042,8 @@ function initScrollCue() {
     const cur = hlCycleQueue[0] || '';
     const nexts = hlCycleQueue.slice(1, 5);
     const items = [];
-    if (p2) items.push('<span class="hl-reel-item past far" data-hl-ch="' + escapeHtml(p2) + '">' + escapeHtml(p2) + '</span>');
-    else items.push('<span class="hl-reel-item past far"></span>');
-    if (p1) items.push('<span class="hl-reel-item past" data-hl-ch="' + escapeHtml(p1) + '">' + escapeHtml(p1) + '</span>');
-    else items.push('<span class="hl-reel-item past"></span>');
+    items.push(p2 ? '<span class="hl-reel-item past far" data-hl-ch="' + escapeHtml(p2) + '">' + escapeHtml(p2) + '</span>' : '<span class="hl-reel-item past far"></span>');
+    items.push(p1 ? '<span class="hl-reel-item past" data-hl-ch="' + escapeHtml(p1) + '">' + escapeHtml(p1) + '</span>' : '<span class="hl-reel-item past"></span>');
     items.push('<span class="hl-reel-item focus" data-hl-ch="' + escapeHtml(cur) + '">' + escapeHtml(cur) + '</span>');
     nexts.forEach((c, idx) => {
       items.push('<span class="hl-reel-item next n' + (idx + 1) + '" data-hl-ch="' + escapeHtml(c) + '">' + escapeHtml(c) + '</span>');
@@ -7120,29 +8054,252 @@ function initScrollCue() {
         const c = sp.dataset.hlCh;
         if (!c) return;
         hlInspectedChar = c;
-        renderCharHint(c, '点查拆分', false, true);
+        renderCharHint(c, '点查拆分', false, true, null);
       });
     });
 
     const badge = '当前焦点字 · 防忘提示';
     if (!hlInspectedChar) {
-      renderCharHint(cur, badge, true, false);
-      scheduleStallHint(cur, badge, true);
+      renderCharHint(cur, badge, true, false, null);
+      scheduleStallHint(cur);
     }
 
     $('hlStat1').textContent = String(hlStore.todayCount); $('hlStat1Lbl').textContent = '今日已打（字）';
     $('hlStat2').textContent = String(hlStore.totalCount); $('hlStat2Lbl').textContent = '累计总计（字）';
     $('hlStat3').textContent = String(hlCycleStreak); $('hlStat3Lbl').textContent = '当前连对';
-    $('hlStat4').textContent = '∞'; $('hlStat4Lbl').textContent = '无限养生循环';
+    $('hlStat4').textContent = String(hlStore.wrongChars.length); $('hlStat4Lbl').textContent = '错字本';
+    $('hlStat5').textContent = String(getHealthCharPool().length); $('hlStat5Lbl').textContent = '当前字池';
+    $('hlStat6').textContent = '∞'; $('hlStat6Lbl').textContent = '无限养生循环';
   };
 
+  // ==================== 实时指标与状态 UI 更新 ====================
+  const updateCriteriaPill = () => {
+    const pill = $('hlCriteriaPill');
+    if (!pill) return;
+    const c = hlStore.criteria;
+    if (hlMode === 'type' && c.open) {
+      pill.textContent = '闯关：速≥' + c.speed + ' · 击≥' + c.kps + ' · 准≥' + c.acc + '% · 达标 ' + hlAchievedStreak + '/' + c.times;
+      pill.classList.add('show');
+    } else {
+      pill.classList.remove('show');
+    }
+  };
+
+  const updateStatusTag = () => {
+    if (!hlStatusTag) return;
+    const map = { idle: '等待开始', typing: '跟打中', paused: '已暂停', finished: '本段完成' };
+    hlStatusTag.textContent = map[hlStatus] || '等待开始';
+    hlStatusTag.className = 'hl-status-tag ' + (hlStatus === 'idle' ? '' : hlStatus);
+    if ($('hlPauseBtn')) $('hlPauseBtn').textContent = hlStatus === 'paused' ? '继续' : '暂停';
+  };
+
+  const updateLiveStatsOnly = () => {
+    if (hlMode !== 'type') return;
+    const typedArr = [...(hlInput ? hlInput.value : '')];
+    const targetArr = [...hlTarget];
+    const st = computeStats(typedArr, targetArr);
+    $('hlStat1').textContent = st.wpm.toFixed(1); $('hlStat1Lbl').textContent = '速度（字/分）';
+    $('hlStat2').textContent = st.kps.toFixed(2); $('hlStat2Lbl').textContent = '击键（次/秒）';
+    $('hlStat3').textContent = st.codeLen.toFixed(2); $('hlStat3Lbl').textContent = '码长（键/字）';
+    $('hlStat4').textContent = (hlKeystrokes || typedArr.length) ? st.acc.toFixed(1) + '%' : '—'; $('hlStat4Lbl').textContent = '键准';
+    $('hlStat5').textContent = hlReplace + ' / ' + hlBackspaces; $('hlStat5Lbl').textContent = '回改 / 退格';
+    $('hlStat6').textContent = Math.min(typedArr.length, targetArr.length) + ' / ' + targetArr.length; $('hlStat6Lbl').textContent = '本段进度';
+
+    if ($('hlSubTime')) $('hlSubTime').textContent = st.sec.toFixed(1) + 's';
+    if ($('hlSubErr')) $('hlSubErr').textContent = String(st.errCount);
+    if ($('hlSubPhrase')) $('hlSubPhrase').textContent = Math.round(st.phraseRate) + '%';
+    if ($('hlSubSel')) $('hlSubSel').textContent = String(hlSelective);
+    if ($('hlSubBal')) $('hlSubBal').textContent = '左' + hlLeftKeys + ' / 右' + hlRightKeys;
+    if ($('hlSubIdealWrap') && $('hlSubIdeal')) {
+      if (hlStore.colorHint && hlIdealKeys > 0 && targetArr.length > 0) {
+        $('hlSubIdealWrap').style.display = '';
+        $('hlSubIdeal').textContent = (hlIdealKeys / targetArr.length).toFixed(2);
+      } else {
+        $('hlSubIdealWrap').style.display = 'none';
+      }
+    }
+  };
+
+  const startTickTimer = () => {
+    if (hlTickTimer) clearInterval(hlTickTimer);
+    hlTickTimer = setInterval(() => {
+      if (hlStatus === 'typing') updateLiveStatsOnly();
+    }, 200);
+  };
+
+  const stopTickTimer = () => {
+    if (hlTickTimer) { clearInterval(hlTickTimer); hlTickTimer = null; }
+  };
+
+  const pauseHealthTyping = () => {
+    if (hlMode !== 'type' || hlStatus !== 'typing') return;
+    hlElapsedMs += performance.now() - hlStartTs;
+    hlStartTs = 0;
+    hlPauseStartTs = performance.now();
+    hlPauseCount += 1;
+    hlStatus = 'paused';
+    stopTickTimer();
+    updateStatusTag();
+    updateLiveStatsOnly();
+  };
+
+  const resumeHealthTyping = () => {
+    if (hlMode !== 'type' || hlStatus !== 'paused') return;
+    if (hlPauseStartTs) hlPauseMs += performance.now() - hlPauseStartTs;
+    hlPauseStartTs = 0;
+    hlStartTs = performance.now();
+    hlStatus = 'typing';
+    startTickTimer();
+    updateStatusTag();
+    if (hlInput) hlInput.focus();
+  };
+
+  const beginHealthTyping = () => {
+    if (hlMode !== 'type') return;
+    if (hlStatus === 'paused') { resumeHealthTyping(); return; }
+    if (hlStatus === 'idle') {
+      hlStatus = 'typing';
+      hlStartTs = performance.now();
+      hlElapsedMs = 0;
+      startTickTimer();
+      updateStatusTag();
+    }
+  };
+
+  // ==================== 结算与复合指标判定 ====================
+  const checkHealthFinished = () => {
+    if (hlMode !== 'type' || hlStatus === 'finished' || hlComposing) return;
+    const typed = hlInput ? hlInput.value : '';
+    const targetArr = [...hlTarget];
+    const typedArr = [...typed];
+    if (!targetArr.length || typedArr.length < targetArr.length) return;
+
+    const strat = hlStore.finishStrategy || 'NO_ERROR';
+    let isDone = false;
+    let errCount = 0;
+    if (strat === 'NO_ERROR') {
+      isDone = (typed === hlTarget);
+      errCount = 0;
+    } else {
+      isDone = (typedArr.length === targetArr.length);
+      if (strat === 'LAST_RIGHT') {
+        const lastOk = hlLastCommitted
+          ? hlTarget.endsWith(hlLastCommitted)
+          : (typedArr[typedArr.length - 1] === targetArr[targetArr.length - 1]);
+        isDone = isDone && lastOk;
+      }
+      if (isDone) {
+        for (let i = 0; i < targetArr.length; i++) {
+          if (typedArr[i] !== targetArr[i]) {
+            errCount++;
+            addWrongChar(targetArr[i]);
+          }
+        }
+      }
+    }
+    if (!isDone) return;
+
+    // 防重复结算：立即置 finished
+    if (hlStatus === 'typing' && hlStartTs) {
+      hlElapsedMs += performance.now() - hlStartTs;
+      hlStartTs = 0;
+    }
+    hlStatus = 'finished';
+    stopTickTimer();
+    if (hlStallTimer) clearTimeout(hlStallTimer);
+    updateStatusTag();
+
+    const st = computeStats(typedArr, targetArr, errCount);
+    const secDone = Math.max(0.2, st.sec);
+    const effChars = strat === 'NO_ERROR' ? targetArr.length : Math.max(targetArr.length - errCount * 5, 0);
+    const wpmDone = (effChars / secDone * 60).toFixed(1);
+    const kpsDone = (hlKeystrokes / secDone).toFixed(2);
+    const codeLenDone = (hlKeystrokes / targetArr.length).toFixed(2);
+    const accDone = st.acc.toFixed(1);
+    const phraseDone = Math.round(st.phraseRate);
+
+    hlSegNo += 1;
+    const rec = {
+      seg: hlSegNo,
+      wpm: wpmDone,
+      kps: kpsDone,
+      codeLen: codeLenDone,
+      acc: accDone,
+      replace: hlReplace,
+      bs: hlBackspaces,
+      err: errCount,
+      phrase: phraseDone,
+      len: targetArr.length,
+      sec: secDone.toFixed(1),
+      pauseCount: hlPauseCount,
+      pool: getPoolLabel()
+    };
+    rec.line = buildScoreLine(rec);
+    hlLastScoreText = rec.line;
+
+    hlStore.records.unshift(rec);
+    hlStore.records = hlStore.records.slice(0, 30);
+    hlStore.todayCount += Math.max(0, targetArr.length - errCount);
+    hlStore.totalCount += Math.max(0, targetArr.length - errCount);
+    saveHealthStore(hlStore);
+    renderHealthHistory();
+    updateLiveStatsOnly();
+
+    if (hlFinishText) hlFinishText.textContent = rec.line;
+    if (hlFinishBanner) hlFinishBanner.classList.add('show');
+
+    // 复合指标闯关判断
+    const crit = hlStore.criteria;
+    if (crit && crit.open) {
+      const passed = parseFloat(wpmDone) >= Number(crit.speed)
+        && parseFloat(kpsDone) >= Number(crit.kps)
+        && parseFloat(accDone) >= Number(crit.acc)
+        && errCount === 0;
+      if (passed) {
+        hlAchievedStreak += 1;
+        updateCriteriaPill();
+        if (hlAchievedStreak >= Math.max(1, Number(crit.times) || 1)) {
+          hlAchievedStreak = 0;
+          updateCriteriaPill();
+          if (typeof showToast === 'function') showToast('闯关达标！速度 ' + wpmDone + ' · 键准 ' + accDone + '%，进入下一段');
+          setTimeout(() => goNextSegment(), 550);
+        } else {
+          if (typeof showToast === 'function') showToast('本段达标 ' + hlAchievedStreak + '/' + crit.times + ' 次，继续巩固！');
+          setTimeout(() => {
+            if (crit.action === 'random') shuffleCurrentSegment();
+            else if (crit.action === 'retry') startHealthRound(false);
+          }, 550);
+        }
+      } else {
+        if (typeof showToast === 'function') showToast('未达标（速 ' + wpmDone + ' / 击 ' + kpsDone + ' / 准 ' + accDone + '%），按规则重练');
+        setTimeout(() => {
+          if (crit.action === 'random') shuffleCurrentSegment();
+          else if (crit.action === 'retry') startHealthRound(false);
+        }, 600);
+      }
+      return;
+    }
+
+    if (hlStore.autoNext) {
+      if (typeof showToast === 'function') showToast('完成！速度 ' + wpmDone + ' 字/分 · 键准 ' + accDone + '%');
+      setTimeout(() => goNextSegment(), 520);
+    } else {
+      if (typeof showToast === 'function') showToast('本段完成！按 Enter 进入下一段');
+    }
+  };
+
+  // ==================== 主渲染函数 ====================
   const renderHealthState = () => {
     if (!hlTextBox || !hlInput) return;
     const cycleStage = $('hlCycleStage');
 
-    // 分流：循环模式使用「大字滚筒流」，逐字/连词消费即时滑动
     if (hlMode === 'cycle') {
       hlTextBox.style.display = 'none';
+      if (hlLegend) hlLegend.classList.remove('show');
+      if ($('hlStageBar')) $('hlStageBar').style.display = 'none';
+      if ($('hlSubTelemetry')) $('hlSubTelemetry').style.display = 'none';
+      if ($('hlKbdTip')) $('hlKbdTip').style.display = 'none';
+      if (hlFinishBanner) hlFinishBanner.classList.remove('show');
       if (cycleStage) cycleStage.classList.add('active');
       if (!hlComposing) {
         const val = [...(hlInput.value || '')];
@@ -7157,6 +8314,7 @@ function initScrollCue() {
               hlCycleStreak += 1;
               consumed++;
             } else if (/[\u3400-\u9fff]/.test(ch)) {
+              addWrongChar(hlCycleQueue[0]);
               hlCycleStreak = 0;
               consumed++;
             }
@@ -7171,126 +8329,324 @@ function initScrollCue() {
       return;
     }
 
-    // 跟打模式：整段竞速文本 + 速度/击键/回改/成绩记录
+    // 跟打模式
     hlTextBox.style.display = '';
+    if ($('hlStageBar')) $('hlStageBar').style.display = '';
+    if ($('hlSubTelemetry')) $('hlSubTelemetry').style.display = '';
+    if ($('hlKbdTip')) $('hlKbdTip').style.display = '';
     if (cycleStage) cycleStage.classList.remove('active');
+    if (hlLegend) hlLegend.classList.toggle('show', Boolean(hlStore.colorHint));
 
     const typed = hlInput.value || '';
     const targetArr = [...hlTarget];
     const typedArr = [...typed];
     const curIdx = Math.min(typedArr.length, targetArr.length);
 
-    let okCount = 0;
+    // 建立每个字符对应的词提归属
+    const segByChar = new Array(targetArr.length).fill(null);
+    if (hlStore.colorHint && hlTargetSegments && hlTargetSegments.length) {
+      for (const seg of hlTargetSegments) {
+        for (let k = seg.start; k < seg.end; k++) segByChar[k] = seg;
+      }
+    }
+
     hlTextBox.innerHTML = targetArr.map((ch, i) => {
       let cls = 'hl-ch';
+      const seg = segByChar[i];
       if (i < typedArr.length) {
-        if (typedArr[i] === ch) { cls += ' ok'; okCount++; }
+        if (typedArr[i] === ch) cls += ' ok';
         else cls += ' bad';
-      } else if (i === curIdx) {
-        cls += ' cur';
+      } else {
+        if (i === curIdx) cls += ' cur';
+        if (seg) {
+          if (seg.type === 'p2') cls += ' w-p2';
+          else if (seg.type === 'p3') cls += ' w-p3';
+          else if (seg.type === 'p4') cls += ' w-p4';
+          else if (seg.type === 's2') cls += ' w-s2';
+          if (seg.text.length >= 2 && i === seg.end - 1) cls += ' w-seg-end';
+        }
       }
-      return '<span class="' + cls + '" data-hl-ch="' + escapeHtml(ch) + '">' + escapeHtml(ch) + '</span>';
+      return '<span class="' + cls + '" data-hl-ch="' + escapeHtml(ch) + '" data-hl-idx="' + i + '">' + escapeHtml(ch) + '</span>';
     }).join('');
+
+    // 长段平滑自动滚屏（保持当前字在可视区中间偏上）
+    const curEl = hlTextBox.querySelector('.hl-ch.cur');
+    if (curEl && hlTextBox.scrollHeight > hlTextBox.clientHeight + 8) {
+      const targetTop = Math.max(0, curEl.offsetTop - Math.floor(hlTextBox.clientHeight * 0.38));
+      hlTextBox.scrollTop = targetTop;
+    }
 
     hlTextBox.querySelectorAll('.hl-ch').forEach(sp => {
       sp.addEventListener('click', () => {
         const c = sp.dataset.hlCh;
+        const idx = Number(sp.dataset.hlIdx);
         hlInspectedChar = c;
-        renderCharHint(c, '点查拆分', false, true);
+        renderCharHint(c, '点查拆分', false, true, segByChar[idx] || null);
       });
     });
 
-    // 更新当前待打字（含段尾最后一字醒目标记！）
     const isLastChar = curIdx === targetArr.length - 1 && targetArr.length > 0;
     const curChar = curIdx < targetArr.length ? targetArr[curIdx] : '';
+    const curSeg = curIdx < targetArr.length ? segByChar[curIdx] : null;
     const badge = isLastChar ? '段尾最后一字 · 防忘提示' : ('第 ' + (curIdx + 1) + ' / ' + targetArr.length + ' 字');
     if (!hlInspectedChar) {
-      renderCharHint(curChar, badge, isLastChar, false);
-      scheduleStallHint(curChar, badge, isLastChar);
+      renderCharHint(curChar, badge, isLastChar, false, curSeg);
+      scheduleStallHint(curChar);
     }
 
-    const elapsed = hlStartTs ? Math.max(0.2, (performance.now() - hlStartTs) / 1000) : 0;
-    const wpm = elapsed > 0 ? (okCount / elapsed * 60).toFixed(1) : '0.0';
-    const kps = elapsed > 0 ? (hlKeystrokes / elapsed).toFixed(2) : '0.00';
-    const acc = typedArr.length ? Math.round(okCount / typedArr.length * 100) + '%' : '—';
-    $('hlStat1').textContent = wpm; $('hlStat1Lbl').textContent = '速度（字/分）';
-    $('hlStat2').textContent = kps; $('hlStat2Lbl').textContent = '击键（次/秒）';
-    $('hlStat3').textContent = acc; $('hlStat3Lbl').textContent = '正确率';
-    $('hlStat4').textContent = Math.min(typedArr.length, targetArr.length) + ' / ' + targetArr.length;
-    $('hlStat4Lbl').textContent = '本段进度';
-
-    if (!hlComposing && targetArr.length > 0 && typedArr.length >= targetArr.length) {
-      const elapsedDone = hlStartTs ? Math.max(0.5, (performance.now() - hlStartTs) / 1000) : 1;
-      const wpmDone = (okCount / elapsedDone * 60).toFixed(1);
-      const kpsDone = (hlKeystrokes / elapsedDone).toFixed(2);
-      const accDone = Math.round(okCount / targetArr.length * 100);
-      hlSegNo += 1;
-      const poolLabel = [...hlPools].map(k => ({ top500: '前500', mid500: '中500', bot500: '后500', top3000: '前3000', prose: '短句' }[k] || k)).join('+');
-      hlStore.records.unshift({ seg: hlSegNo, wpm: wpmDone, kps: kpsDone, acc: accDone, len: targetArr.length, sec: elapsedDone.toFixed(1), pool: poolLabel });
-      hlStore.records = hlStore.records.slice(0, 20);
-      hlStore.todayCount += okCount;
-      hlStore.totalCount += okCount;
-      saveHealthStore(hlStore);
-      renderHealthHistory();
-      if (typeof showToast === 'function') showToast('本段完成！速度 ' + wpmDone + ' 字/分 · 正确率 ' + accDone + '%');
-      setTimeout(() => startHealthRound(true), 420);
+    if (hlSegMeta) {
+      const totalSegs = Math.max(1, hlDeckSegments.length);
+      hlSegMeta.textContent = '第 ' + (hlDeckIdx + 1) + ' / ' + totalSegs + ' 段 · ' + getPoolLabel() + ' · 共 ' + targetArr.length + ' 字';
     }
+    if ($('hlPrevBtn')) $('hlPrevBtn').disabled = (hlDeckIdx <= 0);
+
+    updateStatusTag();
+    updateCriteriaPill();
+    updateLiveStatsOnly();
+  };
+
+  const resetRoundMetrics = () => {
+    if (hlStallTimer) clearTimeout(hlStallTimer);
+    stopTickTimer();
+    hlStatus = 'idle';
+    hlStartTs = 0;
+    hlElapsedMs = 0;
+    hlPauseStartTs = 0;
+    hlPauseMs = 0;
+    hlPauseCount = 0;
+    hlKeystrokes = 0;
+    hlBackspaces = 0;
+    hlReplace = 0;
+    hlCleared = 0;
+    hlPhraseChars = 0;
+    hlSelective = 0;
+    hlLeftKeys = 0;
+    hlRightKeys = 0;
+    hlPrevInputLen = 0;
+    hlCompUpdates = 0;
+    hlLastCommitted = '';
+    hlInspectedChar = null;
+    if (hlFinishBanner) hlFinishBanner.classList.remove('show');
+    if (hlInput) hlInput.value = '';
+  };
+
+  const refreshTargetSegmentation = () => {
+    const segRes = computeWordSegmentation(hlTarget);
+    hlTargetSegments = segRes.segs;
+    hlIdealKeys = segRes.idealKeys;
   };
 
   const startHealthRound = (newText) => {
-    if (hlStallTimer) clearTimeout(hlStallTimer);
-    hlInspectedChar = null;
+    resetRoundMetrics();
     if (hlMode === 'cycle') {
       if (newText || !hlCycleQueue.length) {
         hlCyclePast = [];
         hlCycleQueue = [];
+        hlCycleDeck = [];
         fillCycleQueue();
       }
-    } else if (newText || !hlTarget) {
-      hlTarget = buildHealthText();
+    } else {
+      const wantKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p');
+      if (!hlDeckSegments.length || hlDeckKey !== wantKey) {
+        rebuildDeck(true);
+      }
+      if (newText || !hlTarget) {
+        hlTarget = hlDeckSegments[hlDeckIdx] || '';
+        hlRetryCount = 0;
+        hlAchievedStreak = 0;
+      } else {
+        hlRetryCount += 1;
+      }
+      refreshTargetSegmentation();
     }
-    hlStartTs = 0;
-    hlKeystrokes = 0;
-    hlBackspaces = 0;
     if (hlInput) {
-      hlInput.value = '';
       hlInput.placeholder = hlMode === 'cycle'
         ? '直接打出中央大字，命中后滚筒自动左滑补字…'
-        : '切换你的简单鹤输入法，直接在这里跟打整段文本…';
+        : '切换你的简单鹤输入法，直接在这里跟打上屏…';
     }
     if (hlLenChips) hlLenChips.style.display = hlMode === 'type' ? '' : 'none';
     if (hlHistoryBox) hlHistoryBox.style.display = hlMode === 'type' ? '' : 'none';
+    if ($('hlToolBtns')) $('hlToolBtns').style.display = hlMode === 'type' ? '' : 'none';
+    if ($('hlPauseBtn')) $('hlPauseBtn').style.display = hlMode === 'type' ? '' : 'none';
     if ($('hlRetryBtn')) $('hlRetryBtn').style.display = hlMode === 'type' ? '' : 'none';
-    if ($('hlNextBtn')) $('hlNextBtn').textContent = hlMode === 'type' ? '换一段 →' : '换一批字 →';
+    if ($('hlNextBtn')) $('hlNextBtn').textContent = hlMode === 'type' ? '下一段 →' : '换一批字 →';
     renderHealthState();
   };
 
+  const goNextSegment = () => {
+    if (hlMode === 'cycle') { startHealthRound(true); return; }
+    if (hlDeckIdx + 1 < hlDeckSegments.length) {
+      hlDeckIdx += 1;
+    } else {
+      rebuildDeck(true);
+      if (typeof showToast === 'function') showToast('本轮整组已刷完，已自动重新洗牌！');
+    }
+    if (hlPools.size === 1 && hlPools.has('custom')) {
+      hlStore.custom.segNo = hlDeckIdx + 1;
+      saveHealthStore(hlStore);
+    }
+    startHealthRound(true);
+    if (hlInput) hlInput.focus();
+  };
+
+  const goPrevSegment = () => {
+    if (hlMode !== 'type' || hlDeckIdx <= 0) return;
+    hlDeckIdx -= 1;
+    if (hlPools.size === 1 && hlPools.has('custom')) {
+      hlStore.custom.segNo = hlDeckIdx + 1;
+      saveHealthStore(hlStore);
+    }
+    startHealthRound(true);
+    if (hlInput) hlInput.focus();
+  };
+
+  const shuffleCurrentSegment = () => {
+    if (hlMode !== 'type' || !hlTarget) return;
+    hlTarget = hlShuffle([...hlTarget]).join('');
+    hlDeckSegments[hlDeckIdx] = hlTarget;
+    resetRoundMetrics();
+    refreshTargetSegmentation();
+    renderHealthState();
+    if (hlInput) hlInput.focus();
+  };
+
   window.__initHealthPractice = () => {
+    syncWrongBadge();
     renderHealthHistory();
+    // 静默加载全量词库以升级词提着色（不影响离线的 BUILTIN 简词即时着色）
+    if (typeof loadSearchIndex === 'function') {
+      loadSearchIndex().then((ok) => {
+        if (ok && hlMode === 'type' && hlTarget) {
+          refreshTargetSegmentation();
+          renderHealthState();
+        }
+      });
+    }
     if (!hlTarget) startHealthRound(true);
     else renderHealthState();
   };
 
+  // ==================== 输入法事件与快捷键绑定 ====================
   if (hlInput) {
-    hlInput.addEventListener('compositionstart', () => { hlComposing = true; });
-    hlInput.addEventListener('compositionend', () => {
+    hlInput.addEventListener('compositionstart', () => {
+      hlComposing = true;
+      hlCompUpdates = 0;
+    });
+    hlInput.addEventListener('compositionupdate', () => {
+      hlCompUpdates += 1;
+    });
+    hlInput.addEventListener('compositionend', (e) => {
       hlComposing = false;
       hlInspectedChar = null;
-      if (!hlStartTs && hlInput.value.length) hlStartTs = performance.now();
+      const data = e.data || '';
+      hlLastCommitted = data;
+      const len = [...data].length;
+      if (len === 0 && hlCompUpdates > 1) {
+        hlCleared += hlCompUpdates;
+      } else if (len > 1) {
+        // 识别打词（排除末尾标点顶屏）
+        const chars = [...data];
+        let pLen = chars.length;
+        if (pLen > 1 && HL_PUNCT_SET.has(chars[pLen - 1])) pLen -= 1;
+        if (pLen > 1) hlPhraseChars += pLen;
+      }
+      if (hlStatus === 'idle' && hlInput.value.length) beginHealthTyping();
+      else if (hlStatus === 'paused') resumeHealthTyping();
       renderHealthState();
+      checkHealthFinished();
     });
+
     hlInput.addEventListener('keydown', (e) => {
-      if (!hlStartTs && e.key.length === 1) hlStartTs = performance.now();
-      if (e.key === 'Backspace') hlBackspaces++;
-      else if (e.key.length === 1) hlKeystrokes++;
+      // 快捷键处理
+      if (hlMode === 'type') {
+        if (e.key === 'F3') { e.preventDefault(); startHealthRound(false); return; }
+        if (e.key === 'F4') { e.preventDefault(); goNextSegment(); return; }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (hlStatus === 'typing') pauseHealthTyping();
+          else if (hlStatus === 'paused') resumeHealthTyping();
+          return;
+        }
+        if (e.key === 'Enter' && !e.isComposing) {
+          if (hlStatus === 'finished') { e.preventDefault(); goNextSegment(); return; }
+          if (hlStatus === 'paused') { e.preventDefault(); resumeHealthTyping(); return; }
+        }
+      }
+
+      if (hlMode === 'type' && hlStatus === 'finished') return;
+
+      const code = e.code || '';
+      if (hlMode === 'type' && hlStatus === 'idle' && !HL_IGNORE_START_CODES.has(code)) {
+        beginHealthTyping();
+      } else if (hlMode === 'type' && hlStatus === 'paused' && !HL_IGNORE_START_CODES.has(code)) {
+        resumeHealthTyping();
+      }
+
+      if (code === 'Backspace' || e.key === 'Backspace') {
+        hlBackspaces += 1;
+        if (e.isComposing) hlCompUpdates = Math.max(0, hlCompUpdates - 2);
+      } else if (!HL_IGNORE_START_CODES.has(code) || code === 'Space') {
+        // 用 e.code 统计击键，彻底规避中文 IME 上报 e.key === 'Process' 导致漏计
+        if (code && (code.startsWith('Key') || code.startsWith('Digit') || code === 'Space' || HL_LEFT_CODES.has(code) || HL_RIGHT_CODES.has(code))) {
+          hlKeystrokes += 1;
+          if (HL_LEFT_CODES.has(code)) hlLeftKeys += 1;
+          else if (HL_RIGHT_CODES.has(code)) hlRightKeys += 1;
+          if (e.isComposing && (code === 'Semicolon' || code === 'Quote' || /^Digit[2-9]$/.test(code))) {
+            hlSelective += 1;
+          }
+        } else if (e.key && e.key.length === 1) {
+          hlKeystrokes += 1;
+        }
+      }
+      hlLastCommitted = '';
     });
+
+    hlInput.addEventListener('keyup', (e) => {
+      if (hlMode === 'type' && !e.isComposing && !hlComposing) {
+        checkHealthFinished();
+      }
+    });
+
     hlInput.addEventListener('input', () => {
       hlInspectedChar = null;
-      if (!hlStartTs && hlInput.value.length) hlStartTs = performance.now();
-      if (!hlComposing) renderHealthState();
+      const val = hlInput.value || '';
+      const curLen = [...val].length;
+      if (hlMode === 'type') {
+        if (curLen === 0 && hlPrevInputLen > 0 && hlStore.retryEmpty && hlStatus === 'typing') {
+          startHealthRound(false);
+          return;
+        }
+        if (!hlComposing) {
+          if (curLen < hlPrevInputLen) {
+            hlReplace += (hlPrevInputLen - curLen);
+          } else if (curLen > hlPrevInputLen) {
+            // 记录新打错的字进入错字本
+            const targetArr = [...hlTarget];
+            const typedArr = [...val];
+            for (let i = hlPrevInputLen; i < curLen && i < targetArr.length; i++) {
+              if (typedArr[i] !== targetArr[i]) addWrongChar(targetArr[i]);
+            }
+          }
+          hlPrevInputLen = curLen;
+          if (hlStatus === 'idle' && curLen > 0) beginHealthTyping();
+          renderHealthState();
+          checkHealthFinished();
+        }
+      } else if (!hlComposing) {
+        renderHealthState();
+      }
+    });
+
+    hlInput.addEventListener('blur', () => {
+      if (hlMode === 'type' && hlStatus === 'typing') pauseHealthTyping();
     });
   }
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && hlMode === 'type' && hlStatus === 'typing') pauseHealthTyping();
+  });
+
+  // 模式切换
   document.querySelectorAll('[data-hl-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
       hlMode = btn.dataset.hlMode || 'type';
@@ -7300,6 +8656,7 @@ function initScrollCue() {
     });
   });
 
+  // 停顿秒数控制
   const hlStallCtrl = $('hlStallCtrl');
   const hlStallSecLabel = $('hlStallSecLabel');
   const hlStallSecInput = $('hlStallSecInput');
@@ -7320,34 +8677,12 @@ function initScrollCue() {
   };
   syncStallSecUi(hlStallSec, false);
 
-  if ($('hlStallDec')) {
-    $('hlStallDec').addEventListener('click', () => {
-      const next = Math.max(1, hlStallSec - 1);
-      if (hlStallSecInput) hlStallSecInput.value = String(next);
-      syncStallSecUi(next, true);
-    });
-  }
-  if ($('hlStallInc')) {
-    $('hlStallInc').addEventListener('click', () => {
-      const next = Math.min(30, hlStallSec + 1);
-      if (hlStallSecInput) hlStallSecInput.value = String(next);
-      syncStallSecUi(next, true);
-    });
-  }
+  if ($('hlStallDec')) $('hlStallDec').addEventListener('click', () => { const n = Math.max(1, hlStallSec - 1); if (hlStallSecInput) hlStallSecInput.value = String(n); syncStallSecUi(n, true); });
+  if ($('hlStallInc')) $('hlStallInc').addEventListener('click', () => { const n = Math.min(30, hlStallSec + 1); if (hlStallSecInput) hlStallSecInput.value = String(n); syncStallSecUi(n, true); });
   if (hlStallSecInput) {
-    hlStallSecInput.addEventListener('input', () => {
-      const raw = parseInt(hlStallSecInput.value, 10);
-      if (!Number.isNaN(raw) && raw >= 1 && raw <= 30) {
-        syncStallSecUi(raw, true);
-      }
-    });
-    hlStallSecInput.addEventListener('blur', () => {
-      hlStallSecInput.value = String(hlStallSec);
-      syncStallSecUi(hlStallSec, true);
-    });
-    hlStallSecInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { hlStallSecInput.blur(); if (hlInput) hlInput.focus(); }
-    });
+    hlStallSecInput.addEventListener('input', () => { const raw = parseInt(hlStallSecInput.value, 10); if (!Number.isNaN(raw) && raw >= 1 && raw <= 30) syncStallSecUi(raw, true); });
+    hlStallSecInput.addEventListener('blur', () => { hlStallSecInput.value = String(hlStallSec); syncStallSecUi(hlStallSec, true); });
+    hlStallSecInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { hlStallSecInput.blur(); if (hlInput) hlInput.focus(); } });
   }
 
   document.querySelectorAll('[data-hl-hint]').forEach(btn => {
@@ -7360,15 +8695,55 @@ function initScrollCue() {
     });
   });
 
+  // 词提着色 & 抽屉开关
+  const syncPoolChipsUi = () => {
+    document.querySelectorAll('[data-hl-pool]').forEach(b => b.classList.toggle('active', hlPools.has(b.dataset.hlPool)));
+  };
+  if ($('hlColorBtn')) {
+    $('hlColorBtn').classList.toggle('active', Boolean(hlStore.colorHint));
+    $('hlColorBtn').addEventListener('click', () => {
+      hlStore.colorHint = !hlStore.colorHint;
+      $('hlColorBtn').classList.toggle('active', hlStore.colorHint);
+      saveHealthStore(hlStore);
+      renderHealthState();
+    });
+  }
+  const toggleDrawer = (drawerId, btnId) => {
+    const drawer = $(drawerId);
+    const btn = $(btnId);
+    if (!drawer) return;
+    const willOpen = !drawer.classList.contains('open');
+    ['hlCustomDrawer', 'hlSettingsDrawer'].forEach(id => {
+      if ($(id)) $(id).classList.toggle('open', id === drawerId && willOpen);
+    });
+    if ($('hlCustomToggleBtn')) $('hlCustomToggleBtn').classList.toggle('active', drawerId === 'hlCustomDrawer' && willOpen);
+    if ($('hlSettingsToggleBtn')) $('hlSettingsToggleBtn').classList.toggle('active', drawerId === 'hlSettingsDrawer' && willOpen);
+    if (btn && willOpen && drawerId === 'hlCustomDrawer' && $('hlCustomInput')) $('hlCustomInput').focus();
+  };
+  if ($('hlCustomToggleBtn')) $('hlCustomToggleBtn').addEventListener('click', () => toggleDrawer('hlCustomDrawer', 'hlCustomToggleBtn'));
+  if ($('hlSettingsToggleBtn')) $('hlSettingsToggleBtn').addEventListener('click', () => toggleDrawer('hlSettingsDrawer', 'hlSettingsToggleBtn'));
+
+  // 练习字集切换
   document.querySelectorAll('[data-hl-pool]').forEach(btn => {
     btn.addEventListener('click', () => {
       const p = btn.dataset.hlPool;
-      if (hlPools.has(p)) {
-        if (hlPools.size > 1) hlPools.delete(p);
-      } else {
-        hlPools.add(p);
+      if (p === 'wrong' && !hlStore.wrongChars.length) {
+        if (typeof showToast === 'function') showToast('错字本还是空的，打错或停顿超时会自动收录');
+        return;
       }
-      document.querySelectorAll('[data-hl-pool]').forEach(b => b.classList.toggle('active', hlPools.has(b.dataset.hlPool)));
+      if (p === 'prose' || p === 'custom') {
+        hlPools = new Set([p]);
+      } else {
+        hlPools.delete('prose');
+        hlPools.delete('custom');
+        if (hlPools.has(p)) {
+          if (hlPools.size > 1) hlPools.delete(p);
+        } else {
+          hlPools.add(p);
+        }
+      }
+      syncPoolChipsUi();
+      rebuildDeck(true);
       startHealthRound(true);
     });
   });
@@ -7377,12 +8752,121 @@ function initScrollCue() {
     btn.addEventListener('click', () => {
       hlLen = Number(btn.dataset.hlLen || 20);
       document.querySelectorAll('[data-hl-len]').forEach(b => b.classList.toggle('active', b === btn));
+      rebuildDeck(true);
       startHealthRound(true);
     });
   });
 
+  // 自由载文面板绑定
+  const updateCustomMeta = () => {
+    const el = $('hlCustomMeta');
+    const ta = $('hlCustomInput');
+    if (!el || !ta) return;
+    let raw = ta.value.trim();
+    if (!raw) { el.textContent = '未载入文本'; return; }
+    if ($('hlCustomStripSpace') && $('hlCustomStripSpace').checked) raw = raw.replace(/[ \t\u3000]+/g, '');
+    const mode = $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size';
+    const segs = mode === 'line' ? raw.split(/\r?\n+/).filter(Boolean).length : Math.ceil([...raw.replace(/\r?\n+/g, '')].length / hlLen);
+    el.textContent = '共 ' + [...raw.replace(/\r?\n+/g, '')].length + ' 字 · 约 ' + segs + ' 段';
+  };
+  if ($('hlCustomInput')) {
+    $('hlCustomInput').value = hlStore.custom.text || '';
+    if (hlStore.custom.text && $('hlCustomPoolBtn')) $('hlCustomPoolBtn').style.display = '';
+    $('hlCustomInput').addEventListener('input', updateCustomMeta);
+  }
+  if ($('hlCustomSplitMode')) { $('hlCustomSplitMode').value = hlStore.custom.splitMode || 'size'; $('hlCustomSplitMode').addEventListener('change', updateCustomMeta); }
+  if ($('hlCustomStartSeg')) $('hlCustomStartSeg').value = String(hlStore.custom.segNo || 1);
+  if ($('hlCustomStripSpace')) { $('hlCustomStripSpace').checked = hlStore.custom.stripSpace !== false; $('hlCustomStripSpace').addEventListener('change', updateCustomMeta); }
+  if ($('hlCustomZhPunct')) $('hlCustomZhPunct').checked = Boolean(hlStore.custom.zhPunct);
+  updateCustomMeta();
+
+  if ($('hlCustomShuffleBtn')) {
+    $('hlCustomShuffleBtn').addEventListener('click', () => {
+      const ta = $('hlCustomInput');
+      if (!ta || !ta.value.trim()) return;
+      ta.value = hlShuffle([...ta.value.replace(/\s+/g, '')]).join('');
+      updateCustomMeta();
+    });
+  }
+  if ($('hlCustomLoadBtn')) {
+    $('hlCustomLoadBtn').addEventListener('click', () => {
+      const ta = $('hlCustomInput');
+      const raw = ta ? ta.value.trim() : '';
+      if (!raw) { if (typeof showToast === 'function') showToast('请先粘贴要跟打的文本'); return; }
+      hlStore.custom = {
+        text: raw,
+        splitMode: $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size',
+        segNo: Math.max(1, parseInt(($('hlCustomStartSeg') && $('hlCustomStartSeg').value) || '1', 10) || 1),
+        stripSpace: $('hlCustomStripSpace') ? $('hlCustomStripSpace').checked : true,
+        zhPunct: $('hlCustomZhPunct') ? $('hlCustomZhPunct').checked : false
+      };
+      saveHealthStore(hlStore);
+      if ($('hlCustomPoolBtn')) $('hlCustomPoolBtn').style.display = '';
+      hlPools = new Set(['custom']);
+      syncPoolChipsUi();
+      rebuildDeck(false);
+      toggleDrawer('hlCustomDrawer', 'hlCustomToggleBtn');
+      startHealthRound(true);
+      if (hlInput) hlInput.focus();
+      if (typeof showToast === 'function') showToast('载文成功，共 ' + hlDeckSegments.length + ' 段');
+    });
+  }
+
+  // 设置与复合指标闯关面板绑定
+  const bindSettingEl = (id, initFn, saveFn) => {
+    const el = $(id);
+    if (!el) return;
+    initFn(el);
+    el.addEventListener('change', () => { saveFn(el); saveHealthStore(hlStore); updateCriteriaPill(); });
+  };
+  bindSettingEl('hlFinishStrategy', el => { el.value = hlStore.finishStrategy; }, el => { hlStore.finishStrategy = el.value; });
+  bindSettingEl('hlAutoNextChk', el => { el.checked = hlStore.autoNext; }, el => { hlStore.autoNext = el.checked; });
+  bindSettingEl('hlProseNoPunctChk', el => { el.checked = hlStore.proseNoPunct; }, el => {
+    hlStore.proseNoPunct = el.checked;
+    if (hlPools.has('prose')) { rebuildDeck(true); startHealthRound(true); }
+  });
+  bindSettingEl('hlRetryEmptyChk', el => { el.checked = hlStore.retryEmpty; }, el => { hlStore.retryEmpty = el.checked; });
+  bindSettingEl('hlCriteriaOpen', el => { el.checked = Boolean(hlStore.criteria.open); }, el => { hlStore.criteria.open = el.checked; hlAchievedStreak = 0; });
+  bindSettingEl('hlCritSpeed', el => { el.value = String(hlStore.criteria.speed); }, el => { hlStore.criteria.speed = Math.max(0, Number(el.value) || 0); });
+  bindSettingEl('hlCritKps', el => { el.value = String(hlStore.criteria.kps); }, el => { hlStore.criteria.kps = Math.max(0, Number(el.value) || 0); });
+  bindSettingEl('hlCritAcc', el => { el.value = String(hlStore.criteria.acc); }, el => { hlStore.criteria.acc = Math.min(100, Math.max(0, Number(el.value) || 0)); });
+  bindSettingEl('hlCritTimes', el => { el.value = String(hlStore.criteria.times); }, el => { hlStore.criteria.times = Math.max(1, Math.round(Number(el.value) || 1)); });
+  bindSettingEl('hlCritAction', el => { el.value = hlStore.criteria.action || 'random'; }, el => { hlStore.criteria.action = el.value; });
+
+  if ($('hlClearWrongBtn')) {
+    $('hlClearWrongBtn').addEventListener('click', () => {
+      hlStore.wrongChars = [];
+      saveHealthStore(hlStore);
+      syncWrongBadge();
+      if (hlPools.size === 1 && hlPools.has('wrong')) {
+        hlPools = new Set(['top500']);
+        syncPoolChipsUi();
+        rebuildDeck(true);
+        startHealthRound(true);
+      }
+      if (typeof showToast === 'function') showToast('错字本已清空');
+    });
+  }
+
+  // 舞台按钮绑定
+  if ($('hlPauseBtn')) $('hlPauseBtn').addEventListener('click', () => {
+    if (hlStatus === 'typing') pauseHealthTyping();
+    else if (hlStatus === 'paused') resumeHealthTyping();
+  });
   if ($('hlRetryBtn')) $('hlRetryBtn').addEventListener('click', () => { startHealthRound(false); if (hlInput) hlInput.focus(); });
-  if ($('hlNextBtn')) $('hlNextBtn').addEventListener('click', () => { startHealthRound(true); if (hlInput) hlInput.focus(); });
+  if ($('hlNextBtn')) $('hlNextBtn').addEventListener('click', () => goNextSegment());
+  if ($('hlPrevBtn')) $('hlPrevBtn').addEventListener('click', () => goPrevSegment());
+  if ($('hlShuffleSegBtn')) $('hlShuffleSegBtn').addEventListener('click', () => shuffleCurrentSegment());
+  if ($('hlReshuffleAllBtn')) $('hlReshuffleAllBtn').addEventListener('click', () => {
+    rebuildDeck(true);
+    startHealthRound(true);
+    if (hlInput) hlInput.focus();
+    if (typeof showToast === 'function') showToast('已重新洗牌整组字集');
+  });
+  if ($('hlCopyScoreBtn')) $('hlCopyScoreBtn').addEventListener('click', () => {
+    if (hlLastScoreText) copyTextToClipboard(hlLastScoreText, '成绩单已复制');
+  });
+  if ($('hlFinishNextBtn')) $('hlFinishNextBtn').addEventListener('click', () => goNextSegment());
   if ($('hlClearHistBtn')) $('hlClearHistBtn').addEventListener('click', () => {
     hlStore.records = [];
     hlSegNo = 0;
