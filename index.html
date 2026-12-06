@@ -3121,6 +3121,9 @@ body.is-snap-route .snap-dots {
   border-color: rgba(194, 59, 50, 0.34);
   background: var(--accent-soft);
 }
+.hl-hint-bar.is-hidden {
+  display: none;
+}
 .hl-hint-bar.is-muted .hl-hint-detail {
   opacity: 0;
   visibility: hidden;
@@ -5538,6 +5541,10 @@ body.is-snap-route .snap-dots {
                   <option value="line">按换行分段</option>
                 </select>
               </span>
+              <span class="hl-form-item" id="hlCustomSegSizeWrap">
+                <span>每段字数</span>
+                <input class="hl-num-input" id="hlCustomSegSize" type="number" min="1" max="5000" step="10" value="100">
+              </span>
               <span class="hl-form-item">
                 <span>起始段</span>
                 <input class="hl-num-input" id="hlCustomStartSeg" type="number" min="1" value="1">
@@ -5546,7 +5553,8 @@ body.is-snap-route .snap-dots {
               <span class="hl-form-item"><label><input type="checkbox" id="hlCustomZhPunct"> 英→中标点</label></span>
               <span class="hl-form-item" style="margin-left:auto;gap:8px">
                 <button class="btn btn-outline btn-sm" id="hlCustomShuffleBtn" type="button">全局乱序</button>
-                <button class="btn btn-primary btn-sm" id="hlCustomLoadBtn" type="button">载入发文</button>
+                <button class="btn btn-outline btn-sm" id="hlCustomFullBtn" type="button">发送全文</button>
+                <button class="btn btn-primary btn-sm" id="hlCustomLoadBtn" type="button">分段发文</button>
               </span>
             </div>
           </div>
@@ -7544,7 +7552,7 @@ function initScrollCue() {
       proseNoPunct: false,
       retryEmpty: true,
       criteria: { open: false, speed: 60, kps: 3.0, acc: 92, times: 1, action: 'random' },
-      custom: { text: '', splitMode: 'size', segNo: 1, stripSpace: true, zhPunct: false }
+      custom: { text: '', splitMode: 'size', segSize: 100, fullMode: false, segNo: 1, stripSpace: true, zhPunct: false }
     };
     try {
       const raw = JSON.parse(localStorage.getItem(HL_STORAGE_KEY) || '{}');
@@ -7784,7 +7792,8 @@ function initScrollCue() {
   const rebuildDeck = (forceShuffle = true) => {
     const isCustom = hlPools.size === 1 && hlPools.has('custom') && hlStore.custom.text.trim().length > 0;
     const isProseOnly = hlPools.size === 1 && hlPools.has('prose');
-    hlDeckKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p');
+    const customKey = hlStore.custom.fullMode ? 'full' : (hlStore.custom.splitMode + ':' + (hlStore.custom.segSize || 100));
+    hlDeckKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p') + '|' + customKey;
 
     if (isCustom) {
       let raw = hlStore.custom.text.trim();
@@ -7792,14 +7801,18 @@ function initScrollCue() {
       if (hlStore.custom.zhPunct) {
         for (const [re, rep] of HL_EN_TO_ZH_PUNCT) raw = raw.replace(re, rep);
       }
-      if (hlStore.custom.splitMode === 'line') {
+      if (hlStore.custom.fullMode) {
+        const clean = raw.replace(/\r?\n+/g, '');
+        hlDeckSegments = clean ? [clean] : [];
+      } else if (hlStore.custom.splitMode === 'line') {
         hlDeckSegments = raw.split(/\r?\n+/).map(s => s.trim()).filter(Boolean);
       } else {
+        const segSize = Math.max(1, Number(hlStore.custom.segSize) || 100);
         const clean = raw.replace(/\r?\n+/g, '');
         const chars = [...clean];
         hlDeckSegments = [];
-        for (let i = 0; i < chars.length; i += hlLen) {
-          hlDeckSegments.push(chars.slice(i, i + hlLen).join(''));
+        for (let i = 0; i < chars.length; i += segSize) {
+          hlDeckSegments.push(chars.slice(i, i + segSize).join(''));
         }
       }
       if (!hlDeckSegments.length) hlDeckSegments = ['请先在自由载文面板粘贴文本'];
@@ -7939,6 +7952,11 @@ function initScrollCue() {
 
   const renderCharHint = (ch, badgeText, isLast, forceShow, phraseSeg) => {
     if (!hlHintBar || !hlHintBadge || !hlHintDetail) return;
+    if (hlHintMode === 'off' && !forceShow) {
+      hlHintBar.classList.add('is-hidden');
+      return;
+    }
+    hlHintBar.classList.remove('is-hidden');
     hlHintBar.classList.toggle('is-last', Boolean(isLast));
     hlHintBadge.textContent = badgeText;
     if (!ch) {
@@ -8446,7 +8464,7 @@ function initScrollCue() {
         fillCycleQueue();
       }
     } else {
-      const wantKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p');
+      const wantKey = [...hlPools].sort().join(',') + '|' + hlLen + '|' + (hlStore.proseNoPunct ? 'np' : 'p') + '|' + (hlStore.custom.fullMode ? 'full' : (hlStore.custom.splitMode + ':' + (hlStore.custom.segSize || 100)));
       if (!hlDeckSegments.length || hlDeckKey !== wantKey) {
         rebuildDeck(true);
       }
@@ -8464,7 +8482,7 @@ function initScrollCue() {
         ? '直接打出中央大字，命中后滚筒自动左滑补字…'
         : '切换你的简单鹤输入法，直接在这里跟打上屏…';
     }
-    if (hlLenChips) hlLenChips.style.display = hlMode === 'type' ? '' : 'none';
+    if (hlLenChips) hlLenChips.style.display = (hlMode === 'type' && !(hlPools.size === 1 && hlPools.has('custom'))) ? '' : 'none';
     if (hlHistoryBox) hlHistoryBox.style.display = hlMode === 'type' ? '' : 'none';
     if ($('hlToolBtns')) $('hlToolBtns').style.display = hlMode === 'type' ? '' : 'none';
     if ($('hlPauseBtn')) $('hlPauseBtn').style.display = hlMode === 'type' ? '' : 'none';
@@ -8757,17 +8775,21 @@ function initScrollCue() {
     });
   });
 
-  // 自由载文面板绑定
+  // 自由载文面板绑定（独立每段字数 + 发送全文，与木易发文器一致）
   const updateCustomMeta = () => {
     const el = $('hlCustomMeta');
     const ta = $('hlCustomInput');
+    const mode = $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size';
+    if ($('hlCustomSegSizeWrap')) $('hlCustomSegSizeWrap').style.opacity = mode === 'line' ? '0.45' : '';
+    if ($('hlCustomSegSize')) $('hlCustomSegSize').disabled = (mode === 'line');
     if (!el || !ta) return;
     let raw = ta.value.trim();
     if (!raw) { el.textContent = '未载入文本'; return; }
     if ($('hlCustomStripSpace') && $('hlCustomStripSpace').checked) raw = raw.replace(/[ \t\u3000]+/g, '');
-    const mode = $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size';
-    const segs = mode === 'line' ? raw.split(/\r?\n+/).filter(Boolean).length : Math.ceil([...raw.replace(/\r?\n+/g, '')].length / hlLen);
-    el.textContent = '共 ' + [...raw.replace(/\r?\n+/g, '')].length + ' 字 · 约 ' + segs + ' 段';
+    const segSize = Math.max(1, parseInt(($('hlCustomSegSize') && $('hlCustomSegSize').value) || '100', 10) || 100);
+    const totalChars = [...raw.replace(/\r?\n+/g, '')].length;
+    const segs = mode === 'line' ? raw.split(/\r?\n+/).filter(Boolean).length : Math.ceil(totalChars / segSize);
+    el.textContent = '共 ' + totalChars + ' 字 · 按设置约 ' + segs + ' 段（也可直接点「发送全文」）';
   };
   if ($('hlCustomInput')) {
     $('hlCustomInput').value = hlStore.custom.text || '';
@@ -8775,10 +8797,39 @@ function initScrollCue() {
     $('hlCustomInput').addEventListener('input', updateCustomMeta);
   }
   if ($('hlCustomSplitMode')) { $('hlCustomSplitMode').value = hlStore.custom.splitMode || 'size'; $('hlCustomSplitMode').addEventListener('change', updateCustomMeta); }
+  if ($('hlCustomSegSize')) { $('hlCustomSegSize').value = String(hlStore.custom.segSize || 100); $('hlCustomSegSize').addEventListener('input', updateCustomMeta); }
   if ($('hlCustomStartSeg')) $('hlCustomStartSeg').value = String(hlStore.custom.segNo || 1);
   if ($('hlCustomStripSpace')) { $('hlCustomStripSpace').checked = hlStore.custom.stripSpace !== false; $('hlCustomStripSpace').addEventListener('change', updateCustomMeta); }
   if ($('hlCustomZhPunct')) $('hlCustomZhPunct').checked = Boolean(hlStore.custom.zhPunct);
   updateCustomMeta();
+
+  const submitCustomText = (isFull) => {
+    const ta = $('hlCustomInput');
+    const raw = ta ? ta.value.trim() : '';
+    if (!raw) { if (typeof showToast === 'function') showToast('请先粘贴要跟打的文本'); return; }
+    hlStore.custom = {
+      text: raw,
+      splitMode: $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size',
+      segSize: Math.max(1, parseInt(($('hlCustomSegSize') && $('hlCustomSegSize').value) || '100', 10) || 100),
+      fullMode: Boolean(isFull),
+      segNo: isFull ? 1 : Math.max(1, parseInt(($('hlCustomStartSeg') && $('hlCustomStartSeg').value) || '1', 10) || 1),
+      stripSpace: $('hlCustomStripSpace') ? $('hlCustomStripSpace').checked : true,
+      zhPunct: $('hlCustomZhPunct') ? $('hlCustomZhPunct').checked : false
+    };
+    saveHealthStore(hlStore);
+    if ($('hlCustomPoolBtn')) $('hlCustomPoolBtn').style.display = '';
+    hlPools = new Set(['custom']);
+    syncPoolChipsUi();
+    rebuildDeck(false);
+    toggleDrawer('hlCustomDrawer', 'hlCustomToggleBtn');
+    startHealthRound(true);
+    if (hlInput) hlInput.focus();
+    if (typeof showToast === 'function') {
+      showToast(isFull
+        ? ('已发送全文，共 ' + [...hlTarget].length + ' 字')
+        : ('载文成功，共 ' + hlDeckSegments.length + ' 段（每段 ' + (hlStore.custom.splitMode === 'line' ? '按换行' : hlStore.custom.segSize + ' 字') + '）'));
+    }
+  };
 
   if ($('hlCustomShuffleBtn')) {
     $('hlCustomShuffleBtn').addEventListener('click', () => {
@@ -8788,29 +8839,8 @@ function initScrollCue() {
       updateCustomMeta();
     });
   }
-  if ($('hlCustomLoadBtn')) {
-    $('hlCustomLoadBtn').addEventListener('click', () => {
-      const ta = $('hlCustomInput');
-      const raw = ta ? ta.value.trim() : '';
-      if (!raw) { if (typeof showToast === 'function') showToast('请先粘贴要跟打的文本'); return; }
-      hlStore.custom = {
-        text: raw,
-        splitMode: $('hlCustomSplitMode') ? $('hlCustomSplitMode').value : 'size',
-        segNo: Math.max(1, parseInt(($('hlCustomStartSeg') && $('hlCustomStartSeg').value) || '1', 10) || 1),
-        stripSpace: $('hlCustomStripSpace') ? $('hlCustomStripSpace').checked : true,
-        zhPunct: $('hlCustomZhPunct') ? $('hlCustomZhPunct').checked : false
-      };
-      saveHealthStore(hlStore);
-      if ($('hlCustomPoolBtn')) $('hlCustomPoolBtn').style.display = '';
-      hlPools = new Set(['custom']);
-      syncPoolChipsUi();
-      rebuildDeck(false);
-      toggleDrawer('hlCustomDrawer', 'hlCustomToggleBtn');
-      startHealthRound(true);
-      if (hlInput) hlInput.focus();
-      if (typeof showToast === 'function') showToast('载文成功，共 ' + hlDeckSegments.length + ' 段');
-    });
-  }
+  if ($('hlCustomFullBtn')) $('hlCustomFullBtn').addEventListener('click', () => submitCustomText(true));
+  if ($('hlCustomLoadBtn')) $('hlCustomLoadBtn').addEventListener('click', () => submitCustomText(false));
 
   // 设置与复合指标闯关面板绑定
   const bindSettingEl = (id, initFn, saveFn) => {
