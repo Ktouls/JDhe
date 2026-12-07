@@ -19,7 +19,7 @@ from fontTools.ttLib import TTCollection, TTFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-CHAI = os.environ.get("CHAI_PUA", "/workspace/rime-JDhe-CyIME/fonts/ChaiPUA.ttf")
+CHAI = os.environ.get("CHAI_PUA", "/workspace/rime-JDhe-mobile/fonts/ChaiPUA.ttf")
 NOTE = "参见 README 的「内置字体」一节"
 
 
