@@ -13436,9 +13436,9 @@ defj	第二份半价
 defm	第二方面
 defu	德芙 得而复失
 deg	地 第二个 打耳光 多尔衮
-dega	地
 degj	第二根半价
 dego	德国 得过
+degr	地
 degy	第二个月
 degz	大耳刮子
 deh	得 第二行
