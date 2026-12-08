@@ -6203,10 +6203,10 @@ body.is-snap-route .snap-dots {
     <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.95;color:var(--ink-soft)">
       <li>屏幕给出简单鹤字根，按下对应的 <b>字母键</b>（物理键盘或触屏键帽均可）。</li>
       <li><b>按对自动跳下一题</b>，连击越高积分倍率越高（最高 ×4）。</li>
-      <li><b>按错会很快重复出现</b>（间隔重复算法），专治记不住的字根。</li>
-      <li><b>新字根第一次出现会直接显示答案</b>，看清后照着敲对即可，不用干等。</li>
-      <li>再遇到时想不起来就 <b>按空格看答案提示</b>——不跳过、不断连击，看清后自己敲对才继续。</li>
-      <li>推荐默认 <b>「循序渐进」模式</b>：从 3 键起步，全掌握后自动解锁下一键。</li>
+      <li><b>按错或看提示会很快重出</b>（对齐虎码队列步长算法：2 → 4 → 8 → 12 → 20 → 30 → 60 → 100 题），专治记不住的字根。</li>
+      <li><b>新字根第一次出现会直接显示答案</b>，看清后照着敲对即可，2 题后会马上无提示复考。</li>
+      <li>再遇到时 5 秒内想不起来就 <b>按空格看答案提示</b>——该字根会重置并在 2 题后重新考核，看清后敲对即可继续。</li>
+      <li>默认 <b>「顺序队列」模式</b>：按高频字根顺序自然滚出新根，刷新页面自动保留复习队列；也可在设置中切换循序渐进、分键专练或错根强化。</li>
     </ol>
     <div class="modal-foot">
       <button class="btn btn-primary btn-sm" data-close-mask type="button">开始敲键</button>
@@ -6220,13 +6220,13 @@ body.is-snap-route .snap-dots {
     <div class="desc">所有模式与进度自动保存在本地浏览器</div>
     <h3>练习范围</h3>
     <div class="s-row">
-      <div><strong>练习模式</strong><small id="zgModeNote">推荐先「循序渐进」，逐键建立肌肉记忆</small></div>
+      <div><strong>练习模式</strong><small id="zgModeNote">推荐默认「顺序队列」，按高频字根自然滚出新根</small></div>
       <div class="seg" id="zgModeSeg">
+        <button data-mode="order" type="button">顺序队列</button>
         <button data-mode="unlock" type="button">循序渐进</button>
         <button data-mode="all" type="button">全部混合</button>
         <button data-mode="key" type="button">分键专练</button>
         <button data-mode="weak" type="button">错根强化</button>
-        <button data-mode="order" type="button">顺序练习</button>
       </div>
     </div>
     <div id="keyPickBlock" style="display:none;padding:8px 0 4px">
@@ -6235,7 +6235,7 @@ body.is-snap-route .snap-dots {
     </div>
     <h3>辅助选项</h3>
     <div class="s-row">
-      <div><strong>自动显示提示</strong><small>超时未按时淡入显示答案，不算答错</small></div>
+      <div><strong>自动显示提示</strong><small>超时未按时显示答案，并重置在 2 题后重考</small></div>
       <div class="seg" id="zgHintSeg">
         <button data-hint="0" type="button">关闭</button>
         <button data-hint="3" type="button">3 秒</button>
@@ -6351,7 +6351,7 @@ const TOTAL_ZG = CARDS.length;
 const BYKEY = {};
 CARDS.forEach((c, i) => { (BYKEY[c.key] = BYKEY[c.key] || []).push(i); });
 const LETTERS = Object.keys(BYKEY).sort();
-const GAPS = [3, 9, 21, 36, 60, 100];
+const GAPS = [2, 4, 8, 12, 20, 30, 60, 100];
 
 const STROKE_BADGE = { d: '横', p: '竖', u: '撇', h: '点', r: '折' };
 const ZG_OPTICAL_STYLE = {
@@ -6646,9 +6646,10 @@ const ROADMAP_STEPS = [
 /* ==================== 2. 状态管理 ==================== */
 const DEFAULT_ZG = {
   levels: CARDS.map(() => -1),
+  queue: [],
   score: 0, combo: 0, maxCombo: 0,
   right: 0, wrong: 0,
-  mode: 'unlock', activeKeys: [], unlockN: 3,
+  mode: 'order', activeKeys: [], unlockN: 3,
   autoHint: 5, sound: true, showKb: true, target: 1000, won: false
 };
 const DEFAULT_STATE = {
@@ -6674,6 +6675,11 @@ function loadState() {
       if (Array.isArray(saved.roadmapDone) && saved.roadmapDone.length === 5) base.roadmapDone = saved.roadmapDone;
       if (saved.zg && Array.isArray(saved.zg.levels) && saved.zg.levels.length === TOTAL_ZG) {
         base.zg = Object.assign(JSON.parse(JSON.stringify(DEFAULT_ZG)), saved.zg);
+        if (!Array.isArray(base.zg.queue)) base.zg.queue = [];
+        else {
+          const seen = new Set();
+          base.zg.queue = base.zg.queue.filter(i => Number.isInteger(i) && i >= 0 && i < TOTAL_ZG && !seen.has(i) && seen.add(i));
+        }
       }
       if (saved.sp) {
         base.sp = Object.assign(base.sp, saved.sp);
@@ -9470,7 +9476,7 @@ function handleSpKey(k) {
   }
 }
 
-/* ==================== 11. 练习：97 字根助记 ==================== */
+/* ==================== 11. 练习：97 字根助记（对齐虎码队列步长算法） ==================== */
 let zgQueue = [], zgCur = -1, zgLocked = false, zgHintTimer = null, zgAnswerShown = false, zgMissed = false;
 function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
 function zgMultiplier() { return Math.min(4, 1 + Math.floor(STATE.zg.combo / 10) * 0.5); }
@@ -9483,33 +9489,82 @@ function zgInScope(i) {
   if (s.mode === 'weak') return s.levels[i] < 2;
   return true;
 }
+function zgPersistQueue() {
+  const full = zgCur >= 0 ? [zgCur, ...zgQueue] : zgQueue.slice();
+  const seen = new Set();
+  STATE.zg.queue = full.filter(i => Number.isInteger(i) && i >= 0 && i < TOTAL_ZG && !seen.has(i) && seen.add(i));
+  saveState();
+}
 function zgCheckUnlock() {
   const s = STATE.zg;
   if (s.mode !== 'unlock' || s.unlockN >= LETTERS.length) return;
   const done = LETTERS.slice(0, s.unlockN).every(k => BYKEY[k].every(i => s.levels[i] > 1));
   if (!done) return;
   const nk = LETTERS[s.unlockN]; s.unlockN++;
-  zgQueue.splice(Math.min(2, zgQueue.length), 0, ...shuffle(BYKEY[nk].slice()));
-  saveState();
+  const existing = new Set(zgQueue);
+  if (zgCur >= 0) existing.add(zgCur);
+  const incoming = shuffle(BYKEY[nk].filter(i => !existing.has(i)));
+  if (incoming.length) zgQueue.splice(Math.min(2, zgQueue.length), 0, ...incoming);
+  zgPersistQueue();
   toast('已掌握前 ' + (s.unlockN - 1) + ' 键，解锁 ' + nk.toUpperCase() + ' 键（' + s.unlockN + '/26）');
 }
 function zgRebuildQueue() {
   let idx = CARDS.map((_, i) => i).filter(zgInScope);
   if (!idx.length) idx = CARDS.map((_, i) => i);
   if (STATE.zg.mode === 'order') idx.sort((a, b) => a - b); else shuffle(idx);
-  idx.sort((a, b) => (STATE.zg.levels[a] === 8 ? 1 : 0) - (STATE.zg.levels[b] === 8 ? 1 : 0));
+  idx.sort((a, b) => (STATE.zg.levels[a] >= GAPS.length ? 1 : 0) - (STATE.zg.levels[b] >= GAPS.length ? 1 : 0));
   zgQueue = idx;
 }
-function zgPullNext() { if (!zgQueue.length) zgRebuildQueue(); zgCur = zgQueue.shift(); zgAnswerShown = false; zgLocked = false; zgMissed = false; renderZgQuestion(); armZgHint(); }
+function zgCanRestoreQueue() {
+  const q = STATE.zg.queue;
+  if (!Array.isArray(q) || !q.length) return false;
+  const scope = CARDS.map((_, i) => i).filter(zgInScope);
+  if (!scope.length) return false;
+  const scopeSet = new Set(scope);
+  if (q.some(i => !scopeSet.has(i))) return false;
+  if (STATE.zg.mode !== 'weak' && q.length !== scope.length) return false;
+  return true;
+}
+function zgPullNext() {
+  if (!zgQueue.length) zgRebuildQueue();
+  zgCur = zgQueue.shift();
+  zgAnswerShown = false; zgLocked = false; zgMissed = false;
+  zgPersistQueue();
+  renderZgQuestion(); armZgHint();
+}
+// 对齐虎码 coddingError：答错/按空格/超时提示时将当前字根 count 重置为 -1 并显示提示，不重复入队；待用户敲对后再统一按 lv=0 插到 2 题后
+function zgMarkError(tag) {
+  if (zgCur < 0) return;
+  STATE.zg.levels[zgCur] = -1;
+  STATE.zg.combo = 0;
+  if (!zgMissed) { STATE.zg.wrong++; zgMissed = true; }
+  showZgAnswer(tag);
+  renderZgHud();
+  zgPersistQueue();
+}
+// 对齐虎码 nextRoot：队首敲对后 count+1，按 GAPS=[2,4,8,12,20,30,60,100] 插回队列唯一位置，>=8 放队尾
 function zgGrade(ok) {
   const s = STATE.zg;
-  if (ok) { let lv = s.levels[zgCur] + 1; if (lv > GAPS.length - 1) lv = 8; s.levels[zgCur] = lv; if (lv !== 8) zgQueue.splice(Math.min(GAPS[lv] ?? 3, zgQueue.length), 0, zgCur); }
-  else { s.levels[zgCur] = -1; zgQueue.splice(Math.min(3, zgQueue.length), 0, zgCur); }
-  saveState();
+  if (!ok) { zgMarkError('正确答案'); return; }
+  let lv = s.levels[zgCur] + 1;
+  if (lv > GAPS.length) lv = GAPS.length;
+  s.levels[zgCur] = lv;
+  zgQueue = zgQueue.filter(i => i !== zgCur);
+  if (!(s.mode === 'weak' && lv >= 2)) {
+    const pos = lv >= GAPS.length ? zgQueue.length : Math.min(GAPS[lv], zgQueue.length);
+    zgQueue.splice(pos, 0, zgCur);
+  }
+  zgPersistQueue();
 }
-function zgRestart(resetRound) {
+function zgRestart(resetRound, preserveQueue) {
   if (resetRound) { STATE.zg.score = 0; STATE.zg.combo = 0; STATE.zg.right = 0; STATE.zg.wrong = 0; STATE.zg.won = false; }
-  zgQueue = []; zgRebuildQueue(); zgPullNext(); renderZgHud(); syncOverviewCounters(); saveState();
+  zgCur = -1;
+  if (preserveQueue && zgCanRestoreQueue()) {
+    zgQueue = STATE.zg.queue.slice();
+  } else {
+    zgQueue = []; zgRebuildQueue();
+  }
+  zgPullNext(); renderZgHud(); syncOverviewCounters();
 }
 function renderZgQuestion() {
   if (zgCur < 0 || zgCur >= TOTAL_ZG) return;
@@ -9521,10 +9576,10 @@ function renderZgQuestion() {
   $('zgAnswer').className = 'answer-line'; $('zgAnswer').innerHTML = '';
   const s = STATE.zg;
   $('zgLabel').textContent =
+    s.mode === 'order' ? '顺序队列 · 97 字根间隔重复' :
     s.mode === 'unlock' ? '循序渐进 · 已解锁 ' + s.unlockN + '/26 键' :
     s.mode === 'key' && s.activeKeys.length ? '分键专练 · [' + s.activeKeys.map(x => x.toUpperCase()).join(' / ') + '] 键' :
-    s.mode === 'weak' ? '错根强化 · 专攻未掌握字根' :
-    s.mode === 'order' ? '顺序练习 · 依次巩固 97 字根' : '全部混合 · 97 字根综合检测';
+    s.mode === 'weak' ? '错根强化 · 专攻未掌握字根' : '全部混合 · 97 字根随机队列';
   clearVkb('zgVkb');
 }
 function renderZgHud() {
@@ -9546,10 +9601,10 @@ function renderZgHud() {
 function armZgHint() {
   clearTimeout(zgHintTimer);
   if (currentRoute !== 'practice' || currentPracticeSub !== 'p-zigen' || zgCur < 0) return;
-  // 新字根第一次出现：直接给出答案，新用户不必干等
+  // 新字根第一次出现（level === -1）：直接给出答案，不算错，敲对后进入 2 题后复考
   if (STATE.zg.levels[zgCur] === -1) { showZgAnswer('首次提示'); return; }
   if (!STATE.zg.autoHint) { zgHintTimer = null; return; }
-  zgHintTimer = setTimeout(() => { if (zgLocked || zgCur < 0) return; showZgAnswer('自动提示'); }, STATE.zg.autoHint * 1000);
+  zgHintTimer = setTimeout(() => { if (zgLocked || zgCur < 0) return; zgMarkError('自动提示'); }, STATE.zg.autoHint * 1000);
 }
 function showZgAnswer(tag) {
   if (zgAnswerShown || zgCur < 0) return;
@@ -9561,7 +9616,14 @@ function showZgAnswer(tag) {
 }
 function handleZgKey(k) {
   if (zgCur < 0) return;
-  if (k === ' ') { if (!zgLocked) { clearTimeout(zgHintTimer); showZgAnswer('提示'); } return; }
+  if (k === ' ') {
+    if (!zgLocked) {
+      clearTimeout(zgHintTimer);
+      if (STATE.zg.levels[zgCur] === -1 && !zgMissed) showZgAnswer('首次提示');
+      else zgMarkError('提示');
+    }
+    return;
+  }
   if (!/^[a-z]$/.test(k) || zgLocked) return;
   clearTimeout(zgHintTimer);
   const c = CARDS[zgCur];
@@ -9584,9 +9646,7 @@ function handleZgKey(k) {
     slot.className = 'slot bad';
     highlightVkb('zgVkb', k, 'bad');
     $('zgCard').classList.add('wrongflash', 'shake');
-    STATE.zg.combo = 0;
-    if (!zgMissed) { STATE.zg.wrong++; zgMissed = true; zgGrade(false); }
-    beep('bad'); showZgAnswer('正确答案'); renderZgHud(); saveState();
+    beep('bad'); zgMarkError('正确答案');
     setTimeout(() => {
       $('zgCard').classList.remove('wrongflash', 'shake');
       zgLocked = false;
@@ -10295,9 +10355,11 @@ function syncZgSettingsUi() {
   document.querySelectorAll('#zgTargetSeg button').forEach(b => b.classList.toggle('on', +b.dataset.t === s.target));
   $('swSound').classList.toggle('on', s.sound);
   $('swKb').classList.toggle('on', s.showKb);
-  $('zgModeNote').textContent = s.mode === 'unlock'
-    ? '循序渐进：已解锁 ' + s.unlockN + '/26 键，全部掌握后自动解锁下一键'
-    : '推荐先「循序渐进」，逐键建立肌肉记忆';
+  $('zgModeNote').textContent = s.mode === 'order'
+    ? '顺序队列（对齐虎码）：按高频顺序自然滚出新根，队列自动保存'
+    : s.mode === 'unlock'
+      ? '循序渐进：已解锁 ' + s.unlockN + '/26 键，全部掌握后自动解锁下一键'
+      : '推荐默认「顺序队列」，按高频字根自然滚出新根';
   const grid = $('keyPickGrid'); grid.innerHTML = '';
   LETTERS.forEach(ch => {
     const b = document.createElement('button');
@@ -10463,7 +10525,8 @@ function bindEvents() {
         const zgData = (o && Array.isArray(o.levels)) ? o : (o && o.zg && Array.isArray(o.zg.levels) ? o.zg : null);
         if (!zgData || zgData.levels.length !== TOTAL_ZG) throw new Error('bad');
         STATE.zg = Object.assign(JSON.parse(JSON.stringify(DEFAULT_ZG)), zgData);
-        saveState(); syncZgSettingsUi(); zgRestart(false); toast('进度已成功导入');
+        if (!Array.isArray(STATE.zg.queue)) STATE.zg.queue = [];
+        saveState(); syncZgSettingsUi(); zgRestart(false, STATE.zg.queue.length > 0); toast('进度已成功导入');
       } catch (err) { toast('导入失败：JSON 格式不匹配'); }
     };
     r.readAsText(f); e.target.value = '';
@@ -10544,7 +10607,7 @@ nextSpQuestion();
 
 buildVkb('zgVkb', ch => handleZgKey(ch), ch => String(BYKEY[ch] ? BYKEY[ch].length : 0), '空格 · 看提示');
 if (typeof STATE.zg.unlockN !== 'number' || STATE.zg.unlockN < 3) STATE.zg.unlockN = 3;
-zgRestart(false);
+zgRestart(false, true);
 
 buildVkb('splitVkb', ch => handleSplitKey(ch), null, '空格 · 看拆法与编码');
 renderSplitHud();
